@@ -1,0 +1,451 @@
+/* ——— Noir theme (site-wide) ———
+   Black canvas, soft grey spotlights, pill buttons and large rounded cards.
+   Loaded after pixel.css, so these token values win on every `.px-root`. */
+@layer components {
+.px-root {
+  --px-bg: #000;
+  --px-bg-2: #050505;
+  --px-panel: #0a0a0a;
+  --px-line: rgba(255, 255, 255, 0.12);
+  --px-ink: #f5f5f5;
+  --px-muted: #a3a3a3;
+  --px-dim: #8a8a8a;
+  --px-accent: #4f7bff; /* only for diagrams that mark something in blue */
+  --px-panel-2: #0a0a0a;
+  --px-on-sign: #f5f5f5;
+  --px-line-hi: rgba(255, 255, 255, 0.22);
+  --px-paper-light: #0d0d0d;
+  --font-display: "Satoshi", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  font-family: "Satoshi", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  background: #000;
+  color: var(--px-ink);
+}
+
+.px-root ::selection {
+  background: #fff;
+  color: #000;
+}
+
+.px-root :where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.px-root h1,
+.px-root h2,
+.px-root h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.px-root .px-progress > span {
+  background: #fff;
+}
+
+/* Film grain over everything (the Framer site has Noise + Grain layers). */
+body.px-root::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Shared primitives (archive, case pages) restyled to match the pills above. */
+.px-root .px-btn {
+  --btn-bg: rgba(255, 255, 255, 0.04);
+  --btn-ink: #e5e5e5;
+  --btn-edge: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 0.75rem 1.4rem;
+}
+
+.px-root .px-btn:hover {
+  --btn-edge: rgba(255, 255, 255, 0.55);
+  --btn-bg: rgba(255, 255, 255, 0.08);
+}
+
+.px-root .px-btn--primary,
+.px-root .px-dark .px-btn--primary {
+  --btn-ink: #fff;
+  box-shadow: inset 0 -8px 16px -10px rgba(255, 255, 255, 0.45), 0 0 24px -8px rgba(255, 255, 255, 0.35);
+}
+
+.px-root .px-btn--primary:hover,
+.px-root .px-dark .px-btn--primary:hover {
+  box-shadow: inset 0 -8px 16px -8px rgba(255, 255, 255, 0.6), 0 0 32px -6px rgba(255, 255, 255, 0.5);
+}
+
+.px-root .px-btn--sm {
+  padding: 0.5rem 1.05rem;
+}
+
+.px-root .px-frame-drop {
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+}
+
+.px-root .px-cover {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.px-root .px-chip {
+  background: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Spotlight behind a section: a soft grey glow that fades to black at the edges. */
+.nx-glow {
+  position: relative;
+  isolation: isolate;
+}
+
+.nx-glow::before,
+.nx-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.nx-glow::before {
+  background:
+    radial-gradient(ellipse 38% 46% at 50% 50%, rgba(255, 255, 255, 0.27), transparent 70%),
+    radial-gradient(ellipse 75% 75% at 50% 50%, rgba(255, 255, 255, 0.06), transparent 80%);
+  animation: nx-drift-a 16s ease-in-out infinite alternate;
+}
+
+.nx-glow::after {
+  background: radial-gradient(ellipse 30% 40% at 50% 50%, rgba(255, 255, 255, 0.18), transparent 70%);
+  animation: nx-drift-b 21s ease-in-out infinite alternate;
+}
+
+@keyframes nx-drift-a {
+  0% { transform: translate3d(-12%, -2%, 0) scale(1); }
+  50% { transform: translate3d(4%, 4%, 0) scale(1.08); }
+  100% { transform: translate3d(10%, -3%, 0) scale(0.96); }
+}
+
+@keyframes nx-drift-b {
+  0% { transform: translate3d(14%, 6%, 0) scale(1.1); }
+  50% { transform: translate3d(-6%, -5%, 0) scale(0.95); }
+  100% { transform: translate3d(-14%, 3%, 0) scale(1.05); }
+}
+
+/* Page-top spotlight on subpages: fades out before the content gets dense. */
+.nx-glow--top {
+  -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent);
+  mask-image: linear-gradient(180deg, #000 40%, transparent);
+  opacity: 0.75;
+}
+
+.nx-glow--soft::before,
+.nx-glow--soft::after {
+  opacity: 0.6;
+}
+
+/* Concentric hairline rings, as if a ripple spreads out from the top of the section. */
+.nx-rings {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-radial-gradient(
+    circle at 50% 0%,
+    transparent 0,
+    transparent var(--nx-ring),
+    rgba(255, 255, 255, 0.08) calc(var(--nx-ring) + 1px),
+    transparent calc(var(--nx-ring) + 2px),
+    transparent 72px
+  );
+  animation: nx-ripple 6s linear infinite;
+  mask-image: radial-gradient(ellipse 60% 70% at 50% 20%, #000 30%, transparent 75%);
+}
+
+/* Heading that fades from white to grey, left to right. */
+.nx-fade-text {
+  background: linear-gradient(90deg, #fff 0%, #e5e5e5 45%, #8f8f8f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ——— Pill buttons ——— */
+.nx-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.6rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #fff;
+  border-radius: 999px;
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+.nx-btn--solid,
+.px-root .px-btn--primary {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(#000, #000) padding-box,
+    conic-gradient(from var(--nx-angle), #fff 0deg, #fff 200deg, #5c5c5c 260deg, #2a2a2a 290deg, #5c5c5c 320deg, #fff 360deg) border-box;
+  animation: nx-spin 4.5s linear infinite;
+  box-shadow: inset 0 -8px 16px -10px rgba(255, 255, 255, 0.45), 0 0 24px -8px rgba(255, 255, 255, 0.35);
+}
+
+.nx-btn--solid:hover {
+  box-shadow: inset 0 -8px 16px -8px rgba(255, 255, 255, 0.6), 0 0 32px -6px rgba(255, 255, 255, 0.5);
+}
+
+.nx-btn--ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #e5e5e5;
+}
+
+.nx-btn--ghost:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nx-btn--sm {
+  padding: 0.5rem 1.15rem;
+  font-size: 0.875rem;
+}
+
+/* Name tag under the avatar */
+.nx-tag {
+  display: inline-flex;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #fff;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+}
+
+/* Glossy black pill used inside the about sentences */
+.nx-pill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  height: 2em;
+  padding: 0 0.85em;
+  font-size: 0.82em;
+  color: #b9b9b9;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 999px;
+}
+
+/* A soft orb of light that drifts across the pill and lights the letters it passes. */
+.nx-pill::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 1.5em;
+  height: 1.5em;
+  margin: -0.75em 0 0 -0.75em;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.3) 35%, transparent 70%);
+  filter: blur(3px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: nx-orb 4.8s ease-in-out infinite alternate;
+}
+
+@keyframes nx-orb {
+  0% { left: 8%; opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { left: 92%; opacity: 0.5; }
+}
+
+/* Skill tags */
+.nx-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.9rem;
+  color: #e5e5e5;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  transition: border-color 200ms ease;
+}
+
+.nx-chip:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ——— Project cards ——— */
+.nx-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0c0c0c 0%, #000 60%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 28px;
+  box-shadow: 0 -20px 60px -30px rgba(255, 255, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.nx-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 60% at 25% 50%, rgba(255, 255, 255, 0.07), transparent 70%);
+}
+
+.nx-card--flip::before {
+  background: radial-gradient(ellipse 50% 60% at 75% 50%, rgba(255, 255, 255, 0.07), transparent 70%);
+}
+
+/* Cards stack on top of each other while scrolling (desktop only). */
+@media (min-width: 768px) {
+  .nx-stack > .nx-card {
+    position: sticky;
+    top: calc(96px + var(--i, 0) * 14px);
+  }
+}
+
+.nx-card .px-cover {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+}
+
+/* White, single-colour logos on the black band */
+.nx-logo {
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+}
+
+.nx-logo--grey {
+  filter: grayscale(1) brightness(1.15);
+  opacity: 0.85;
+}
+
+/* ——— Entrance & reveal ——— */
+.nx-in {
+  animation: nx-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes nx-in {
+  from { opacity: 0; transform: translateY(24px); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+.px-root .px-reveal {
+  transform: translateY(28px);
+  filter: blur(8px);
+  transition: opacity 800ms ease, transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1), filter 800ms ease;
+}
+
+.px-root .px-reveal.is-in {
+  filter: blur(0);
+}
+
+/* Card under the next one shrinks and dims (values set from JS while scrolling). */
+.nx-card {
+  transform-origin: 50% 0;
+  transition: border-color 300ms ease;
+}
+
+.nx-card:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* ——— FAQ ——— */
+.nx-faq summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.nx-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.nx-faq .nx-chev {
+  transition: transform 250ms ease;
+}
+
+.nx-faq[open] .nx-chev {
+  transform: rotate(90deg);
+}
+
+.nx-faq::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size 400ms cubic-bezier(0.2, 0.7, 0.2, 1), content-visibility 400ms allow-discrete;
+}
+
+.nx-faq[open]::details-content {
+  block-size: auto;
+}
+
+.nx-faq .nx-answer {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 400ms ease 80ms, transform 400ms ease 80ms;
+}
+
+.nx-faq[open] .nx-answer {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes nx-spin {
+  to { --nx-angle: 360deg; }
+}
+
+@keyframes nx-ripple {
+  from { --nx-ring: 0px; }
+  to { --nx-ring: 70px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-glow::before,
+  .nx-glow::after,
+  .nx-rings,
+  .nx-pill::after,
+  .nx-btn--solid,
+  .px-root .px-btn--primary,
+  .nx-in {
+    animation: none;
+  }
+
+  .px-root .px-reveal {
+    filter: none;
+    transform: none;
+    transition: opacity 300ms ease;
+  }
+}
+}
+
+/* Registered so gradients can animate them (must live outside @layer). */
+@property --nx-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --nx-ring {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+:root {
+  interpolate-size: allow-keywords;
+}

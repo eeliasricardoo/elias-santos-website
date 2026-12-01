@@ -33,7 +33,7 @@ export function CaseStudyHero({ badge, title, subtitle, image, video }: CaseStud
                 className="flex max-w-4xl flex-col items-start gap-5 md:gap-6"
             >
                 {badge && <p className="font-pixel-label text-[11px] text-[var(--px-dim)]">{badge}</p>}
-                <h1 className="text-[2.5rem] leading-[1.04] sm:text-6xl md:text-7xl">{title}</h1>
+                <h1 className="nx-fade-text text-[2.5rem] leading-[1.04] sm:text-6xl md:text-7xl">{title}</h1>
                 <p className="max-w-3xl text-lg leading-relaxed text-[var(--px-muted)] sm:text-xl md:text-2xl md:leading-relaxed">{subtitle}</p>
             </motion.div>
 

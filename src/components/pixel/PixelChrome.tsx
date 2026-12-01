@@ -40,10 +40,10 @@ export function PixelHeader({
 }) {
     const progress = useScrollProgress();
     return (
-        <header className="sticky top-0 z-50 border-b border-[var(--px-line)] bg-white/90 backdrop-blur">
+        <header className="sticky top-0 z-50 border-b border-white/10 bg-black/85 backdrop-blur-md">
             <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-6 sm:py-3 md:px-12">
-                <a href={logoHref} onClick={onLogoClick} className="font-pixel text-base sm:text-lg font-semibold text-[var(--px-ink)] shrink-0" aria-label="Elias Ricardo — home">
-                    Elias Ricardo
+                <a href={logoHref} onClick={onLogoClick} className="shrink-0 text-2xl font-bold italic tracking-[-0.08em] text-white" aria-label="Elias Ricardo — home">
+                    ER
                 </a>
                 <nav className="flex items-center gap-0.5 sm:gap-2 text-xs sm:text-sm" aria-label="Main">
                     {children}

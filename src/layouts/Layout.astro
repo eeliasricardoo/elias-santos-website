@@ -40,7 +40,7 @@ const absoluteOgImage = new URL(ogImage, activeOrigin).href;
 
 		<!-- SEO Meta Tags -->
 		<meta name="author" content="Elias Ricardo" />
-		<meta name="theme-color" content="#ffffff" />
+		<meta name="theme-color" content="#000000" />
 		<link rel="canonical" href={canonicalURL} />
 
 		<!-- Open Graph / Facebook -->
@@ -56,6 +56,11 @@ const absoluteOgImage = new URL(ogImage, activeOrigin).href;
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={absoluteOgImage} />
+
+		<!-- Satoshi (Fontshare) — the typeface of the original Framer site -->
+		<link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+		<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+		<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" />
 
 		<!-- Resource Hints for Performance -->
 		<ResourceHints />

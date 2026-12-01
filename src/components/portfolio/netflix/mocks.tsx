@@ -341,22 +341,22 @@ export function SubscriptionFlow() {
                         <li
                             key={s.label}
                             className={`relative flex min-h-[6.5rem] flex-col gap-2 rounded-lg border p-3 ${
-                                system ? 'border-[var(--px-ink)] bg-[var(--px-ink)] text-white' : 'border-[var(--px-line)] bg-[var(--px-panel)]'
+                                system ? 'border-[var(--px-ink)] bg-[var(--px-ink)] text-[var(--px-bg)]' : 'border-[var(--px-line)] bg-[var(--px-panel)]'
                             }`}
                         >
                             <div className="flex items-center justify-between">
-                                <span className={`font-pixel-label text-[9px] ${system ? 'text-white/60' : 'text-[var(--px-dim)]'}`}>
+                                <span className={`font-pixel-label text-[9px] ${system ? 'text-black/60' : 'text-[var(--px-dim)]'}`}>
                                     {String(i + 1).padStart(2, '0')} · {system ? 'System' : 'Viewer'}
                                 </span>
-                                {i < FLOW.length - 1 && <ArrowRight className={`h-3.5 w-3.5 ${system ? 'text-white/50' : 'text-[var(--px-dim)]'}`} aria-hidden="true" />}
+                                {i < FLOW.length - 1 && <ArrowRight className={`h-3.5 w-3.5 ${system ? 'text-black/50' : 'text-[var(--px-dim)]'}`} aria-hidden="true" />}
                             </div>
-                            <p className={`text-sm font-medium leading-snug ${system ? 'text-white' : 'text-[var(--px-ink)]'}`}>{s.label}</p>
+                            <p className={`text-sm font-medium leading-snug ${system ? 'text-black' : 'text-[var(--px-ink)]'}`}>{s.label}</p>
                         </li>
                     );
                 })}
             </ol>
             <figcaption className="text-sm leading-relaxed text-[var(--px-dim)]">
-                First visit to first play. The two dark steps happen without a screen, which is exactly why they needed designing.
+                First visit to first play. The two highlighted steps happen without a screen, which is exactly why they needed designing.
             </figcaption>
         </figure>
     );
