@@ -339,7 +339,8 @@ export const STORY_PROJECTS: readonly StoryProject[] = [
         image: '/portfolios/saile/match.webp',
         metric: '46 screens · 8 modules',
         period: '2026',
-        cover: '/portfolios/saile/reference.webp',
+        cover: '/portfolios/saile/reference-cover.webp',
+        hero: { headline: 'One knob to sound like your reference.', sub: 'A vocal plugin for FL Studio, designed in Figma.', from: '#4a4438', to: '#111010' },
         tint: '#e9e9ec',
         summary: {
             problem: "Mixing a vocal means knowing which of eight engineer-named tools fixes what you hear, so most producers just compare by ear against a favourite song.",

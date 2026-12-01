@@ -560,7 +560,7 @@ export function ModuleGallery() {
                             setI(k);
                         }}
                         className={`shrink-0 rounded-md border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${
-                            k === i ? 'border-[var(--px-ink)] bg-[var(--px-ink)] text-white' : 'border-[var(--px-line)] text-[var(--px-muted)] hover:text-[var(--px-ink)]'
+                            k === i ? 'border-[var(--px-ink)] bg-[var(--px-ink)] text-[var(--px-bg)]' : 'border-[var(--px-line)] text-[var(--px-muted)] hover:text-[var(--px-ink)]'
                         }`}
                     >
                         <span className="opacity-60">{m.n}</span> {m.label}

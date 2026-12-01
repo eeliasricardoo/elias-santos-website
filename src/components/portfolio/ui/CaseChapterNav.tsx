@@ -76,7 +76,7 @@ export function CaseChapterNav({ motionOff = false }: { motionOff?: boolean }) {
                 aria-label="Chapters"
                 // `inert` keeps the hidden bar out of the tab order and the accessibility tree.
                 inert={!shown}
-                className={`absolute inset-x-0 top-0 border-b border-[var(--px-line)] bg-white/90 backdrop-blur transition-opacity duration-200 ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+                className={`absolute inset-x-0 top-0 border-b border-[var(--px-line)] bg-black/85 backdrop-blur-md transition-opacity duration-200 ${shown ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
             >
                 <ol
                     ref={listRef}

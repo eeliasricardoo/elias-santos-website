@@ -29,6 +29,7 @@ export function CaseStudyLayout({ children, brand }: CaseStudyLayoutProps) {
 
     return (
         <div className="px-case relative overflow-x-clip" style={brandStyle}>
+            <div aria-hidden="true" className="nx-glow nx-glow--top pointer-events-none absolute inset-x-0 top-0 h-[760px]" />
             <CaseChapterNav motionOff={motionOff} />
             <main
                 id="main-content"

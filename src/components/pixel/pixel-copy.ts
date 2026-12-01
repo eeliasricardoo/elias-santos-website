@@ -67,3 +67,50 @@ export const ABOUT_FACTS: { label: string; value: string }[] = [
     { label: 'Status', value: 'Open to senior roles' },
     { label: 'Availability', value: 'Full-time · Remote · USD contracts' },
 ];
+
+/** About section: one sentence per line, with the key word set in a pill. */
+export const ABOUT_LINES: { before?: string; pill: string; after?: string }[] = [
+    { before: 'Senior Product Designer specialized in', pill: 'UX/UI Design' },
+    { before: 'Building', pill: 'Design Systems', after: 'in Figma' },
+    { before: 'Shipping', pill: 'High-fidelity', after: 'interfaces' },
+    { before: 'Comfortable in', pill: 'Front-end', after: 'when the design needs it' },
+    { before: 'Using', pill: 'AI', after: 'to prototype and move faster' },
+];
+
+export const ABOUT_CLOSING = 'Making complex products clear for the people who use them.';
+
+export const SKILLS = [
+    'Product Design',
+    'UX/UI Design',
+    'Figma',
+    'Design Systems',
+    'Componentization',
+    'High-fidelity Prototyping',
+    'Interaction Design',
+    'UX Research',
+    'Usability Testing',
+    'Accessibility',
+    'Framer',
+    'React',
+    'Next.js',
+    'AI Prototyping',
+];
+
+export const FAQ: { q: string; a: string }[] = [
+    {
+        q: 'What is your design process?',
+        a: 'I start with the problem: who has it, how often, and what it costs them. Then flows and edge cases, then high-fidelity screens in Figma built on components. I prototype the risky parts, test them with real users when I can, and stay with the team until it ships.',
+    },
+    {
+        q: 'What tools do you use?',
+        a: 'Figma for flows, design systems and high-fidelity screens. Framer or code (React, Next.js) when a prototype needs real behaviour. Microsoft Clarity and analytics to see what people do after launch. AI tools for research synthesis and quick prototypes.',
+    },
+    {
+        q: 'How do you measure the success of your work?',
+        a: 'With numbers the business already tracks. At Serasa Experian, building a campaign email went from about 80 minutes to 10–20. After the support triage redesign, the average wait dropped 22%. When there is no metric yet, I agree on one before the work starts.',
+    },
+    {
+        q: 'Are you available?',
+        a: 'Yes. I am open to Senior Product Designer roles, full-time and remote, including USD contracts.',
+    },
+];

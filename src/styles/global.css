@@ -3,6 +3,7 @@
 @import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
 @import "../components/pixel/pixel.css";
+@import "../components/pixel/noir.css";
 @plugin "tailwindcss-animate";
 
 /* Tailwind v4 theme — maps the shadcn HSL tokens (defined in :root below)
@@ -72,25 +73,25 @@
     /* Neutral paper, near-black ink, hairline borders. Mirrors the --px-*
        tokens in components/pixel/pixel.css so every shadcn-token component
        (case studies, dialogs) speaks the same style. */
-    --background: 0 0% 100%;
-    --foreground: 220 16% 7%;        /* #101216 */
-    --card: 0 0% 100%;
-    --card-foreground: 220 16% 7%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 16% 7%;
-    --primary: 220 16% 7%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 60 11% 96%;         /* #f6f6f3 */
-    --secondary-foreground: 220 16% 7%;
-    --muted: 60 11% 96%;
-    --muted-foreground: 219 8% 34%;  /* #50555e */
-    --accent: 60 11% 96%;
-    --accent-foreground: 220 16% 7%;
+    --background: 0 0% 0%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 4%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 8%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 8%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 0 0% 10%;
+    --accent-foreground: 0 0% 96%;
     --destructive: 0 64% 55%;
     --destructive-foreground: 0 0% 100%;
-    --border: 51 9% 85%;             /* #dddcd6 */
-    --input: 51 9% 85%;
-    --ring: 228 71% 49%;             /* #2447d6 */
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 0 0% 100%;
     --radius: 0.5rem;
   }
 
@@ -104,7 +105,7 @@
     background-color: hsl(var(--background));
     overflow-x: clip;
     max-width: 100%;
-    color-scheme: light;
+    color-scheme: dark;
   }
 
   body {

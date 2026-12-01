@@ -1,21 +1,22 @@
 'use client';
 
 import { useEffect, useState, type CSSProperties } from 'react';
-import { ArrowRight, BookOpen, Check, Copy, Github, Linkedin } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, ChevronRight, Copy, Github, Linkedin } from 'lucide-react';
 import { STORY_COMPANIES, STORY_IDENTITY, STORY_PROJECTS, PROJECT_ACCENTS, type StoryProject } from '@/components/landing/story-data';
-import { mascotReact } from './mascot-bus';
 import { CaseCover } from './CaseCover';
-import { HeroBanner } from './HeroBanner';
-import { NewTab, PixelFooter, PixelHeader, navLinkClass } from './PixelChrome';
-import { ABOUT_FACTS, CASE_LINES, HERO_INTRO } from './pixel-copy';
+import { NewTab } from './PixelChrome';
+import { ABOUT_LINES, ABOUT_CLOSING, FAQ, HERO_INTRO, SKILLS } from './pixel-copy';
 
 const CALENDLY = 'https://calendly.com/eeliasricardoo';
 /**
- * The cases shown on the home page, in order: the strongest three first, then the rest of the
- * shipped work. Concepts and challenges (Spatial Home, Stanley) live in /portfolio under
- * "Explorations". Keep the count odd so the grid under the featured case has no orphan.
+ * The cases shown on the home page, in order of impact for a senior product design role:
+ * ilevar, its design system, the two with hard numbers or real users, then Saile as a craft
+ * piece (still in development). Ranking, ChatAI, Carousel and the explorations live in /portfolio.
  */
-const HOME_CASES = ['02', '10', '11', '01', '03', '04', '05', '06', '07'];
+/** Logos with filled shapes turn into solid white blocks when flattened, so they only lose their colour. */
+const GREY_LOGOS = new Set(['Stanley Black & Decker', 'Solvedex', 'Superbid']);
+
+const HOME_CASES = ['02', '10', '01', '03', '04', '11'];
 
 /** Adds `.is-in` to every `.px-reveal` once it scrolls into view. */
 function useReveal() {
@@ -42,140 +43,151 @@ function useReveal() {
     }, []);
 }
 
-function SectionHeading({ index, label, title, children }: { index: string; label: string; title: string; children?: React.ReactNode }) {
+/**
+ * Stacked cards: while the next card slides over one, that card shrinks a little and dims,
+ * like a deck being dealt. Desktop only (the cards are sticky from md up).
+ */
+function useCardStack() {
+    useEffect(() => {
+        const media = window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
+        const cards = Array.from(document.querySelectorAll<HTMLElement>('.nx-stack > .nx-card'));
+        let raf = 0;
+        const update = () => {
+            raf = 0;
+            cards.forEach((card, i) => {
+                const next = cards[i + 1];
+                if (!media.matches || !next) {
+                    card.style.transform = '';
+                    card.style.filter = '';
+                    return;
+                }
+                const top = card.getBoundingClientRect().top;
+                const nextTop = next.getBoundingClientRect().top;
+                const h = card.offsetHeight;
+                // 0 when the next card is a full card-height below, 1 when it has reached this one.
+                const p = Math.min(1, Math.max(0, 1 - (nextTop - top) / h));
+                card.style.transform = `scale(${1 - p * 0.06})`;
+                card.style.filter = `brightness(${1 - p * 0.45})`;
+            });
+        };
+        const onScroll = () => {
+            if (!raf) raf = requestAnimationFrame(update);
+        };
+        update();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        return () => {
+            cancelAnimationFrame(raf);
+            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', onScroll);
+        };
+    }, []);
+}
+
+const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+
+const navLink = 'hidden sm:inline-block px-2 py-2 text-sm text-neutral-400 transition-colors hover:text-white';
+
+function Header() {
     return (
-        <div className="mb-6 sm:mb-10 md:mb-14 flex flex-col gap-2.5 sm:gap-5 md:flex-row md:items-end md:justify-between">
-            <div className="flex flex-col items-start gap-2 sm:gap-4">
-                <p className="font-pixel-label text-[11px] text-[var(--px-dim)]">
-                    {index} · {label}
-                </p>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl">{title}</h2>
+        <header className="sticky top-0 z-50 border-b border-white/10 bg-black/85 backdrop-blur-md">
+            <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 md:px-12">
+                <a
+                    href="#"
+                    onClick={(e) => {
+                        e.preventDefault();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className="text-2xl font-bold italic tracking-[-0.08em] text-white"
+                    aria-label="Elias Ricardo — home"
+                >
+                    ER
+                </a>
+                <nav className="flex items-center gap-1 sm:gap-2" aria-label="Main">
+                    <button type="button" onClick={() => scrollTo('work')} className={navLink}>
+                        Work
+                    </button>
+                    <button type="button" onClick={() => scrollTo('about')} className={navLink}>
+                        About
+                    </button>
+                    <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className={navLink}>
+                        Resume
+                        <NewTab />
+                    </a>
+                    <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="nx-btn nx-btn--solid nx-btn--sm ml-1 sm:ml-3">
+                        Contact me
+                        <NewTab />
+                    </a>
+                </nav>
             </div>
-            {children && <div className="max-w-sm text-sm leading-relaxed text-[var(--px-muted)] md:text-right">{children}</div>}
-        </div>
+        </header>
     );
 }
 
 export function PixelHome() {
     const [copied, setCopied] = useState(false);
     useReveal();
+    useCardStack();
 
     const copyEmail = () => {
         navigator.clipboard.writeText(STORY_IDENTITY.email);
         setCopied(true);
-        mascotReact({ mood: 'wink', say: 'Email address copied.', announce: true });
         window.setTimeout(() => setCopied(false), 2000);
     };
 
-    const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-
     const cases = HOME_CASES.map((index) => STORY_PROJECTS.find((p) => p.index === index)).filter((p): p is StoryProject => Boolean(p));
-    const [featured, ...rest] = cases;
 
     return (
         <div className="px-root min-h-screen overflow-x-clip">
-            <PixelHeader
-                logoHref="#"
-                onLogoClick={(e) => {
-                    e.preventDefault();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-            >
-                <button type="button" onClick={() => scrollTo('work')} className={navLinkClass}>
-                    Work
-                </button>
-                <button type="button" onClick={() => scrollTo('about')} className={navLinkClass}>
-                    About
-                </button>
-                <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className={`${navLinkClass} hidden md:inline-block`}>
-                    Resume
-                    <NewTab />
-                </a>
-                <a
-                    href={CALENDLY}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-btn px-btn--primary !px-2.5 !py-1 text-xs sm:text-sm sm:!px-3 sm:!py-1.5 ml-1 sm:ml-2 inline-flex shrink-0"
-                >
-                    Contact
-                </a>
-            </PixelHeader>
+            <Header />
 
             <main id="main-content">
                 {/* ——— Hero ——— */}
-                <section id="top" className="pb-5 sm:pb-12 md:pb-[80px]">
-                    {/* Full-width pixel sky banner with voxel field */}
-                    <HeroBanner />
+                <section id="top" className="nx-glow flex min-h-[calc(100svh-61px)] flex-col items-center justify-center px-4 pb-16 pt-14 text-center sm:px-6">
+                    <div className="nx-in relative mb-9 flex flex-col items-center">
+                        <img
+                            src="/optimized/profile-photo-1080w.webp"
+                            alt="Elias Ricardo"
+                            width={1080}
+                            height={1080}
+                            fetchPriority="high"
+                            className="h-28 w-28 rounded-full bg-white object-cover sm:h-32 sm:w-32"
+                        />
+                        <span className="nx-tag -mt-4 relative">Elias Ricardo</span>
+                    </div>
 
-                    {/* Profile content */}
-                    <div className="mx-auto max-w-6xl px-4 sm:px-6 md:px-12">
-                        {/* Overlapping circular avatar */}
-                        <div className="-mt-12 sm:-mt-14 md:-mt-16 mb-4 sm:mb-5">
-                            <div className="relative inline-block">
-                                <img
-                                    src="/optimized/profile-photo-1080w.webp"
-                                    alt="Elias Ricardo"
-                                    width={1080}
-                                    height={1080}
-                                    fetchPriority="high"
-                                    className="h-24 w-24 sm:h-28 sm:w-28 md:h-32 md:w-32 rounded-full object-cover ring-4 ring-white shadow-lg bg-white"
-                                />
-                            </div>
-                        </div>
+                    <h1 className="nx-in nx-fade-text text-[2.5rem] sm:text-6xl md:text-7xl" style={{ '--d': '80ms' } as CSSProperties}>
+                        Human intention, <br className="hidden sm:block" />
+                        amplified by AI.
+                    </h1>
 
-                        {/* Main Hero Info */}
-                        <div className="flex max-w-4xl flex-col items-start gap-3 sm:gap-4">
-                            <div>
-                                <p className="text-xl sm:text-2xl font-semibold text-[var(--px-ink)]">Elias Ricardo</p>
-                                <p className="text-sm sm:text-base font-medium text-[var(--px-muted)] mt-0.5">
-                                    Senior Product Designer & UX Engineer
-                                </p>
-                            </div>
+                    <p className="nx-in mt-6 max-w-xl text-base leading-relaxed text-neutral-300 sm:text-lg" style={{ '--d': '160ms' } as CSSProperties}>
+                        {HERO_INTRO}
+                    </p>
 
-                            <h1 className="text-[1.75rem] leading-[1.18] sm:text-4xl lg:text-[2.75rem] font-semibold tracking-tight text-[var(--px-ink)]">
-                                Human intention, <span className="whitespace-nowrap">amplified by AI.</span>
-                            </h1>
-
-                            <p className="max-w-2xl text-[15px] sm:text-lg leading-relaxed text-[var(--px-muted)]">
-                                {HERO_INTRO}
-                            </p>
-
-                            <div className="mt-2 flex w-full sm:w-auto items-center gap-3">
-                                <button
-                                    type="button"
-                                    onClick={() => scrollTo('work')}
-                                    className="px-btn px-btn--primary flex-1 sm:flex-initial justify-center text-center"
-                                    onMouseEnter={() => mascotReact({ mood: 'wink', hold: 900 })}
-                                >
-                                    View work
-                                </button>
-                                <a
-                                    href={CALENDLY}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="px-btn flex-1 sm:flex-initial justify-center text-center"
-                                >
-                                    Contact
-                                </a>
-                            </div>
-                        </div>
+                    <div className="nx-in mt-9 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row" style={{ '--d': '240ms' } as CSSProperties}>
+                        <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="nx-btn nx-btn--solid w-full sm:w-auto">
+                            Contact me
+                            <NewTab />
+                        </a>
+                        <button type="button" onClick={() => scrollTo('work')} className="nx-btn nx-btn--ghost w-full sm:w-auto">
+                            View projects
+                        </button>
                     </div>
                 </section>
 
                 {/* ——— Companies ——— */}
-                <section aria-label="Companies I've worked with" className="border-y border-[var(--px-line)] bg-[var(--px-bg-2)]">
-                    <div className="mx-auto max-w-6xl px-4 pt-3.5 sm:pt-8 sm:px-6 md:px-12">
-                        <p className="font-pixel-label text-[11px] text-[var(--px-dim)]">Worked with</p>
-                    </div>
-                    <div className="px-marquee-wrap overflow-hidden py-3.5 sm:py-8 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+                <section aria-label="Companies I've worked with" className="pb-16 sm:pb-24">
+                    <p className="px-reveal px-4 text-center text-sm text-neutral-300 sm:text-base">Companies I've worked with:</p>
+                    <div className="px-marquee-wrap mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_15%,#000_85%,transparent)] sm:mt-10">
                         <ul className="px-marquee items-center">
                             {[...STORY_COMPANIES, ...STORY_COMPANIES].map((c, i) => (
-                                <li key={`${c.name}-${i}`} className="mx-6 sm:mx-10 flex h-10 w-36 sm:w-40 shrink-0 items-center justify-center" aria-hidden={i >= STORY_COMPANIES.length}>
+                                <li key={`${c.name}-${i}`} className="mx-7 flex h-10 w-36 shrink-0 items-center justify-center sm:mx-12 sm:h-12 sm:w-40" aria-hidden={i >= STORY_COMPANIES.length}>
                                     <img
                                         src={c.logo}
                                         alt={i < STORY_COMPANIES.length ? c.name : ''}
                                         loading="lazy"
-                                        className="max-h-full max-w-full object-contain"
+                                        className={`${GREY_LOGOS.has(c.name) ? 'nx-logo--grey' : 'nx-logo'} max-h-full max-w-full object-contain`}
                                         style={{
                                             transform: c.name === 'Serasa Experian' ? 'scale(1.7)' : c.scale ? `scale(${c.scale})` : undefined,
                                         }}
@@ -187,63 +199,61 @@ export function PixelHome() {
                 </section>
 
                 {/* ——— Work ——— */}
-                <section
-                    id="work"
-                    data-mascot-line="Start with the first one — it's my favourite."
-                    data-mascot-mood="smirk"
-                    className="scroll-mt-16 sm:scroll-mt-20 pt-6 pb-14 sm:py-20 md:py-28"
-                >
-                    <div className="mx-auto max-w-6xl px-4 sm:px-6 md:px-12">
-                        <SectionHeading index="01" label="Work" title="Selected work" />
+                <section id="work" className="scroll-mt-20 pb-24 sm:pb-32">
+                    <div className="nx-stack mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:px-6 md:gap-16 md:px-12">
+                        {cases.map((p, i) => (
+                            <CaseCard key={p.index} project={p} accent={PROJECT_ACCENTS[i % PROJECT_ACCENTS.length]} index={i} />
+                        ))}
+                    </div>
 
-                        <CaseCard project={featured} accent={PROJECT_ACCENTS[0]} featured />
-
-                        <div className="mt-10 sm:mt-16 grid grid-cols-1 gap-x-10 gap-y-10 sm:gap-y-14 md:grid-cols-2">
-                            {rest.map((p, i) => (
-                                <CaseCard key={p.index} project={p} accent={PROJECT_ACCENTS[(i + 1) % PROJECT_ACCENTS.length]} />
-                            ))}
-                        </div>
-
-                        <div className="mt-10 sm:mt-16 flex justify-center">
-                            <a href="/portfolio" className="px-btn w-full sm:w-auto justify-center text-center">
-                                See all {STORY_PROJECTS.length} case studies <ArrowRight className="h-4 w-4" />
-                            </a>
-                        </div>
+                    <div className="mt-14 flex justify-center px-4 sm:mt-20">
+                        <a href="/portfolio" className="nx-btn nx-btn--ghost w-full sm:w-auto">
+                            See all {STORY_PROJECTS.length} case studies <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </a>
                     </div>
                 </section>
 
                 {/* ——— About ——— */}
-                <section
-                    id="about"
-                    data-mascot-line="The short version of me. No skill bars, promise."
-                    data-mascot-mood="smirk"
-                    className="scroll-mt-16 sm:scroll-mt-20 border-y border-[var(--px-line)] bg-[var(--px-bg-2)] py-14 sm:py-20 md:py-28"
-                >
-                    <div className="mx-auto max-w-6xl px-4 sm:px-6 md:px-12">
-                        <SectionHeading index="02" label="About" title="Design that ships." />
+                <section id="about" className="nx-glow scroll-mt-20 px-4 py-24 sm:px-6 sm:py-32">
+                    <h2 className="sr-only">About</h2>
+                    <ul className="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center text-lg text-[#ececec] sm:gap-6 sm:text-[1.6rem]">
+                        {ABOUT_LINES.map((line, i) => (
+                            <li key={line.pill} className="px-reveal flex flex-wrap items-center justify-center gap-x-3 gap-y-2" style={{ transitionDelay: `${i * 70}ms` }}>
+                                {line.before && <span className={i === 0 ? 'font-bold text-white' : undefined}>{line.before}</span>}
+                                <span className="nx-pill">{line.pill}</span>
+                                {line.after && <span>{line.after}</span>}
+                            </li>
+                        ))}
+                    </ul>
+                    <p className="px-reveal mx-auto mt-20 max-w-5xl text-center text-2xl font-bold leading-snug tracking-tight text-white sm:mt-28 sm:text-[1.85rem]">
+                        {ABOUT_CLOSING}
+                    </p>
+                </section>
 
-                        <div className="px-reveal grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-12">
-                            <div className="space-y-4 sm:space-y-5 text-base sm:text-lg leading-relaxed text-[var(--px-ink)] lg:col-span-7">
-                                <p>
-                                    I started in product design and kept moving closer to implementation. My best work happens{' '}
-                                    <strong className="font-semibold">between design and engineering</strong> — understanding the user problem,
-                                    shaping the interaction, building the system behind the interface, and shipping it with the team. That's what led
-                                    me to UX Engineering.
-                                </p>
-                                <p>
-                                    AI is part of my toolkit for prototyping and workflow automation. The responsibility stays human: make the problem
-                                    clearer, the interface more useful, and the implementation more resilient.
-                                </p>
-                            </div>
+                {/* ——— Skills + FAQ ——— */}
+                <section className="relative isolate overflow-hidden px-4 pb-24 pt-10 sm:px-6 sm:pb-32">
+                    <div className="nx-rings" aria-hidden="true" />
+                    <div className="mx-auto max-w-5xl">
+                        <h2 className="px-reveal text-3xl text-neutral-100 sm:text-4xl">Skills</h2>
+                        <ul className="mt-8 flex flex-wrap gap-3">
+                            {SKILLS.map((s) => (
+                                <li key={s} className="nx-chip px-reveal" style={{ transitionDelay: `${(SKILLS.indexOf(s) % 8) * 50}ms` }}>
+                                    {s}
+                                </li>
+                            ))}
+                        </ul>
 
-                            <dl className="self-start border-t border-[var(--px-line)] text-sm lg:col-span-4 lg:col-start-9">
-                                {ABOUT_FACTS.map((f) => (
-                                    <div key={f.label} className="flex items-baseline justify-between gap-4 border-b border-[var(--px-line)] py-2.5 sm:py-3">
-                                        <dt className="font-pixel-label text-[11px] text-[var(--px-dim)]">{f.label}</dt>
-                                        <dd className="text-right text-[var(--px-ink)]">{f.value}</dd>
-                                    </div>
-                                ))}
-                            </dl>
+                        <h2 className="px-reveal mt-28 text-3xl text-neutral-100 sm:mt-40 sm:text-4xl">FAQ</h2>
+                        <div className="mt-8">
+                            {FAQ.map((f, i) => (
+                                <details key={f.q} className="nx-faq px-reveal group border-b border-white/15" open={i === 0}>
+                                    <summary className="flex items-center justify-between gap-6 py-6 text-xl text-neutral-100 sm:py-7 sm:text-2xl">
+                                        {f.q}
+                                        <ChevronRight className="nx-chev h-6 w-6 shrink-0 text-neutral-400" aria-hidden="true" />
+                                    </summary>
+                                    <p className="nx-answer max-w-4xl pb-7 text-base leading-relaxed text-neutral-300 sm:text-lg">{f.a}</p>
+                                </details>
+                            ))}
                         </div>
                     </div>
                 </section>
@@ -252,26 +262,31 @@ export function PixelHome() {
                 <ContactSection onCopy={copyEmail} copied={copied} />
             </main>
 
-            <PixelFooter />
+            <footer className="border-t border-white/10 py-8 text-sm text-neutral-500">
+                <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 md:px-12">
+                    <span>© {new Date().getFullYear()} Elias Ricardo</span>
+                    <span>Built with Astro + React</span>
+                </div>
+            </footer>
         </div>
     );
 }
 
-function CaseCard({ project, accent, featured = false }: { project: StoryProject; accent: string; featured?: boolean }) {
-    const line = CASE_LINES[project.index];
+function CaseCard({ project, accent, index }: { project: StoryProject; accent: string; index: number }) {
+    const flip = index % 2 === 1;
     return (
         <article
-            className={`px-work ${featured ? '' : 'px-reveal'} group grid grid-cols-1 gap-5 sm:gap-6 ${featured ? 'lg:grid-cols-12 lg:items-center lg:gap-12' : ''}`}
-            onMouseEnter={() => line && mascotReact({ ...line, hold: 1400 })}
+            className={`nx-card px-work group grid grid-cols-1 items-center gap-8 p-5 sm:p-8 md:grid-cols-2 md:gap-12 md:p-12 ${flip ? 'nx-card--flip' : ''}`}
+            style={{ '--i': index } as CSSProperties}
         >
-            <CaseCover project={project} accent={accent} className={featured ? 'lg:col-span-7' : ''} />
+            <CaseCover project={project} accent={accent} className={flip ? 'md:order-2' : ''} />
 
-            <div className={`flex flex-col items-start gap-2.5 sm:gap-3 ${featured ? 'lg:col-span-5' : ''}`}>
-                <p className="font-pixel-label text-[11px] text-[var(--px-dim)]">{[project.period, project.metric].filter(Boolean).join(' · ')}</p>
-                <h3 className={`text-[var(--px-ink)] ${featured ? 'text-2xl sm:text-3xl md:text-4xl' : 'text-xl sm:text-2xl md:text-3xl'}`}>{project.title}</h3>
-                <p className="text-sm sm:text-base leading-relaxed text-[var(--px-muted)]">{project.description}</p>
-                <a href={project.link} className="mt-1 sm:mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--px-ink)] underline decoration-[var(--px-line)] underline-offset-4 hover:decoration-[var(--px-ink)]">
-                    Read case study <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <div className="relative flex flex-col items-start gap-4">
+                <p className="text-xs uppercase tracking-[0.14em] text-neutral-500">{[project.period, project.metric].filter(Boolean).join(' · ')}</p>
+                <h3 className="text-2xl text-white sm:text-3xl md:text-[2.15rem]">{project.title}</h3>
+                <p className="text-sm leading-relaxed text-neutral-400 sm:text-base">{project.description}</p>
+                <a href={project.link} className="nx-btn nx-btn--solid nx-btn--sm mt-4 md:mt-8">
+                    Read case <span className="sr-only">: {project.title}</span>
                 </a>
             </div>
         </article>
@@ -280,33 +295,31 @@ function CaseCard({ project, accent, featured = false }: { project: StoryProject
 
 function ContactSection({ onCopy, copied }: { onCopy: () => void; copied: boolean }) {
     return (
-        <section id="contact" data-mascot-line="Your move." data-mascot-mood="smirk" className="px-dark scroll-mt-16 sm:scroll-mt-20 bg-[var(--px-panel-2)] text-[var(--px-on-sign)]">
-            <div className="mx-auto flex max-w-6xl flex-col items-start gap-5 sm:gap-6 px-4 py-16 sm:py-24 md:px-12 md:py-28">
-                <p className="font-pixel-label text-[11px] text-white/60">03 · Get in touch</p>
-                <h2 className="text-4xl text-white sm:text-5xl md:text-6xl font-semibold">Let's talk.</h2>
-                <p className="max-w-xl text-base sm:text-lg leading-relaxed text-white/75">
-                    I'm open to Senior Product Designer, UX Engineer and Design Engineer roles where product design and frontend engineering meet.
+        <section id="contact" className="nx-glow scroll-mt-20 border-t border-white/10 px-4 py-24 text-center sm:px-6 sm:py-32">
+            <div className="px-reveal mx-auto flex max-w-2xl flex-col items-center gap-6">
+                <h2 className="nx-fade-text text-5xl sm:text-6xl md:text-7xl">Let's talk.</h2>
+                <p className="text-base leading-relaxed text-neutral-300 sm:text-lg">
+                    I'm open to Senior Product Designer roles: full-time, remote, and open to USD contracts.
                 </p>
-                <p className="font-pixel-label text-[11px] text-white/60">Full-time · Remote · Open to USD contracts</p>
 
-                <div className="mt-2 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
-                    <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="px-btn px-btn--primary justify-center text-center">
+                <div className="mt-3 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
+                    <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="nx-btn nx-btn--solid w-full sm:w-auto">
                         Schedule a call
                         <NewTab />
                     </a>
-                    <button type="button" onClick={onCopy} className="px-btn justify-center text-center">
-                        {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                    <button type="button" onClick={onCopy} className="nx-btn nx-btn--ghost w-full sm:w-auto">
+                        {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
                         {copied ? 'Copied' : STORY_IDENTITY.email}
                     </button>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center gap-6 text-sm text-white/75">
-                    <a href={STORY_IDENTITY.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-white">
-                        <Github className="h-4 w-4" aria-hidden="true" /> GitHub
-                        <NewTab />
-                    </a>
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-6 text-sm text-neutral-400">
                     <a href={STORY_IDENTITY.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-white">
                         <Linkedin className="h-4 w-4" aria-hidden="true" /> LinkedIn
+                        <NewTab />
+                    </a>
+                    <a href={STORY_IDENTITY.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-white">
+                        <Github className="h-4 w-4" aria-hidden="true" /> GitHub
                         <NewTab />
                     </a>
                     <a href={STORY_IDENTITY.medium} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-white">

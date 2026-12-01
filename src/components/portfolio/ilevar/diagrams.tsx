@@ -78,12 +78,12 @@ export function LessonFlow() {
                     {TEACHER_BEFORE.map((s) => (
                         <Node key={s.label} step={s} />
                     ))}
-                    <div className="relative row-span-2 flex flex-col justify-between gap-3 rounded-lg bg-[var(--px-ink)] p-3 text-white">
+                    <div className="relative row-span-2 flex flex-col justify-between gap-3 rounded-lg bg-[var(--px-ink)] p-3 text-black">
                         <div className="flex flex-col gap-1.5">
-                            <span className="font-pixel-label w-fit rounded bg-white/15 px-1.5 py-0.5 text-[9px]">Together, live</span>
+                            <span className="font-pixel-label w-fit rounded bg-black/10 px-1.5 py-0.5 text-[9px]">Together, live</span>
                             <p className="text-sm font-medium leading-snug">The live room: video, the activity and chat on one screen</p>
                         </div>
-                        <p className="font-mono text-[10px] leading-tight text-white/60">/room/:lessonId</p>
+                        <p className="font-mono text-[10px] leading-tight text-black/60">/room/:lessonId</p>
                         <ArrowRight className="absolute -right-[15px] top-1/2 z-10 h-3.5 w-3.5 -translate-y-1/2 text-[var(--px-dim)]" aria-hidden="true" />
                     </div>
                     {TEACHER_AFTER.map((s, i) => (
