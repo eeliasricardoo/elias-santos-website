@@ -5,18 +5,17 @@ import { ArrowRight, BookOpen, Check, ChevronRight, Copy, Github, Linkedin } fro
 import { STORY_COMPANIES, STORY_IDENTITY, STORY_PROJECTS, PROJECT_ACCENTS, type StoryProject } from '@/components/landing/story-data';
 import { CaseCover } from './CaseCover';
 import { NewTab } from './PixelChrome';
-import { ABOUT_LINES, ABOUT_CLOSING, FAQ, HERO_INTRO, SKILLS } from './pixel-copy';
+import { ABOUT_LINES, ABOUT_CLOSING, FAQ, HERO_INTRO, HOW_I_WORK } from './pixel-copy';
 
 const CALENDLY = 'https://calendly.com/eeliasricardoo';
 /**
- * The cases shown on the home page, in order of impact for a senior product design role:
- * ilevar, its design system, the two with hard numbers or real users, then Saile as a craft
- * piece (still in development). Ranking, ChatAI, Carousel and the explorations live in /portfolio.
+ * The cases shown on the home page: ilevar, its design system, then the two with hard numbers
+ * or real users. Support Queue, Saile, Ranking, ChatAI, Carousel and the explorations live in /portfolio.
  */
 /** Logos with filled shapes turn into solid white blocks when flattened, so they only lose their colour. */
 const GREY_LOGOS = new Set(['Stanley Black & Decker', 'Solvedex', 'Superbid']);
 
-const HOME_CASES = ['02', '10', '01', '03', '04', '11'];
+const HOME_CASES = ['02', '10', '03', '01'];
 
 /** Adds `.is-in` to every `.px-reveal` once it scrolls into view. */
 function useReveal() {
@@ -235,14 +234,16 @@ export function PixelHome() {
                 <section className="relative isolate overflow-hidden px-4 pb-24 pt-10 sm:px-6 sm:pb-32">
                     <div className="nx-rings" aria-hidden="true" />
                     <div className="mx-auto max-w-5xl">
-                        <h2 className="px-reveal text-3xl text-neutral-100 sm:text-4xl">Skills</h2>
-                        <ul className="mt-8 flex flex-wrap gap-3">
-                            {SKILLS.map((s) => (
-                                <li key={s} className="nx-chip px-reveal" style={{ transitionDelay: `${(SKILLS.indexOf(s) % 8) * 50}ms` }}>
-                                    {s}
+                        <h2 className="px-reveal text-3xl text-neutral-100 sm:text-4xl">How I work</h2>
+                        <ol className="mt-8 grid gap-4 sm:grid-cols-2">
+                            {HOW_I_WORK.map((step, i) => (
+                                <li key={step.title} className="px-reveal rounded-2xl border border-white/12 bg-black/60 p-6 sm:p-7" style={{ transitionDelay: `${i * 70}ms` }}>
+                                    <span className="text-sm tabular-nums text-neutral-400">0{i + 1}</span>
+                                    <h3 className="mt-3 text-xl text-white sm:text-2xl">{step.title}</h3>
+                                    <p className="mt-2 text-sm leading-relaxed text-neutral-300 sm:text-base">{step.text}</p>
                                 </li>
                             ))}
-                        </ul>
+                        </ol>
 
                         <h2 className="px-reveal mt-28 text-3xl text-neutral-100 sm:mt-40 sm:text-4xl">FAQ</h2>
                         <div className="mt-8">
@@ -263,7 +264,7 @@ export function PixelHome() {
                 <ContactSection onCopy={copyEmail} copied={copied} />
             </main>
 
-            <footer className="border-t border-white/10 py-8 text-sm text-neutral-500">
+            <footer className="border-t border-white/10 py-8 text-sm text-neutral-400">
                 <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 md:px-12">
                     <span>© {new Date().getFullYear()} Elias Ricardo</span>
                     <span>Built with Astro + React</span>
@@ -283,9 +284,12 @@ function CaseCard({ project, accent, index }: { project: StoryProject; accent: s
             <CaseCover project={project} accent={accent} className={flip ? 'md:order-2' : ''} />
 
             <div className="relative flex flex-col items-start gap-4">
-                <p className="text-xs uppercase tracking-[0.14em] text-neutral-500">{[project.period, project.metric].filter(Boolean).join(' · ')}</p>
+                {project.period && <p className="text-xs uppercase tracking-[0.14em] text-neutral-400">{project.period}</p>}
                 <h3 className="text-2xl text-white sm:text-3xl md:text-[2.15rem]">{project.title}</h3>
-                <p className="text-sm leading-relaxed text-neutral-400 sm:text-base">{project.description}</p>
+                {project.metric && (
+                    <p className="border-l-2 border-white/40 pl-4 text-xl font-medium leading-snug tracking-tight text-white sm:text-2xl">{project.metric}</p>
+                )}
+                <p className="text-sm leading-relaxed text-neutral-300 sm:text-base">{project.description}</p>
                 <a href={project.link} className="nx-btn nx-btn--solid nx-btn--sm mt-4 md:mt-8">
                     Read case <span className="sr-only">: {project.title}</span>
                 </a>
