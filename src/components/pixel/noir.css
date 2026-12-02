@@ -169,6 +169,18 @@ body.px-root::after {
   pointer-events: none;
 }
 
+.nx-glow--fixed::before,
+.nx-glow--fixed::after {
+  will-change: transform;
+}
+
+/* Phones: one light instead of two, so the always-on layer stays cheap. */
+@media (max-width: 767px) {
+  .nx-glow--fixed::after {
+    display: none;
+  }
+}
+
 /* Page-top spotlight on subpages: fades out before the content gets dense. */
 .nx-glow--top {
   -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent);

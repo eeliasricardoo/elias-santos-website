@@ -79,21 +79,12 @@ export const ABOUT_LINES: { before?: string; pill: string; after?: string }[] = 
 
 export const ABOUT_CLOSING = 'Making complex products clear for the people who use them.';
 
-export const SKILLS = [
-    'Product Design',
-    'UX/UI Design',
-    'Figma',
-    'Design Systems',
-    'Componentization',
-    'High-fidelity Prototyping',
-    'Interaction Design',
-    'UX Research',
-    'Usability Testing',
-    'Accessibility',
-    'Framer',
-    'React',
-    'Next.js',
-    'AI Prototyping',
+/** Same process as the FAQ answer, split into the four things that decide the outcome. */
+export const HOW_I_WORK: { title: string; text: string }[] = [
+    { title: 'Start with the problem', text: 'Who has it, how often, and what it costs them, before any screen exists.' },
+    { title: 'Build on components', text: 'High-fidelity Figma on a design system, so every screen is consistent and ready for developers.' },
+    { title: 'Prototype the risky parts', text: 'Framer or React where a flow needs real behaviour, tested with real users when I can.' },
+    { title: 'Measure after launch', text: 'Analytics and Clarity show what people do next. I agree on the metric before the work starts.' },
 ];
 
 export const FAQ: { q: string; a: string }[] = [
