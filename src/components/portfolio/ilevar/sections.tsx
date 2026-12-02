@@ -5,6 +5,7 @@ import { CaseStudySection } from '../ui/CaseStudySection';
 import { BrowserFrame } from '../ui/BrowserFrame';
 import { ZoomImage } from '../ui/ZoomImage';
 import { ClaritySignals, LessonFlow, RoomStates } from './diagrams';
+import { BannerPanelArt, GroupedButtonsArt, ReopenArt, StatusColumnArt } from './findings-motion';
 
 const LIVE_URL = 'https://ilevar.com';
 const FIGMA_URL = 'https://www.figma.com/design/7Jp9KZAPYgKUxvl5a5yVWQ/Ilevar-%E2%80%94-Design-system';
@@ -353,20 +354,85 @@ export function BuildSection() {
     );
 }
 
+const FINDINGS: { Art: () => JSX.Element; tag: string; title: string; problem: string; decision: string; status: string }[] = [
+    {
+        Art: StatusColumnArt,
+        tag: 'Dashboard',
+        title: 'The status I needed was one click too deep',
+        problem:
+            'A school administrator wanted to know whether teachers were following the material. The "off the trail" mark existed, but only inside the student profile, so checking meant opening each one.',
+        decision:
+            'Show it where the eye already is: the lesson status column on the dashboard, next to "Finished" and "No show". Same place, same pattern, no new screen.',
+        status: 'Ticket closed the same day it was opened.',
+    },
+    {
+        Art: ReopenArt,
+        tag: 'Undo',
+        title: 'A mistake with no way back',
+        problem:
+            'A school marked a lesson as finished by mistake and could not find how to undo it. "Reopen" existed, but only in the stage menu of the learning trail. Off-trail lessons had no button, and a lesson finished before its scheduled time did not show in the history at all.',
+        decision:
+            'Put Reopen in the history of the student profile, behind a confirmation, for the people allowed to use it. A manager who could see the button but got an error is the same rule: show an action only to the roles that can complete it.',
+        status: 'Designed and specified. Not shipped yet.',
+    },
+    {
+        Art: BannerPanelArt,
+        tag: 'States',
+        title: 'The banner that covered its own exit',
+        problem:
+            'While an owner views the app as a teacher, a yellow banner stays on top. It covered the header of the teacher manual panel, hiding the title and the close button, and the first click on "Exit" only closed the panel.',
+        decision:
+            'The panel starts below the banner, and one click on Exit leaves the mode. Found in QA, not by a customer, by running the two features together.',
+        status: 'Closed two days after it was reported.',
+    },
+    {
+        Art: GroupedButtonsArt,
+        tag: 'AI homework',
+        title: 'More exercises, fewer finished homeworks',
+        problem:
+            'After a change on 9 November, the median homework went from 3 exercises to 9. In the school\'s own usage, the share handed in within 7 days fell from 44% to 30%, while the median time dropped from 5.9 to 4.8 minutes.',
+        decision:
+            'My hypothesis is that nine separate buttons make the task look bigger than it is. The proposal is one button per exercise type with progress inside it (1/3, 2/3, 3/3). The cause is not proven, so the first step is asking the teacher which screen they saw it on.',
+        status: 'Open. Measured, not yet solved.',
+    },
+];
+
 export function SupportSection() {
     return (
-        <CaseStudySection eyebrow="Support" index={8} title="Support is part of the interface">
+        <CaseStudySection eyebrow="Research" index={8} title="Tickets are my user research">
             <p>
-                Teachers and school owners have a help widget inside the product with three things: short guides, a changelog of what
-                shipped, and a ticket form. A ticket goes to one of four queues (technical, pedagogical, financial or feedback) with a
-                severity, and it automatically carries the page the person was on and their browser. I do not have to ask "where were you
-                when it happened?".
+                Teachers and school owners have a help widget inside the product with guides, a changelog and a ticket form. A ticket
+                carries the page the person was on and their browser, so I never have to ask where they were. It reaches me as a draft user
+                story, and I decide whether the answer is a copy change, a different pattern or a new flow. Across 53 closed tickets, the
+                median time from opening to closing was about a day.
             </p>
             <p>
-                Because I am also the one who answers, the ticket and the fix sit with the same person. A confusing screen is something I
-                can redraw and ship, not a request I pass along. The public site makes the same promise to schools: every issue is followed
-                through, and they are told when the fix is live.
+                Four of them, chosen because they changed how a screen works and not just what it says. I name no school or person.
             </p>
+            <ol className="flex flex-col gap-4">
+                {FINDINGS.map((f, i) => (
+                    <li key={f.title} className="rounded-2xl border border-white/12 bg-black/60 p-6 sm:p-7">
+                        <p className="text-xs uppercase tracking-[0.14em] text-[var(--px-dim)]">
+                            0{i + 1} · {f.tag}
+                        </p>
+                        <h3 className="mt-2 text-xl text-white sm:text-2xl">{f.title}</h3>
+                        <div className="mt-5">
+                            <f.Art />
+                        </div>
+                        <dl className="mt-4 grid gap-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                            <div>
+                                <dt className="text-white">What happened</dt>
+                                <dd>{f.problem}</dd>
+                            </div>
+                            <div>
+                                <dt className="text-white">What I decided</dt>
+                                <dd>{f.decision}</dd>
+                            </div>
+                        </dl>
+                        <p className="mt-4 text-sm text-[var(--px-dim)]">{f.status}</p>
+                    </li>
+                ))}
+            </ol>
             <Clip
                 name="human-support"
                 label="A chat between a school and the ilevar team: the school asks for something, the team answers and delivers it."
