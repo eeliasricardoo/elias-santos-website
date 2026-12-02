@@ -137,6 +137,38 @@ body.px-root::after {
   100% { transform: translate3d(-14%, 3%, 0) scale(1.05); }
 }
 
+/* Hero spotlight: the two lights wander further and faster, crossing each other like on the Framer site. */
+.nx-glow--hero::before {
+  animation: nx-roam-a 9s ease-in-out infinite alternate;
+}
+
+.nx-glow--hero::after {
+  animation: nx-roam-b 7s ease-in-out infinite alternate;
+}
+
+@keyframes nx-roam-a {
+  0% { transform: translate3d(-30%, -6%, 0) scale(0.9); }
+  35% { transform: translate3d(-4%, 12%, 0) scale(1.2); }
+  70% { transform: translate3d(18%, -10%, 0) scale(1); }
+  100% { transform: translate3d(32%, 6%, 0) scale(1.15); }
+}
+
+@keyframes nx-roam-b {
+  0% { transform: translate3d(34%, 10%, 0) scale(1.25); }
+  40% { transform: translate3d(6%, -14%, 0) scale(0.9); }
+  75% { transform: translate3d(-20%, 8%, 0) scale(1.2); }
+  100% { transform: translate3d(-34%, -8%, 0) scale(1); }
+}
+
+/* Whole-page spotlight: pinned to the viewport, so it stays behind every section while scrolling. */
+.nx-glow--fixed {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 /* Page-top spotlight on subpages: fades out before the content gets dense. */
 .nx-glow--top {
   -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent);
@@ -248,29 +280,6 @@ body.px-root::after {
   background: #000;
   border: 1px solid rgba(255, 255, 255, 0.13);
   border-radius: 999px;
-}
-
-/* A soft orb of light that drifts across the pill and lights the letters it passes. */
-.nx-pill::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 1.5em;
-  height: 1.5em;
-  margin: -0.75em 0 0 -0.75em;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.3) 35%, transparent 70%);
-  filter: blur(3px);
-  mix-blend-mode: screen;
-  pointer-events: none;
-  animation: nx-orb 4.8s ease-in-out infinite alternate;
-}
-
-@keyframes nx-orb {
-  0% { left: 8%; opacity: 0.5; }
-  50% { opacity: 1; }
-  100% { left: 92%; opacity: 0.5; }
 }
 
 /* Skill tags */
@@ -418,7 +427,6 @@ body.px-root::after {
   .nx-glow::before,
   .nx-glow::after,
   .nx-rings,
-  .nx-pill::after,
   .nx-btn--solid,
   .px-root .px-btn--primary,
   .nx-in {

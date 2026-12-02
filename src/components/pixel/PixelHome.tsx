@@ -138,12 +138,13 @@ export function PixelHome() {
     const cases = HOME_CASES.map((index) => STORY_PROJECTS.find((p) => p.index === index)).filter((p): p is StoryProject => Boolean(p));
 
     return (
-        <div className="px-root min-h-screen overflow-x-clip">
+        <div className="px-root relative isolate min-h-screen overflow-x-clip">
+            <div aria-hidden="true" className="nx-glow nx-glow--hero nx-glow--fixed" />
             <Header />
 
             <main id="main-content">
                 {/* ——— Hero ——— */}
-                <section id="top" className="nx-glow flex min-h-[calc(100svh-61px)] flex-col items-center justify-center px-4 pb-16 pt-14 text-center sm:px-6">
+                <section id="top" className="flex min-h-[calc(100svh-61px)] flex-col items-center justify-center px-4 pb-16 pt-14 text-center sm:px-6">
                     <div className="nx-in relative mb-9 flex flex-col items-center">
                         <img
                             src="/optimized/profile-photo-1080w.webp"
@@ -214,7 +215,7 @@ export function PixelHome() {
                 </section>
 
                 {/* ——— About ——— */}
-                <section id="about" className="nx-glow scroll-mt-20 px-4 py-24 sm:px-6 sm:py-32">
+                <section id="about" className="scroll-mt-20 px-4 py-24 sm:px-6 sm:py-32">
                     <h2 className="sr-only">About</h2>
                     <ul className="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center text-lg text-[#ececec] sm:gap-6 sm:text-[1.6rem]">
                         {ABOUT_LINES.map((line, i) => (
@@ -295,7 +296,7 @@ function CaseCard({ project, accent, index }: { project: StoryProject; accent: s
 
 function ContactSection({ onCopy, copied }: { onCopy: () => void; copied: boolean }) {
     return (
-        <section id="contact" className="nx-glow scroll-mt-20 border-t border-white/10 px-4 py-24 text-center sm:px-6 sm:py-32">
+        <section id="contact" className="scroll-mt-20 border-t border-white/10 px-4 py-24 text-center sm:px-6 sm:py-32">
             <div className="px-reveal mx-auto flex max-w-2xl flex-col items-center gap-6">
                 <h2 className="nx-fade-text text-5xl sm:text-6xl md:text-7xl">Let's talk.</h2>
                 <p className="text-base leading-relaxed text-neutral-300 sm:text-lg">
