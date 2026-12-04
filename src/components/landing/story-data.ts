@@ -118,8 +118,6 @@ export interface StoryProject {
     external?: boolean;
     /** Real product screenshot for the card cover. Without one the card falls back to the coded mock. */
     cover?: string;
-    /** Landing-style cover: placeholder headline over a brand gradient, with `cover` shown in a window. */
-    hero?: { headline: string; sub: string; from: string; to: string };
     /** Canvas colour behind the cover screenshot. */
     tint: string;
     /** The case in three lines, shown at the top of its case study. */
@@ -151,7 +149,6 @@ export const STORY_PROJECTS: readonly StoryProject[] = [
         metric: '80min → 10–20min',
         period: '2025',
         cover: '/portfolios/sfmc-magic-builder/interface-top.webp',
-        hero: { headline: "Campaign emails in 10 minutes, not 80.", sub: "A visual builder for Salesforce Marketing Cloud.", from: '#34309a', to: '#131230' },
         tint: '#e8e6f5',
         summary: {
             problem: "Campaign emails at Serasa Experian were hand-coded in HTML for Salesforce Marketing Cloud. Each one took about 80 minutes.",
@@ -206,7 +203,6 @@ export const STORY_PROJECTS: readonly StoryProject[] = [
         metric: 'avg wait −22%',
         period: '2024',
         cover: '/portfolios/fila-atendimento/10.webp',
-        hero: { headline: "The longest wait goes first.", sub: "Triage and assignment for omnichannel support.", from: '#0f5552', to: '#081c1f' },
         tint: '#e5e8ee',
         summary: {
             problem: "Support had no triage. Every ticket sat in one pool, and customers waited longer than needed for a first human reply.",
@@ -226,7 +222,6 @@ export const STORY_PROJECTS: readonly StoryProject[] = [
         metric: 'Sub-100ms Sync',
         period: '2023',
         cover: '/portfolios/ranking/ranking.png',
-        hero: { headline: "A leaderboard that keeps everyone playing.", sub: "Real-time ranking for an EdTech platform.", from: '#9a5410', to: '#2a1505' },
         tint: '#f4ead9',
         summary: {
             problem: "An EdTech platform wanted more student engagement from a ranking that stays competitive without discouraging anyone.",
@@ -246,7 +241,6 @@ export const STORY_PROJECTS: readonly StoryProject[] = [
         metric: 'Multimodal AI Stream',
         period: '2025',
         cover: '/portfolios/ventus/Imge.webp',
-        hero: { headline: "Text, images and models in one chat.", sub: "A sandbox for streaming and model orchestration.", from: '#44248a', to: '#0f0a20' },
         tint: '#e3e4f0',
         summary: {
             problem: "I didn't want to learn token streaming and model orchestration for the first time on a client deadline.",
@@ -265,7 +259,6 @@ export const STORY_PROJECTS: readonly StoryProject[] = [
         metric: '−90% creation time',
         period: '2025',
         cover: '/portfolios/carousel-builder/carousel-builder-cover.webp',
-        hero: { headline: "From a paragraph to a carousel.", sub: "AI structures the slides; you pick the theme.", from: '#8a1f5f', to: '#1f0a18' },
         tint: '#f0e3ec',
         summary: {
             problem: "Turning long-form text into a social carousel by hand is slow.",
@@ -284,7 +277,6 @@ export const STORY_PROJECTS: readonly StoryProject[] = [
         metric: 'Concept · AR glasses',
         period: '2025',
         cover: '/portfolios/spatial-home/spatial-home-menu.webp',
-        hero: { headline: "Your home becomes the interface.", sub: "A gesture-controlled AR experience for the connected home.", from: '#0a364a', to: '#061622' },
         tint: '#d8eef4',
         summary: {
             problem: "Smart home control is fragmented across physical remotes, separate phone apps, and confusing device lists.",
@@ -303,7 +295,6 @@ export const STORY_PROJECTS: readonly StoryProject[] = [
         metric: 'Design challenge · Jobsite mobile',
         period: '2026',
         cover: '/portfolios/stanley-black-decker/hero-cover.webp',
-        hero: { headline: "Jobsite tools, ready before work begins.", sub: "A centralized Morning Setup flow for professional crew leaders.", from: '#231e07', to: '#0a0802' },
         tint: '#f5ecd6',
         summary: {
             problem: "Jobsite crew leaders face morning chaos: tools in different trucks, uncharged batteries, and task confusion without a single source of truth.",
@@ -340,7 +331,6 @@ export const STORY_PROJECTS: readonly StoryProject[] = [
         metric: '46 screens · 8 modules',
         period: '2026',
         cover: '/portfolios/saile/reference-cover.webp',
-        hero: { headline: 'One knob to sound like your reference.', sub: 'A vocal plugin for FL Studio, designed in Figma.', from: '#4a4438', to: '#111010' },
         tint: '#e9e9ec',
         summary: {
             problem: "Mixing a vocal means knowing which of eight engineer-named tools fixes what you hear, so most producers just compare by ear against a favourite song.",
