@@ -12,8 +12,8 @@ const CALENDLY = 'https://calendly.com/eeliasricardoo';
  * The cases shown on the home page: ilevar, its design system, then the two with hard numbers
  * or real users. Support Queue, Saile, Ranking, ChatAI, Carousel and the explorations live in /portfolio.
  */
-/** Logos with filled shapes turn into solid white blocks when flattened, so they only lose their colour. */
-const GREY_LOGOS = new Set(['Stanley Black & Decker', 'Solvedex', 'Superbid']);
+/** Near-black wordmarks vanish on the black band, so these flip to white; every other logo keeps its own colours. */
+const DARK_LOGOS = new Set(['Toolzz', 'Oliver Agency', 'Trailmerge']);
 
 const HOME_CASES = ['02', '10', '03', '01'];
 
@@ -187,7 +187,7 @@ export function PixelHome() {
                                         src={c.logo}
                                         alt={i < STORY_COMPANIES.length ? c.name : ''}
                                         loading="lazy"
-                                        className={`${GREY_LOGOS.has(c.name) ? 'nx-logo--grey' : 'nx-logo'} max-h-full max-w-full object-contain`}
+                                        className={`${DARK_LOGOS.has(c.name) ? 'nx-logo--ink' : 'nx-logo'} max-h-full max-w-full object-contain`}
                                         style={{
                                             transform: c.name === 'Serasa Experian' ? 'scale(1.7)' : c.scale ? `scale(${c.scale})` : undefined,
                                         }}
@@ -232,7 +232,6 @@ export function PixelHome() {
 
                 {/* ——— Skills + FAQ ——— */}
                 <section className="relative isolate overflow-hidden px-4 pb-24 pt-10 sm:px-6 sm:pb-32">
-                    <div className="nx-rings" aria-hidden="true" />
                     <div className="mx-auto max-w-5xl">
                         <h2 className="px-reveal text-3xl text-neutral-100 sm:text-4xl">How I work</h2>
                         <ol className="mt-8 grid gap-4 sm:grid-cols-2">
