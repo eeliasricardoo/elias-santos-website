@@ -1,44 +1,30 @@
 'use client';
 
+import type { ReactNode } from 'react';
+import { CaseIcon } from './TestCard';
 
 interface AdjustmentCardProps {
-  icon: string;
+  /** SVG path data (24×24, stroked) or a ready icon node. */
+  icon: string | ReactNode;
   title: string;
   description: string;
+  /** Optional illustration shown beside the text on wide screens. */
+  visual?: ReactNode;
 }
 
-export function AdjustmentCard({
-  icon,
-  title,
-  description,
-}: AdjustmentCardProps) {
+export function AdjustmentCard({ icon, title, description, visual }: AdjustmentCardProps) {
   return (
-    <div className='flex items-start space-x-4'>
-      <div
-        className='w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-1'
-        style={{ backgroundColor: 'color-mix(in srgb, var(--brand, hsl(var(--foreground))) 18%, transparent)' }}
-      >
-        <svg
-          className='w-4 h-4'
-          style={{ color: 'var(--brand, hsl(var(--foreground)))' }}
-          fill='none'
-          stroke='currentColor'
-          viewBox='0 0 24 24'
-        >
-          <path
-            strokeLinecap='round'
-            strokeLinejoin='round'
-            strokeWidth={2}
-            d={icon}
-          />
-        </svg>
+    <div className='flex flex-col gap-5 rounded-[20px] border border-white/10 bg-white/[0.025] p-5 sm:p-6 md:flex-row md:items-center md:gap-8'>
+      <div className='flex min-w-0 flex-1 items-start gap-4'>
+        <div className='mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/15 bg-white/[0.07] text-white'>
+          <CaseIcon icon={icon} className='h-[18px] w-[18px]' />
+        </div>
+        <div className='flex min-w-0 flex-col gap-1.5'>
+          <h3 className='text-lg leading-snug text-foreground'>{title}</h3>
+          <p className='text-[15px] leading-relaxed text-muted-foreground'>{description}</p>
+        </div>
       </div>
-      <div>
-        <h3 className='font-semibold text-foreground mb-1'>
-          {title}
-        </h3>
-        <p className='text-muted-foreground'>{description}</p>
-      </div>
+      {visual && <div className='px-case-visual grid shrink-0 place-items-center overflow-hidden rounded-[14px] border border-white/10 p-4 md:w-[300px]'>{visual}</div>}
     </div>
   );
 }

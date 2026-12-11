@@ -215,7 +215,7 @@ export function PersonaSection() {
 
             <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center">
                 <div className="md:col-span-4">
-                    <div className="overflow-hidden rounded-2xl border border-[var(--px-line)] bg-[#12151b] p-6 text-center">
+                    <div className="px-keep-center overflow-hidden rounded-2xl border border-[var(--px-line)] bg-[#12151b] p-6 text-center">
                         <img
                             src={`${IMG}/persona-marco-silva.webp`}
                             alt="Marco Santos - Jobsite Crew Leader"

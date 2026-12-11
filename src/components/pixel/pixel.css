@@ -538,20 +538,34 @@
   max-width: 48rem;
 }
 
-/* Left alignment everywhere, like the landing (legacy pages centred whole chapters). */
-.px-case-main .text-center {
+/* Left alignment everywhere, like the landing (legacy pages centred whole chapters).
+   Mock UIs and illustrations (figures, decorative or role="img" blocks, .px-keep-center)
+   keep their own alignment: a centred URL bar or knob label is part of the drawing. */
+.px-case-main .text-center:not(:is(figure, [aria-hidden="true"], [role="img"], .px-keep-center, .px-case-visual) *, .px-keep-center) {
   text-align: left;
 }
-.px-case-main :is(p, h1, h2, h3, h4, ul).mx-auto {
+.px-case-main :is(p, h1, h2, h3, h4, ul).mx-auto:not(:is(figure, [aria-hidden="true"], [role="img"], .px-keep-center, .px-case-visual) *) {
   margin-inline: 0;
 }
-.px-case-main .text-center:is(.items-center, .flex-col.items-center),
-.px-case-main .text-center > .items-center {
+.px-case-main .text-center:is(.items-center, .flex-col.items-center):not(:is(figure, [aria-hidden="true"], [role="img"], .px-keep-center, .px-case-visual) *, .px-keep-center),
+.px-case-main .text-center:not(:is(figure, [aria-hidden="true"], [role="img"], .px-keep-center, .px-case-visual) *, .px-keep-center) > .items-center {
   align-items: flex-start;
 }
-.px-case-main .text-center > .justify-center,
-.px-case-main .text-center.justify-center {
+.px-case-main .text-center:not(:is(figure, [aria-hidden="true"], [role="img"], .px-keep-center, .px-case-visual) *, .px-keep-center) > .justify-center,
+.px-case-main .text-center.justify-center:not(:is(figure, [aria-hidden="true"], [role="img"], .px-keep-center, .px-case-visual) *, .px-keep-center) {
   justify-content: flex-start;
+}
+/* Closing call-to-action buttons sit under left-aligned copy, so they start on the left too. */
+.px-case-main section.text-center .flex.justify-center:has(> button, > a) {
+  justify-content: flex-start;
+}
+/* …but fixed-size icon tiles keep their glyph centred: the rules above are for text blocks. */
+.px-case-main :is(.w-6, .w-8, .w-10, .w-12, .w-14, .w-16, .w-20):is(.h-6, .h-8, .h-10, .h-12, .h-14, .h-16, .h-20).flex.items-center.justify-center {
+  align-items: center;
+  justify-content: center;
+}
+.px-case-main .text-center > :is(.w-6, .w-8, .w-10, .w-12, .w-14, .w-16, .w-20).mx-auto {
+  margin-inline: 0;
 }
 /* Centred italic intros read as captions; make them a calm lead instead. */
 .px-case-main section > div > p.italic,

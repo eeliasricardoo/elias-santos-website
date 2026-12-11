@@ -1,19 +1,25 @@
 'use client';
 
 import { CaseStudySection, InfoCard } from '@/components/portfolio/ui';
+import { Code2, PenTool, User } from 'lucide-react';
+
+const ICON = 'h-5 w-5';
 
 const evidence = [
     {
+        icon: <User className={ICON} aria-hidden="true" />,
         title: 'My role',
         description:
             'I was the designer producing campaign emails at Serasa Experian and the person experiencing the workflow bottleneck. I took the idea from functional prototype to a tested internal tool.',
     },
     {
+        icon: <PenTool className={ICON} aria-hidden="true" />,
         title: 'What I designed',
         description:
             'A utility-focused one-screen workflow: HTML editor, image-log processing, AMPScript and link analysis, plus a visible processed-output panel. The interface was designed to make the transformation easy to verify.',
     },
     {
+        icon: <Code2 className={ICON} aria-hidden="true" />,
         title: 'What I engineered',
         description:
             'A React client-side app with deterministic sanitization, image-log parsing, filename normalization, AMPScript injection, link analysis, and output checks against real campaigns.',
@@ -31,10 +37,10 @@ export function RoleSection() {
                 {evidence.map((item, index) => (
                     <InfoCard
                         key={item.title}
+                        icon={item.icon}
                         title={item.title}
                         description={item.description}
                         animationDelay={index * 0.1}
-                        variant={item.title === 'What I engineered' ? 'highlighted' : 'default'}
                     />
                 ))}
             </div>
