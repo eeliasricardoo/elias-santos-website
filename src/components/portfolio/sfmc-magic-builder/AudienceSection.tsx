@@ -1,19 +1,25 @@
 'use client';
 
 import { CaseStudySection, InfoCard } from '@/components/portfolio/ui';
+import { Braces, Image as ImageIcon, Link2 } from 'lucide-react';
+
+const ICON = 'h-5 w-5';
 
 const jobs = [
     {
+        icon: <ImageIcon className={ICON} aria-hidden="true" />,
         title: 'Re-link every image to its SFMC URL',
         description:
             'After uploading assets to SFMC, the team had to manually swap each local image src for its final content-CDN URL. Dozens per campaign, all by hand.',
     },
     {
+        icon: <Braces className={ICON} aria-hidden="true" />,
         title: 'Inject AMPScript without breaking the layout',
         description:
             'Personalization blocks had to land in the right place and survive the build — one wrong escape and the send fails for millions.',
     },
     {
+        icon: <Link2 className={ICON} aria-hidden="true" />,
         title: 'Verify every link before it ships',
         description:
             'A broken or untracked link reaches the entire base. They needed to scan all links at a glance, not hunt through raw HTML.',
@@ -39,6 +45,7 @@ export function AudienceSection() {
                 {jobs.map((job, i) => (
                     <InfoCard
                         key={job.title}
+                        icon={job.icon}
                         title={job.title}
                         description={job.description}
                         animationDelay={i * 0.1}

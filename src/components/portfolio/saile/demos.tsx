@@ -201,7 +201,7 @@ export function MatchDemo() {
     return (
         <div ref={wrap}>
             <Panel label="Interactive Match demo">
-                <div className="grid items-center gap-6 md:grid-cols-[170px_minmax(0,1fr)_210px]">
+                <div className="px-keep-center grid items-center gap-6 md:grid-cols-[170px_minmax(0,1fr)_210px]">
                     <div className="flex flex-col items-center gap-3">
                         <p className={`text-center text-[10px] ${MONO}`} style={{ color: C.dim }}>
                             How close to your reference

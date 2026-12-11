@@ -1,11 +1,14 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
+import { CaseIcon } from './TestCard';
 
 interface InfoCardProps {
   title: string;
   description: string;
-  icon?: string;
+  /** SVG path data (24×24, stroked) or a ready icon node. */
+  icon?: string | ReactNode;
   className?: string;
   animationDelay?: number;
   variant?: 'default' | 'highlighted';
@@ -19,12 +22,10 @@ export function InfoCard({
   animationDelay = 0,
   variant = 'default',
 }: InfoCardProps) {
-  const baseClasses =
-    'bg-background/80 border border-border/20 rounded-lg p-4 shadow-sm';
   const variantClasses =
     variant === 'highlighted'
-      ? 'bg-background/50 border-border/30'
-      : baseClasses;
+      ? 'rounded-[20px] border border-white/25 bg-white/[0.05] p-5 sm:p-6'
+      : 'rounded-[20px] border border-white/10 bg-white/[0.025] p-5 sm:p-6';
 
   return (
     <motion.div
@@ -34,27 +35,14 @@ export function InfoCard({
       className={`${variantClasses} ${className}`}
     >
       {icon && (
-        <div className='mb-3'>
-          <svg
-            className='w-6 h-6'
-            style={{ color: 'var(--brand, hsl(var(--foreground)))' }}
-            fill='none'
-            stroke='currentColor'
-            viewBox='0 0 24 24'
-          >
-            <path
-              strokeLinecap='round'
-              strokeLinejoin='round'
-              strokeWidth={2}
-              d={icon}
-            />
-          </svg>
+        <div className='mb-4 grid h-10 w-10 place-items-center rounded-[12px] border border-white/15 bg-white/[0.07] text-white'>
+          <CaseIcon icon={icon} className='h-5 w-5' />
         </div>
       )}
-      <div className='font-semibold text-foreground text-base mb-2'>
+      <div className='mb-2 text-base font-semibold leading-snug text-foreground'>
         {title}
       </div>
-      <div className='text-sm text-muted-foreground'>{description}</div>
+      <div className='text-sm leading-relaxed text-muted-foreground'>{description}</div>
     </motion.div>
   );
 }
