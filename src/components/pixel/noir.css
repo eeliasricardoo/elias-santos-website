@@ -193,24 +193,6 @@ body.px-root::after {
   opacity: 0.6;
 }
 
-/* Concentric hairline rings, as if a ripple spreads out from the top of the section. */
-.nx-rings {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: repeating-radial-gradient(
-    circle at 50% 0%,
-    transparent 0,
-    transparent var(--nx-ring),
-    rgba(255, 255, 255, 0.08) calc(var(--nx-ring) + 1px),
-    transparent calc(var(--nx-ring) + 2px),
-    transparent 72px
-  );
-  animation: nx-ripple 6s linear infinite;
-  mask-image: radial-gradient(ellipse 60% 70% at 50% 20%, #000 30%, transparent 75%);
-}
-
 /* Heading that fades from white to grey, left to right. */
 .nx-fade-text {
   background: linear-gradient(90deg, #fff 0%, #e5e5e5 45%, #8f8f8f 100%);
@@ -345,14 +327,14 @@ body.px-root::after {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 30px 60px -30px rgba(0, 0, 0, 0.9);
 }
 
-/* White, single-colour logos on the black band */
+/* Logos keep their own colours */
 .nx-logo {
-  filter: brightness(0) invert(1);
-  opacity: 0.85;
+  filter: brightness(1.35);
+  opacity: 0.95;
 }
 
-.nx-logo--grey {
-  filter: grayscale(1) brightness(1.15);
+.nx-logo--ink {
+  filter: brightness(0) invert(1);
   opacity: 0.85;
 }
 
@@ -430,15 +412,9 @@ body.px-root::after {
   to { --nx-angle: 360deg; }
 }
 
-@keyframes nx-ripple {
-  from { --nx-ring: 0px; }
-  to { --nx-ring: 70px; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .nx-glow::before,
   .nx-glow::after,
-  .nx-rings,
   .nx-btn--solid,
   .px-root .px-btn--primary,
   .nx-in {
@@ -458,12 +434,6 @@ body.px-root::after {
   syntax: "<angle>";
   inherits: false;
   initial-value: 0deg;
-}
-
-@property --nx-ring {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
 }
 
 :root {
