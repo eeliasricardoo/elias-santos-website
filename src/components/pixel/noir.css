@@ -115,13 +115,13 @@ body.px-root::after {
 
 .nx-glow::before {
   background:
-    radial-gradient(ellipse 38% 46% at 50% 50%, rgba(255, 255, 255, 0.27), transparent 70%),
-    radial-gradient(ellipse 75% 75% at 50% 50%, rgba(255, 255, 255, 0.06), transparent 80%);
+    radial-gradient(ellipse 38% 46% at 50% 50%, rgba(255, 255, 255, 0.27), rgba(255, 255, 255, 0.17) 22%, rgba(255, 255, 255, 0.08) 45%, rgba(255, 255, 255, 0.025) 70%, transparent 100%),
+    radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03) 45%, rgba(255, 255, 255, 0.008) 75%, transparent 100%);
   animation: nx-drift-a 16s ease-in-out infinite alternate;
 }
 
 .nx-glow::after {
-  background: radial-gradient(ellipse 30% 40% at 50% 50%, rgba(255, 255, 255, 0.18), transparent 70%);
+  background: radial-gradient(ellipse 30% 40% at 50% 50%, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.1) 25%, rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.01) 80%, transparent 100%);
   animation: nx-drift-b 21s ease-in-out infinite alternate;
 }
 
