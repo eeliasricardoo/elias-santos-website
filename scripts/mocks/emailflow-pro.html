@@ -1,0 +1,121 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+html,body{background:#f5f5f7}
+body{font-family:-apple-system,"SF Pro Text",system-ui,sans-serif;color:#1d1d1f;-webkit-font-smoothing:antialiased}
+#app{width:1440px;background:#f5f5f7;overflow:hidden}
+#app.top{height:820px}
+.mono{font-family:"SF Mono",ui-monospace,Menlo,monospace}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 48px;background:rgba(255,255,255,.8);border-bottom:1px solid rgba(0,0,0,.08)}
+.brand b{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.brand span{font-size:13px;color:#86868b;margin-left:10px}
+.seg{display:flex;padding:2px;border-radius:9px;background:rgba(0,0,0,.06)}
+.seg div{font-size:13px;padding:6px 16px;border-radius:7px;color:#1d1d1f}
+.seg .on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:500}
+.safe{font-size:13px;color:#86868b}
+main{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:32px 48px 48px}
+.col{display:flex;flex-direction:column;gap:24px}
+.card{border-radius:18px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.08)}
+.ch{display:flex;align-items:center;justify-content:space-between;padding:22px 24px 16px}
+.ct b{font-size:17px;font-weight:600;letter-spacing:-.02em;display:block}
+.ct span{font-size:13px;color:#86868b;display:block;margin-top:2px}
+.btns{display:flex;gap:18px}
+.lnk{font-size:13px;color:#0071e3}
+.code{margin:0 24px 20px;border-radius:12px;background:#fafafa;border:1px solid rgba(0,0,0,.06);padding:14px 0;font-size:12.5px;line-height:1.8;color:#1d1d1f}
+.ln{display:flex}
+.ln u{text-decoration:none;width:44px;text-align:right;padding-right:16px;color:#c7c7cc;flex:none}
+.ln.hl{background:rgba(0,113,227,.07)}
+.g{color:#86868b}.b{color:#0071e3}
+.foot{display:flex;justify-content:space-between;padding:0 24px 20px;font-size:12px;color:#86868b}
+.rows{margin:0 24px 8px;border-radius:12px;border:1px solid rgba(0,0,0,.06);overflow:hidden}
+.row{display:flex;align-items:center;gap:14px;padding:13px 16px;font-size:12.5px;border-top:1px solid rgba(0,0,0,.06)}
+.row:first-child{border-top:0}
+.fn{width:120px;flex:none}
+.ar{color:#c7c7cc}
+.url{flex:1;color:#86868b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tick{width:18px;height:18px;border-radius:50%;background:#0071e3;display:grid;place-items:center;flex:none}
+.hint{padding:8px 24px 22px;font-size:12px;color:#86868b}
+.cta{display:flex;align-items:center;justify-content:center;height:50px;border-radius:999px;font-size:15px;font-weight:500;color:#fff;background:#0071e3}
+.out{display:flex;flex-direction:column;flex:1}
+.stage{flex:1;margin:0 24px;border-radius:12px;background:#f5f5f7;padding:32px;display:grid;place-items:center}
+.mail{width:320px;border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 12px 32px -16px rgba(0,0,0,.25)}
+.mh{padding:16px 20px;font-size:12px;font-weight:600;letter-spacing:-.01em;border-bottom:1px solid rgba(0,0,0,.06)}
+.hero{height:150px;background:#e8e8ed;display:grid;place-items:center;color:#aeaeb2}
+.mb{padding:20px 20px 24px}
+.mb h4{font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.mb h4 em{font-style:normal;color:#0071e3}
+.bar{height:7px;border-radius:4px;background:#e8e8ed;margin-top:10px}
+.mbtn{display:inline-block;margin-top:18px;padding:9px 18px;border-radius:999px;background:#0071e3;color:#fff;font-size:12.5px;font-weight:500}
+.checks{margin:20px 24px 0;border-radius:12px;border:1px solid rgba(0,0,0,.06)}
+.ck{display:flex;align-items:center;gap:12px;padding:13px 16px;font-size:14px;border-top:1px solid rgba(0,0,0,.06)}
+.ck:first-child{border-top:0}
+.ck span{margin-left:auto;font-size:13px;color:#86868b}
+.acts{display:flex;gap:12px;padding:20px 24px 24px}
+.pill{flex:1;display:grid;place-items:center;height:44px;border-radius:999px;font-size:14px;font-weight:500;background:#0071e3;color:#fff}
+.pill.s{background:rgba(0,0,0,.06);color:#1d1d1f}
+svg{display:block}
+</style></head><body>
+<div id="app">
+<header>
+ <div class="brand"><b>EmailFlow Pro</b><span>for Salesforce Marketing Cloud</span></div>
+ <div class="safe">Runs in your browser. Nothing is uploaded.</div>
+</header>
+<main>
+ <div class="col">
+  <div class="card">
+   <div class="ch"><div class="ct"><b>HTML</b><span>Paste the email or drop an .html file</span></div>
+    <div class="btns"><div class="lnk">Preview</div><div class="lnk">Format</div><div class="lnk">Upload</div></div></div>
+   <div class="code mono">
+    <div class="ln"><u>1</u><span>&lt;table <span class="g">width="600" align="center"</span>&gt;</span></div>
+    <div class="ln"><u>2</u><span>&nbsp;&nbsp;&lt;tr&gt;&lt;td&gt;</span></div>
+    <div class="ln hl"><u>3</u><span>&nbsp;&nbsp;&nbsp;&nbsp;&lt;img <span class="g">src=</span><span class="b">"images/hero.png"</span>&gt;</span></div>
+    <div class="ln"><u>4</u><span>&nbsp;&nbsp;&nbsp;&nbsp;&lt;h1&gt;Hello, <span class="b">%%=v(@firstName)=%%</span>&lt;/h1&gt;</span></div>
+    <div class="ln"><u>5</u><span>&nbsp;&nbsp;&nbsp;&nbsp;&lt;a <span class="g">href="https://…/offer"</span>&gt;See the offer&lt;/a&gt;</span></div>
+    <div class="ln hl"><u>6</u><span>&nbsp;&nbsp;&nbsp;&nbsp;&lt;img <span class="g">src=</span><span class="b">"images/card-01.jpg"</span>&gt;</span></div>
+    <div class="ln hl"><u>7</u><span>&nbsp;&nbsp;&nbsp;&nbsp;&lt;img <span class="g">src=</span><span class="b">"images/footer.gif"</span>&gt;</span></div>
+    <div class="ln"><u>8</u><span>&nbsp;&nbsp;&lt;/td&gt;&lt;/tr&gt;</span></div>
+    <div class="ln"><u>9</u><span>&lt;/table&gt;</span></div>
+   </div>
+   <div class="foot"><span>3 local images found</span><span>9 lines</span></div>
+  </div>
+  <div class="card">
+   <div class="ch"><div class="ct"><b>Image log</b><span>Paste the SFMC upload log in any format</span></div></div>
+   <div class="rows mono">
+    <div class="row"><div class="fn">hero.png</div><div class="ar">→</div><div class="url">image.s11.sfmc-content.com/…/hero.png</div><div class="tick"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div></div>
+    <div class="row"><div class="fn">card-01.jpg</div><div class="ar">→</div><div class="url">image.s11.sfmc-content.com/…/card-01.jpg</div><div class="tick"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div></div>
+    <div class="row"><div class="fn">footer.gif</div><div class="ar">→</div><div class="url">image.s11.sfmc-content.com/…/footer.gif</div><div class="tick"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div></div>
+   </div>
+   <div class="hint">Filenames are normalised before matching.</div>
+  </div>
+  <div class="card">
+   <div class="ch"><div class="ct"><b>AMPScript</b><span>Added to the top of the email</span></div>
+    <div class="btns"><div class="lnk">Analyze links</div></div></div>
+   <div class="code mono">
+    <div class="ln"><u>1</u><span class="b">%%[</span></div>
+    <div class="ln"><u>2</u><span>&nbsp;&nbsp;SET @firstName = AttributeValue(<span class="g">"FirstName"</span>)</span></div>
+    <div class="ln"><u>3</u><span>&nbsp;&nbsp;SET @offerUrl = AttributeValue(<span class="g">"OfferUrl"</span>)</span></div>
+    <div class="ln"><u>4</u><span class="b">]%%</span></div>
+   </div>
+  </div>
+  <div class="cta">Process email</div>
+ </div>
+ <div class="col">
+  <div class="card out">
+   <div class="ch"><div class="ct"><b>Output</b><span>Ready to paste into SFMC</span></div>
+    <div class="seg"><div class="on">Preview</div><div>HTML</div></div></div>
+   <div class="stage"><div class="mail">
+     <div class="mh">Your brand</div>
+     <div class="hero"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg></div>
+     <div class="mb"><h4>Hello, <em>Ana</em>.<br>Your offer is ready.</h4><div class="bar" style="width:92%"></div><div class="bar" style="width:68%"></div><div class="mbtn">See the offer</div></div>
+   </div></div>
+   <div class="checks">
+    <div class="ck"><div class="tick"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>Images re-linked<span>3 of 3</span></div>
+    <div class="ck"><div class="tick"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>AMPScript added<span>Intact</span></div>
+    <div class="ck"><div class="tick"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>Links checked<span>No issues</span></div>
+   </div>
+   <div class="acts"><div class="pill">Copy HTML</div><div class="pill s">Download</div></div>
+  </div>
+ </div>
+</main>
+</div>
+<script>if(location.hash==='#top')document.getElementById('app').classList.add('top')</script>
+</body></html>

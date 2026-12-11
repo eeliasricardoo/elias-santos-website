@@ -26,7 +26,7 @@ export function ProductAnalysisSection() {
                     <strong className="text-foreground">Image Log Processor:</strong> The core. SFMC spits out an upload log like <code>Nome: banner.gif, URL: …sfmc-content.com/…</code>. The tool parses it (that format, <code>filename → URL</code>, or JSON) and <strong className="text-foreground">automatically rewrites every image <code>src</code> to its final SFMC content URL</strong> — the most error-prone manual step, gone.
                 </li>
                 <li>
-                    <strong className="text-foreground">AMPScript Block + Link Analysis:</strong> Paste your <code>%%[ … ]%%</code> block and it&apos;s injected in the right place; &quot;Analisar Links&quot; scans every link so you can verify protocols and tracking before the send reaches millions.
+                    <strong className="text-foreground">AMPScript Block + Link Analysis:</strong> Paste your <code>%%[ … ]%%</code> block and it&apos;s injected in the right place; &quot;Analyze links&quot; scans every link so you can verify protocols and tracking before the send reaches millions.
                 </li>
             </ul>
 
