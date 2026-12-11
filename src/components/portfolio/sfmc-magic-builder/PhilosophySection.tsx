@@ -16,7 +16,7 @@ export function PhilosophySection() {
                 label="Fig. 01"
                 src="/portfolios/sfmc-magic-builder/interface-full.webp"
                 alt="EmailFlow Pro interface — HTML editor, image log processor, AMPScript block and output panel"
-                caption="The finished tool, live at sfmc-magic-builder.vercel.app: paste the email HTML, feed it the SFMC image log and AMPScript, get a production-ready email on the right."
+                caption="The tool on one screen: paste the email HTML, feed it the SFMC image log and AMPScript, get a production-ready email on the right."
             />
         </CaseStudySection>
     );
