@@ -6,7 +6,10 @@ import { CALENDLY, EMAIL, SOCIAL } from './content';
 	<h2><span class="sr-only">Let's talk.</span><Elastic lines={["Let's talk."]} narrow={["Let's", 'talk.']} /></h2>
 	<a class="foot-mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
 	<div class="foot-row">
-		<a class="btn" href={CALENDLY} target="_blank" rel="noopener noreferrer">Talk to me</a>
+		<div class="foot-actions">
+			<a class="btn" href={CALENDLY} target="_blank" rel="noopener noreferrer">Talk to me</a>
+			<a class="btn btn--line" href="/resume.pdf" target="_blank" rel="noopener noreferrer">View CV<span class="sr-only"> (opens in a new tab)</span></a>
+		</div>
 		<ul>{SOCIAL.map((s) => <li><a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a></li>)}</ul>
 	</div>
 </footer>
