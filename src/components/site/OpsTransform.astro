@@ -1,0 +1,85 @@
+---
+/* The cover: the same five jobs as an old spreadsheet and as the new platform. A divider wipes one into the other.
+   Recreated for the portfolio with invented data, over a stock photo of a crew at work. */
+const JOBS = [
+	{ old: ['Riverside off.', 'crew1', 'T12 ?', 'doing', '2400-1310'], place: 'Riverside Offices', service: 'Maintenance', crew: 'Crew 1', truck: 'Truck 12', state: 'In progress', s: 'now', money: '$1,090' },
+	{ old: ['MEDICAL PK', '3', 't03', 'ask office', '#REF!'], place: 'Medical Park', service: 'Irrigation', crew: 'Crew 3', truck: 'Truck 03', state: 'On the way', s: 'way', money: '$860' },
+	{ old: ['oak ct', 'CREW 2', '', 'DONE', '530'], place: 'Oak Court', service: 'Seasonal color', crew: 'Crew 2', truck: 'Truck 07', state: 'Done', s: 'done', money: '$530' },
+	{ old: ['Lake homes', 'crew 3', 'no truck', '??', '#N/A'], place: 'Lake Homes', service: 'Turf care', crew: 'Crew 3', truck: 'No truck', state: 'Needs attention', s: 'alert', money: '−$180' },
+	{ old: ['garden plz', 'crew 2', 'T07', 'done?', 'see email'], place: 'Garden Plaza', service: 'Construction', crew: 'Crew 2', truck: 'Truck 07', state: 'Scheduled', s: 'soon', money: '$1,240' },
+];
+interface Props { eager?: boolean; }
+const { eager = false } = Astro.props;
+const bad = (v: string) => (/^#/.test(v) ? 'err' : /\?|ask|no truck|email|^$/.test(v) ? 'warn' : undefined);
+---
+
+<div class="ot" role="img" aria-label="A landscaping crew mowing and trimming a lawn. In front, the same five jobs shown twice: first as a messy spreadsheet with errors and missing values, then as a clean list with crew, truck, status and profit">
+	<img class="ot-photo" src="/cases/ops/cover.webp" alt="" width="1800" height="841" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
+	<div class="ot-stage">
+		<div class="ot-win">
+			<div class="ot-old">
+				<p class="ot-bar"><b>jobs_week_FINAL_v7.xlsx</b></p>
+				<p class="ot-row ot-hd"><span>JOB</span><span>CREW</span><span>TRUCK</span><span>STATUS</span><span>$$</span></p>
+				{JOBS.map((j) => <p class="ot-row">{j.old.map((v) => <span class={bad(v)}>{v}</span>)}</p>)}
+			</div>
+			<div class="ot-new">
+				<p class="ot-bar"><b>Jobs</b><span>This week</span></p>
+				<p class="ot-row ot-hd"><span>Job</span><span>Crew</span><span>Truck</span><span>Status</span><span>Profit</span></p>
+				{JOBS.map((j) => (
+					<p class="ot-row"><span class="ot-job"><b>{j.place}</b><small>{j.service}</small></span><span>{j.crew}</span><span>{j.truck}</span><span><em class={j.s}>{j.state}</em></span><strong class={j.s === 'alert' ? 'neg' : undefined}>{j.money}</strong></p>
+				))}
+			</div>
+			<i class="ot-line"></i>
+		</div>
+	</div>
+</div>
+
+<style>
+	.ot { --g: #17694a; --grey: #66676d; position: relative; overflow: hidden; container-type: inline-size; border-radius: var(--r2); background: #33521f; color: #1c1d21; font-family: var(--font-inter, 'Inter Variable'), system-ui, sans-serif; line-height: 1.25; }
+	:where(.ot) :where(p) { margin: 0; }
+	.ot :is(i, em) { font-style: normal; }
+	.ot-photo { position: absolute; top: 0; left: 0; display: block; width: 100%; height: 42cqw; object-fit: cover; object-position: 50% 100%; mask-image: linear-gradient(#000 80%, transparent); }
+	.ot-stage { position: relative; padding: 25cqw 4cqw 4cqw; font-size: clamp(0.75rem, 1.4cqw, 1.2rem); }
+	/* One animated number moves both the cut and the divider, so they never drift apart. */
+	@property --x { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+	.ot-win { --x: 50%; position: relative; display: grid; overflow: hidden; border-radius: 1em; box-shadow: var(--shadow); }
+	.ot-old, .ot-new { grid-area: 1 / 1; min-width: 0; }
+	.ot-old { background: #fff; font-family: Arial, Helvetica, sans-serif; }
+	.ot-new { background: #fff; clip-path: inset(0 0 0 var(--x)); }
+	.ot-bar { display: flex; align-items: center; justify-content: space-between; height: 3.6em; padding: 0 1.5em; }
+	.ot-old .ot-bar { background: #2e6b45; color: #fff; }
+	.ot-new .ot-bar b { font-size: 1.5em; letter-spacing: -0.02em; }
+	.ot-new .ot-bar span { padding: 0.4em 1em; border-radius: 2em; background: #1c1d21; color: #fff; font-weight: 600; }
+	.ot-row { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1.35fr 1fr; height: 4.3em; }
+	.ot-row > * { display: flex; align-items: center; min-width: 0; padding: 0 0.8em; }
+	.ot-row > :first-child { padding-left: 1.5em; }
+	.ot-hd { height: 2.6em; }
+	.ot-old .ot-row > * { border: solid #c4c4c4; border-width: 0 1px 1px 0; }
+	.ot-old .ot-hd { background: #e3e3e3; font-weight: 700; }
+	.err { background: #f4b6b0; color: #8c1408; font-weight: 700; }
+	.warn { background: #fff27a; }
+	.ot-new .ot-hd { color: var(--grey); font-size: 0.95em; }
+	.ot-new .ot-row { border-top: 1px solid #ececee; }
+	.ot-new .ot-job { flex-direction: column; align-items: flex-start; justify-content: center; }
+	.ot-job b { font-weight: 650; }
+	.ot-job small { color: var(--grey); font-size: 0.9em; }
+	.ot-row strong { color: var(--g); font-weight: 700; font-variant-numeric: tabular-nums; }
+	.ot-row .neg { color: #b3261e; }
+	.ot em { padding: 0.35em 0.8em; border-radius: 2em; font-weight: 600; white-space: nowrap; }
+	.now { background: #e2f0e9; color: var(--g); }
+	.way { background: #e4ecfb; color: #2350b0; }
+	.done, .soon { background: #f0f0f2; color: #55565c; }
+	.alert { background: #fbe4e1; color: #b3261e; }
+	.ot-line { position: absolute; top: 0; bottom: 0; left: var(--x); width: 5px; margin-left: -2.5px; background: var(--yellow); box-shadow: 0 0 0 1px rgb(10 10 10 / 0.25); }
+	@container (max-width: 620px) {
+		.ot-photo { height: 66cqw; object-position: 38% 100%; }
+		.ot-stage { padding: 43cqw 0.9rem 0.9rem; font-size: 0.75rem; }
+		.ot-row { grid-template-columns: 1.35fr 0.75fr 1.35fr; }
+		.ot-row > :nth-child(3), .ot-row > :nth-child(5) { display: none; }
+		.ot-row > * { padding: 0 0.6em; }
+		.ot-row > :first-child, .ot-bar { padding-left: 1em; }
+		.ot em { font-size: 0.92em; padding-inline: 0.6em; }
+	}
+	@media (prefers-reduced-motion: no-preference) { .ot-win { animation: ot-wipe 9s cubic-bezier(0.7, 0, 0.2, 1) infinite both; } }
+	@keyframes ot-wipe { 0%, 20% { --x: 100%; } 42%, 88% { --x: 0%; } 100% { --x: 100%; } }
+</style>

@@ -1,0 +1,301 @@
+---
+/* Landscaping operations platform, via Trailmerge. The end client is not named here on purpose: don't add its name or its system's name.
+   Screens are recreated with invented data. No usage metrics exist for this project, so none are shown.
+   Confirmed by Elias: old system + spreadsheets; logistics, crews, tools, prices, costs, revenue, losses, materials in/out; map with trucks,
+   destinations and routes; each truck has several stops that can be created, moved and adjusted; the driver gets notified; driver app; crew app with photos and materials; made for sun and dirty hands; web + mobile; roles; short deadline.
+   Everything more specific (quote, equipment service, exceptions, permissions, job steps) is a draft for Elias to confirm. */
+import './site.css';
+import Nav from './Nav.astro';
+import Foot from './Foot.astro';
+import Elastic from './Elastic.astro';
+import OpsTransform from './OpsTransform.astro';
+import OpsPhotos from './OpsPhotos.astro';
+import OpsRhythm from './OpsRhythm.astro';
+import OpsSheets from './OpsSheets.astro';
+import OpsModule from './OpsModule.astro';
+import OpsBoard from './OpsBoard.astro';
+import OpsRoute from './OpsRoute.astro';
+import OpsDriver from './OpsDriver.astro';
+import OpsMap from './OpsMap.astro';
+import OpsReport from './OpsReport.astro';
+import OpsSun from './OpsSun.astro';
+import OpsStock from './OpsStock.astro';
+import OpsTools from './OpsTools.astro';
+import OpsMoney from './OpsMoney.astro';
+import OpsKit from './OpsKit.astro';
+
+const WORK: [string, string][] = [['leaves', 'Fall clean-up'], ['crew', 'A crew on site'], ['push', 'Mowing'], ['ride', 'Big lawns'], ['prune', 'Pruning']];
+const HANDS: [string, string][] = [['water', 'Wet hands'], ['soil-l', 'Soil on everything']];
+const GLANCE = [
+	['Client', 'A commercial landscaping company in the United States, through Trailmerge.'],
+	['My part', 'UX, UI and the front end. I guided the direction of the design and of the code, with one other designer.'],
+	['What we made', 'A web platform for the office, an app for drivers and an app for crews.'],
+	['Built with', 'Figma and Angular.'],
+	['Constraint', 'A very short deadline, so design and code moved together.'],
+];
+
+const COMPANY = [
+	['1980s', 'when the company started'],
+	['5', 'states served'],
+	['7', 'kinds of service'],
+	['3', 'places to work from: office, truck, site'],
+];
+
+const PAINS = ['The same job typed in several files', 'Nobody sure which version is right', 'Trucks found by phone call', 'Materials counted by hand', 'A loss noticed too late', 'An old system people avoided'];
+
+/* [old file, what we found inside, what it became] */
+const MODULES = [
+	['schedule_FINAL_v7.xlsx', 'Crews, days, places', 'Schedule'],
+	['trucks and routes.xlsx', 'Plates, drivers, addresses', 'Live map'],
+	['materials (3).xlsx', 'Prices, purchases, leftovers', 'Materials'],
+	['tools list NEW.xlsx', 'Who has which machine', 'Equipment'],
+	['clients prices.xlsx', 'Services and quotes', 'Quotes'],
+	['costs (2) OLD.xlsx', 'Revenue, costs, losses', 'Money'],
+];
+
+const ROLES = ['Driver', 'Crew', 'Office', 'Management'];
+const ACCESS: [string, string[]][] = [
+	['Schedule', ['Own stops', 'Own jobs', 'Edits', 'Sees all']],
+	['Routes and stops', ['Gets updates', '', 'Edits', 'Sees all']],
+	['Live map', ['Own route', '', 'Sees all', 'Sees all']],
+	['Daily report', ['', 'Sends', 'Reviews', 'Sees all']],
+	['Materials', ['Loads', 'Reports use', 'Edits', 'Sees all']],
+	['Quotes and money', ['', '', 'Quotes', 'Edits']],
+];
+
+const LIFE = [
+	['Quote', 'Office'],
+	['Scheduled', 'Office'],
+	['On the way', 'Driver'],
+	['In progress', 'Crew'],
+	['Report sent', 'Crew'],
+	['Closed', 'Management'],
+];
+
+const FIELD = [
+	['Strong sun', 'Solid colors and strong contrast, so the screen still reads outdoors.'],
+	['Dirty hands', 'Big buttons with room around them. A quick, imprecise tap still lands.'],
+	['Pictures first', 'Each action has an image people recognize before they read the word.'],
+	['Nothing to study', 'The screen teaches itself: few choices, plain words, one step at a time.'],
+];
+
+const TROUBLE = [
+	['M13 27a8 8 0 0 1 1-16 11 11 0 0 1 21 3 7 7 0 0 1 0 13zM15 33l-3 7M25 33l-3 7M35 33l-3 7', 'It rains', 'The office moves the whole day in one action, instead of job by job.'],
+	['M4 12h23v20H4zM27 19h9l8 7v6H27M13 36a4 4 0 1 0 .1 0M35 36a4 4 0 1 0 .1 0', 'A truck breaks', 'The job is flagged on the schedule and can move to a crew that has a truck.'],
+	['M6 15l18-8 18 8v19l-18 8-18-8zM6 15l18 8 18-8M24 23v19', 'A material runs low', 'The stock shows it in red before the next job needs it.'],
+	['M6 6v36h36M13 14l10 11 6-6 11 13M40 23v9h-9', 'A job costs too much', 'It turns red in the list while there is still time to act.'],
+];
+
+const CHANGED = [
+	['Many files', 'One platform'],
+	['Phone calls to find a truck', 'Every truck on a map'],
+	['Route changes by phone', 'Updates on the driver\'s screen'],
+	['The day told from memory', 'Photos and materials from the site'],
+	['Stock by guess', 'What came in, went out and is left'],
+	['Losses found later', 'Profit or loss on every job'],
+];
+---
+<Nav />
+<main id="main-content">
+	<header class="top">
+		<h1><span class="sr-only">Field operations</span><Elastic lines={['Field', 'operations']} /></h1>
+		<p class="top-title"><span class="case-name">Via Trailmerge · 2025</span>Goodbye, spreadsheets. One platform, from the office to the field.<span class="top-lead">UX, UI and front end for the operations platform of a US landscaping company.</span></p>
+	</header>
+
+	<div class="sheet body op">
+		<figure class="op-fig">
+			<OpsTransform eager />
+			<figcaption>The same five jobs, before and after. Screens recreated for this page, with invented names, places and numbers. The originals and the client's name stay private. The photo is a stock image.</figcaption>
+		</figure>
+
+		<section class="blk">
+			<h2>At a glance</h2>
+			<dl class="rows">{GLANCE.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>Landscaping is bigger than it looks</h2>
+			<div class="blk-text">
+				<p>In the United States, landscaping is an industry of $176.7 billion a year, with 556 thousand businesses. <a href="https://www.ibisworld.com/united-states/industry/landscaping-services/1497/" target="_blank" rel="noopener noreferrer">Source: IBISWorld, 2026</a></p>
+				<p>Offices, schools, hospitals and whole neighborhoods hire companies to keep their green areas alive all year. Our client is one of them: a commercial company that has done this for decades, in several states, and runs everything itself.</p>
+			</div>
+			<figure class="op-fig"><OpsPhotos items={WORK} /><figcaption>Stock photos, to show the kind of work. Not the client's sites or crews.</figcaption></figure>
+			<dl class="facts">{COMPANY.map(([v, l]) => <div><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>Seven services, seven calendars</h2>
+			<p class="blk-lead">This is what makes it hard to manage. Mowing repeats every week. Irrigation breaks without warning. Construction holds a crew for weeks. All of them share the same people, trucks and tools.</p>
+			<figure class="op-fig">
+				<OpsRhythm />
+				<figcaption class="op-key"><span><i class="k1"></i>Some work</span><span><i class="k2"></i>Peak</span><span>Typical rhythm, to explain the problem. Not client data.</span></figcaption>
+			</figure>
+		</section>
+
+		<div class="op-chapter"><b>1</b><div><h2>The spreadsheets</h2><p>What we found, and how we gave it a structure.</p></div></div>
+
+		<section class="blk blk--items">
+			<h2>The business had grown. The tools had not.</h2>
+			<p class="blk-lead">An outdated system and a lot of spreadsheets held the whole operation. Each one made sense alone. Together, they did not talk.</p>
+			<figure class="op-fig">
+				<OpsSheets />
+				<figcaption>An illustration of the problem, not the client's files.</figcaption>
+			</figure>
+			<ul class="op-pains">{PAINS.map((t) => <li>{t}</li>)}</ul>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>From files to modules</h2>
+			<p class="blk-lead">We did not redraw the spreadsheets with nicer colors. We looked at what each one was really for, and turned that into a part of the product.</p>
+			<ol class="op-map">{MODULES.map(([file, inside, mod]) => <li><span class="op-file">{file}</span><span class="op-in">{inside}</span><b>{mod}</b></li>)}</ol>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>One job, from quote to closed</h2>
+			<p class="blk-lead">The job became the center of everything. It moves through six steps, and at each one it is clear who acts next.</p>
+			<ol class="op-life">{LIFE.map(([s, who], i) => <li style={`--i:${i}`}><i>{i + 1}</i><b>{s}</b><span>{who}</span></li>)}</ol>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>Each role sees its own part</h2>
+			<p class="blk-lead">Someone driving a truck does not need the profit of the month. Someone closing the month does not need the next turn.</p>
+			<div class="op-table" role="table" aria-label="What each role can do in each module">
+				<div class="op-tr op-th" role="row"><span role="columnheader"></span>{ROLES.map((r) => <b role="columnheader">{r}</b>)}</div>
+				{ACCESS.map(([m, cells]) => <div class="op-tr" role="row"><b role="rowheader">{m}</b>{cells.map((c, i) => <span role="cell" class:list={[!c && 'no', /^(Edits|Sends|Quotes)$/.test(c) && 'yes']}><small>{ROLES[i]}</small>{c || '—'}</span>)}</div>)}
+			</div>
+		</section>
+
+		<div class="op-chapter"><b>2</b><div><h2>The office</h2><p>One web platform to plan the day, follow it and know what it costs.</p></div></div>
+
+		<OpsModule title="Schedule" text="Every crew and every job of the day in one view. When something is missing, the job says so, and moving it is a drag." was="A new file every week, edited by many hands" now="One schedule, always the current one"><OpsBoard /></OpsModule>
+		<OpsModule title="Routes and stops" text="A truck has many stops in a day, and the plan rarely survives the morning. The office can create a stop, move it or adjust it, and the driver knows right away." was="A route on paper, and a call for every change" now="Change the route, and the driver is notified"><OpsRoute /></OpsModule>
+		<OpsModule title="Live map" text="Every truck, its stops and where it is now. What is done, what is next, and how long until it arrives." was="Calling the driver to ask where the truck is" now="Seeing it, and knowing when it arrives"><OpsMap /></OpsModule>
+		<OpsModule title="Materials" text="Every material with its price, what came in, what went out and what is left. Low stock shows up before it stops a job." was="Counting by hand and hoping it matches" now="Stock that goes down when a crew reports it"><OpsStock /></OpsModule>
+		<OpsModule title="Equipment and quotes" text="Who has each machine and when it needs service. And how much a job should cost, before anyone says yes to it." was="Two more files, and a lot of memory" now="Tools and prices connected to the job"><OpsTools /></OpsModule>
+		<OpsModule title="Money" text="Revenue, costs and what is left, for the company and for each job. A loss is impossible to miss." was="Adding it all up at the end" now="Profit or loss, job by job"><OpsMoney /></OpsModule>
+
+		<div class="op-chapter"><b>3</b><div><h2>The field</h2><p>Two apps for people who work standing up, outdoors, in a hurry.</p></div></div>
+		<img class="op-band" src="/cases/ops/field.webp" alt="A worker with ear protection trimming the grass in front of a house" width="1800" height="1000" loading="lazy" decoding="async" />
+
+		<section class="blk blk--items">
+			<h2>Made for the sun and dirty hands</h2>
+			<p class="blk-lead">The people using these apps work outdoors, under the sun, with dirt on their hands. So the screens had to be big, visual and easy to understand at first sight.</p>
+			<OpsPhotos items={HANDS} />
+			<figure class="op-fig"><OpsSun /><figcaption>An illustration of the idea, with recreated screens.</figcaption></figure>
+			<ol class="op-cards">{FIELD.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+		</section>
+
+		<OpsModule title="The driver's app" text="The driver sees the stops in order and one thing to do at a time. When the office changes something, the update takes the whole screen, so nobody misses it on the road." was="Changes by phone, in the middle of traffic" now="A clear notice, and one button to confirm" caption="Recreated screens, invented data."><OpsDriver /></OpsModule>
+		<OpsModule title="The crew's app" text="Crews take photos of what they did, add the materials they used and send the day to the central office." was="The day told by phone, or not told" now="Photos and materials, sent from the site" caption="Recreated screens. The photos are stock images, not the client's sites."><OpsReport /></OpsModule>
+
+		<section class="blk blk--items">
+			<h2>When the day goes wrong</h2>
+			<p class="blk-lead">In this business, the plan changes every day. We designed for that, not only for the perfect morning.</p>
+			<ol class="op-cards op-cards--x">{TROUBLE.map(([e, t, d]) => <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d={e} /></svg><h3>{t}</h3><p>{d}</p></li>)}</ol>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>Same parts, three products</h2>
+			<p class="blk-lead">With a short deadline, we could not draw everything three times. The platform and the apps share the same components, and I took them from Figma to Angular.</p>
+			<OpsKit />
+		</section>
+
+		<section class="blk blk--items">
+			<h2>What changed</h2>
+			<ul class="op-changed">{CHANGED.map(([a, b]) => <li><span>{a}</span><i aria-hidden="true">→</i><b>{b}</b></li>)}</ul>
+			<p class="blk-lead">We modernized the platform and solved real logistics problems. I don't have usage metrics for this project, so I won't show any.</p>
+			<figure class="op-quote">
+				<blockquote>He has brought a unique mix of strategic insight, future-facing expertise, and a highly collaborative approach to problem solving to our small team.</blockquote>
+				<figcaption><img src="/testimonials/mark.jpeg" alt="" width="56" height="56" loading="lazy" decoding="async" /><span><b>Mark Tegtmeier</b>Co-founder, Trailmerge</span></figcaption>
+			</figure>
+		</section>
+
+		<a class="next" href="/cases/ilevar">
+			<span class="case-name">Next: ilevar</span>
+			<span class="next-title">A platform for language schools, live with real students.</span>
+			<i aria-hidden="true">→</i>
+		</a>
+	</div>
+</main>
+<Foot />
+
+<style>
+	.op-fig { margin: 0; min-width: 0; }
+	.op-fig figcaption { margin-top: 0.75rem; color: var(--muted); font-size: var(--t-small); line-height: 1.4; }
+	.op h3 { font-size: var(--t3); line-height: 1.1; text-wrap: balance; }
+	.op i { font-style: normal; }
+	.op .blk-text a { text-decoration: underline; text-underline-offset: 0.2em; }
+	.op .facts dd { white-space: nowrap; }
+	.op-key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
+	.op-key span { display: flex; align-items: center; gap: 0.45rem; }
+	.op-key i { width: 0.9rem; height: 0.9rem; border-radius: 4px; background: #ffe88a; }
+	.op-key .k2 { background: var(--ink); }
+
+	.op-chapter { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.25rem clamp(1.25rem, 3vw, 2.5rem); margin-inline: calc(var(--pad) * -1); padding: clamp(2.5rem, 5vw, 4.5rem) var(--pad); background: var(--ink); color: var(--paper); }
+	.op-chapter > b { display: grid; place-content: center; width: clamp(4rem, 9vw, 8rem); aspect-ratio: 1; border-radius: 50%; background: var(--yellow); color: var(--ink); font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 5vw, 4.25rem); line-height: 1; }
+	.op-chapter h2 { color: var(--yellow); font-size: clamp(2rem, 5.4vw, 5rem); }
+	.op-chapter p { max-width: 34em; margin-top: 0.5rem; }
+
+	.op-band { display: block; width: calc(100% + var(--pad) * 2); max-width: none; height: auto; aspect-ratio: 1800 / 1000; margin-inline: calc(var(--pad) * -1); object-fit: cover; }
+	.op .op-chapter + .op-band { margin-top: 0; }
+
+	.op-pains { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+	.op-pains li { padding: 0.65rem 1.1rem; border-radius: 2rem; background: var(--sand); font-weight: 600; font-size: 1rem; }
+
+	.op-map { display: grid; gap: 0.6rem; }
+	.op-map li { display: grid; gap: 0.5rem 1.25rem; align-items: center; padding: 0.75rem; border-radius: var(--r2); background: #fff; box-shadow: var(--shadow); }
+	.op-file { justify-self: start; max-width: 100%; padding: 0.55rem 0.9rem; border: 1px solid #c4c4c4; border-left: 6px solid #2e6b45; background: #f4f4f4; font-family: Arial, Helvetica, sans-serif; font-size: 1rem; }
+	.op-in { color: var(--muted); }
+	.op-map b { padding: 0.8rem 1.2rem; border-radius: var(--r3); background: var(--yellow); font-family: var(--display); font-size: var(--t3); line-height: 1.1; }
+
+	.op-life { display: grid; gap: 0.6rem; }
+	.op-life li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.9rem; padding: 0.9rem 1.1rem; border-radius: var(--r3); background: #fff; box-shadow: var(--shadow); }
+	.op-life i { display: grid; place-content: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--ink); color: var(--yellow); font-weight: 700; }
+	.op-life b { line-height: 1.2; }
+	.op-life span { color: var(--muted); font-size: var(--t-small); }
+
+	.op-table { display: grid; gap: 0.5rem; }
+	.op-tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; padding: var(--tile); border-radius: var(--r2); background: #fff; box-shadow: var(--shadow); }
+	.op-tr > b { grid-column: 1 / -1; font-size: var(--t3); }
+	.op-th { display: none; }
+	.op-tr span { display: grid; padding: 0.7rem 0.9rem; border-radius: 12px; background: var(--butter); font-weight: 600; line-height: 1.25; }
+	.op-tr small { color: var(--muted); font-size: 0.875rem; font-weight: 500; }
+	.op-tr .no { background: var(--sand); color: var(--muted); }
+	.op-tr .yes { background: var(--yellow); }
+
+	.op-cards { display: grid; gap: var(--gap); }
+	.op-cards li { display: grid; align-content: start; gap: 0.6rem; padding: var(--tile); border-radius: var(--r2); background: #fff; box-shadow: var(--shadow); }
+	.op-cards--x li { background: var(--butter); box-shadow: none; }
+	.op-cards svg { width: 3.25rem; margin-bottom: 0.4rem; fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+
+	.op-changed { display: grid; gap: 0.5rem; }
+	.op-changed li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.4rem 0.9rem; padding: 1.1rem 1.4rem; border-radius: var(--r3); background: #fff; box-shadow: var(--shadow); }
+	.op-changed span { grid-column: 1 / -1; color: var(--muted); }
+	.op-changed i { display: grid; place-content: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--yellow); font-weight: 700; }
+	.op-changed b { font-size: var(--t3); line-height: 1.15; }
+
+	.op-quote { display: grid; gap: 1.25rem; margin: 0; padding: var(--card); border-radius: var(--round); background: var(--butter); }
+	.op-quote blockquote { margin: 0; max-width: 34em; font-size: var(--t-lead); font-weight: 600; line-height: 1.3; text-wrap: pretty; }
+	.op-quote figcaption { display: flex; align-items: center; gap: 0.9rem; line-height: 1.3; }
+	.op-quote img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+	.op-quote b { display: block; }
+
+	@media (min-width: 700px) { .op-cards { grid-template-columns: 1fr 1fr; } }
+	@media (min-width: 900px) {
+		.op-map li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); }
+		.op-life { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.75rem; }
+		.op-life li { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0.3rem; padding: 1.25rem; }
+		.op-life i { margin-bottom: 0.8rem; }
+		.op-tr { grid-template-columns: 1.3fr repeat(4, minmax(0, 1fr)); align-items: center; padding: 0.6rem 0.6rem 0.6rem 1.4rem; }
+		.op-tr > b { grid-column: auto; font-size: 1.0625rem; }
+		.op-tr small { display: none; }
+		.op-tr.op-th { display: grid; padding-block: 0; background: none; box-shadow: none; }
+		.op-tr.op-th span { background: none; }
+		.op-th b { padding-left: 0.9rem; }
+		.op-changed li { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1.5rem; }
+		.op-changed span { grid-column: auto; }
+	}
+	@media (min-width: 1240px) { .op-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+	@media (prefers-reduced-motion: no-preference) { .op-life li { animation: op-walk 9s calc(var(--i) * 1.5s) infinite; } }
+	@keyframes op-walk { 0%, 14% { background: var(--yellow); } 19%, 97% { background: #fff; } 100% { background: var(--yellow); } }
+</style>

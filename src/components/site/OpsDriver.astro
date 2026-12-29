@@ -1,0 +1,72 @@
+---
+/* The driver's day in three phones: the list, the update, the arrival. Recreated, invented data. */
+import OpsPhone from './OpsPhone.astro';
+const LIST: [string, string][] = [['Mill Street', '8:00'], ['Hillcrest School', '9:30'], ['Riverside Offices', '11:00'], ['North Station', '1:00']];
+---
+
+<ol class="dv">
+	<li>
+		<div class="dv-phone" role="img" aria-label="Recreated screen: the driver's list of stops for the day, in order, with the first one highlighted"><OpsPhone>
+			<p class="dv-h"><small>Truck 12</small><b>4 stops today</b></p>
+			{LIST.map(([n, t], i) => <p class:list={['dv-stop', i === 0 && 'on']}><i>{i + 1}</i><b>{n}</b><span>{t}</span></p>)}
+			<p class="dv-btn">Start the route</p>
+		</OpsPhone></div>
+		<p class="dv-cap"><b>Starts the day</b>All the stops, already in order.</p>
+	</li>
+	<li>
+		<div class="dv-phone dv-alert" role="img" aria-label="Recreated screen: a full-screen notice that a new stop was added, with one big button to confirm"><OpsPhone>
+			<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5a13 13 0 0 0-13 13c0 11-5 14-5 17h36c0-3-5-6-5-17A13 13 0 0 0 24 5zM19 39a5 5 0 0 0 10 0z" fill="currentColor" /></svg>
+			<p class="dv-new"><small>New stop</small><b>Elm Yard</b><span>2:30, after North Station</span></p>
+			<p class="dv-btn">Got it</p>
+		</OpsPhone></div>
+		<p class="dv-cap"><b>Gets the update</b>The office changes the route, the phone shows it in big letters.</p>
+	</li>
+	<li>
+		<div class="dv-phone" role="img" aria-label="Recreated screen: the next stop, how far it is, what to unload there, and a big button to say the truck arrived"><OpsPhone>
+			<p class="dv-go"><i>↑</i><span><b>8 min</b><small>Go straight</small></span></p>
+			<p class="dv-h"><small>Stop 1 of 5</small><b>Mill Street</b></p>
+			<p class="dv-task"><small>What to do here</small><b>Drop 12 bags of mulch</b></p>
+			<p class="dv-btn dv-ok">I arrived</p>
+		</OpsPhone></div>
+		<p class="dv-cap"><b>Arrives</b>One tap, and the office knows.</p>
+	</li>
+</ol>
+
+<style>
+	.dv { --g: #17694a; display: grid; gap: 2.5rem var(--gap); padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2.5rem); border-radius: var(--r2); background: var(--sand); }
+	.dv p { margin: 0; }
+	.dv i { font-style: normal; }
+	.dv li { display: grid; align-content: start; justify-items: center; gap: 1.25rem; min-width: 0; }
+	.dv-cap { display: grid; gap: 0.15rem; max-width: 20em; line-height: 1.35; text-align: center; }
+	.dv-cap b { font-size: var(--t3); }
+	.dv-phone { display: grid; justify-items: center; width: 100%; font-family: var(--font-inter, 'Inter Variable'), system-ui, sans-serif; font-size: 1rem; line-height: 1.2; }
+	.dv-phone b { font-weight: 700; letter-spacing: -0.02em; }
+	.dv-phone small { color: #66676d; font-size: 1rem; font-weight: 550; }
+	.dv-h { display: grid; gap: 0.1rem; padding: 0 0.3rem 0.3rem; }
+	.dv-h b { font-size: 1.65rem; }
+	.dv-stop { display: flex; align-items: center; gap: 0.7rem; padding: 0.95rem 0.85rem; border-radius: 1.1rem; background: #f3f3f5; }
+	.dv-stop b { flex: 1; font-size: 1.0625rem; font-weight: 650; }
+	.dv-stop span { font-size: 1rem; font-variant-numeric: tabular-nums; }
+	.dv-stop i { display: grid; flex: none; place-content: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #1c1d21; color: #fff; font-weight: 700; }
+	.dv-stop.on { background: var(--yellow); }
+	.dv-btn { margin-top: auto !important; padding: 1.25rem 1rem; border-radius: 1.4rem; background: #1c1d21; color: #fff; font-size: 1.35rem; font-weight: 700; text-align: center; }
+	.dv-ok { background: var(--g); }
+	.dv-alert { --screen: var(--yellow); text-align: center; }
+	.dv-alert svg { width: 7.5rem; margin: 4.5rem auto 0; transform-origin: 50% 10%; }
+	.dv-new { display: grid; gap: 0.3rem; margin-top: 1rem !important; }
+	.dv-new small { color: inherit; font-size: 1.25rem; font-weight: 650; }
+	.dv-new b { font-size: 2.35rem; line-height: 1.05; }
+	.dv-new span { font-size: 1.1rem; }
+	.dv-go { display: flex; align-items: center; gap: 1rem; padding: 1.2rem; border-radius: 1.4rem; background: #1c1d21; color: #fff; }
+	.dv-go i { font-size: 3rem; font-weight: 700; line-height: 1; }
+	.dv-go span { display: grid; }
+	.dv-go b { font-size: 1.8rem; }
+	.dv-go small { color: #d2d3d8; font-size: 1.1rem; }
+	.dv-go + .dv-h { padding-top: 1.2rem; }
+	.dv-go + .dv-h b { font-size: 2rem; }
+	.dv-task { display: grid; gap: 0.25rem; padding: 1rem; border-radius: 1.1rem; background: #f3f3f5; }
+	.dv-task b { font-size: 1.2rem; }
+	@media (min-width: 900px) { .dv { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+	@media (prefers-reduced-motion: no-preference) { .dv-alert svg { animation: dv-ring 3s infinite; } }
+	@keyframes dv-ring { 0%, 40%, 100% { rotate: 0deg; } 5%, 15%, 25% { rotate: 14deg; } 10%, 20%, 30% { rotate: -14deg; } }
+</style>

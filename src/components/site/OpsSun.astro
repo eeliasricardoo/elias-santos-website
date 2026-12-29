@@ -1,0 +1,64 @@
+---
+/* The same task on two phones under the same sun: a desk-style screen that washes out, and one made for the field. Recreated illustration. */
+import OpsPhone from './OpsPhone.astro';
+---
+
+<div class="os" role="img" aria-label="Two phones under strong sun. One has small grey text and tiny buttons that are hard to read. The other has three big buttons with pictures: photo, materials and done.">
+	<div class="os-sun"></div>
+	<div class="os-item">
+		<div class="os-phone os-phone--desk"><OpsPhone><div class="os-desk">
+			<small>Daily service report</small>
+			{['Service category', 'Attachment (max. 3)', 'Material code', 'Quantity / unit', 'Notes'].map((l) => <p><span>{l}</span><i></i></p>)}
+			<div><u>Cancel</u><u>Save draft</u><u>Submit</u></div>
+		</div></OpsPhone></div>
+		<p class="os-cap"><b>Made for a desk</b>Small, grey, full of words</p>
+	</div>
+	<div class="os-item">
+		<div class="os-phone os-phone--field"><OpsPhone><div class="os-field">
+			<p class="os-big os-photo"><svg viewBox="0 0 48 48"><path d="M6 15h8l4-6h12l4 6h8v25H6z" fill="currentColor" /><circle cx="24" cy="27" r="8" fill="#17694a" stroke="#fff" stroke-width="3" /></svg><b>Photo</b></p>
+			<p class="os-big os-mat"><svg viewBox="0 0 48 48"><path d="M13 7h22l-3 7c6 6 8 12 8 19 0 6-4 9-16 9S8 39 8 33c0-7 2-13 8-19z" fill="currentColor" /><path d="M24 35c0-8 3-11 8-12 0 7-3 10-8 12zm0 0c0-5-3-8-7-8 0 5 3 7 7 8z" fill="#ffd400" /></svg><b>Materials</b></p>
+			<p class="os-big os-done"><svg viewBox="0 0 48 48"><path d="M9 25l10 10L39 13" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></svg><b>Done</b></p>
+			<span class="os-thumb"></span>
+		</div></OpsPhone></div>
+		<p class="os-cap"><b>Made for the field</b>Big, clear, pictures first</p>
+	</div>
+</div>
+
+<style>
+	.os { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem var(--gap); justify-items: center; overflow: hidden; padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem); border-radius: var(--r2); background: linear-gradient(#ffe98a, #fff6d6 60%, #e4efd8); color: #1c1d21; }
+	.os-sun { position: absolute; top: -9rem; left: 50%; width: 22rem; height: 22rem; margin-left: -11rem; border-radius: 50%; background: radial-gradient(#fff 28%, #fff3b8 46%, rgb(255 243 184 / 0) 70%); }
+	.os :is(p) { margin: 0; }
+	.os :is(i, u) { font-style: normal; text-decoration: none; }
+	.os-item { position: relative; display: grid; align-content: end; justify-items: center; gap: 1.25rem; width: 100%; }
+	.os-cap { display: grid; color: var(--muted); font-size: var(--t-small); line-height: 1.35; text-align: center; }
+	.os-cap b { color: var(--ink); font-size: var(--t3); }
+	.os-phone { position: relative; max-width: 100%; font-family: var(--font-inter, 'Inter Variable'), system-ui, sans-serif; }
+	/* Glare: the same light crosses both screens. */
+	.os-phone::after { content: ''; position: absolute; inset: 0.5rem; border-radius: 2.65rem; background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 0.85) 47%, rgb(255 255 255 / 0.85) 53%, transparent 62%) 50% 0 / 220% 100%; pointer-events: none; }
+	.os-phone--field::after { opacity: 0.28; }
+	.os-desk { display: grid; align-content: start; gap: 0.95rem; padding: 0.5rem 0.4rem; color: #a5a6ac; font-size: 0.75rem; }
+	.os-desk small { font-size: 0.8125rem; }
+	.os-desk p { display: grid; gap: 0.3rem; }
+	.os-desk i { height: 1.75rem; border: 1px solid #dddde1; border-radius: 4px; }
+	.os-desk div { display: flex; justify-content: flex-end; gap: 0.4rem; margin-top: 0.5rem; }
+	.os-desk u { padding: 0.25rem 0.45rem; font-size: 0.6875rem; white-space: nowrap; border: 1px solid #dddde1; border-radius: 4px; }
+	.os-field { display: grid; flex: 1; position: relative; grid-template-rows: 1.35fr 1fr 1fr; gap: 0.6rem; }
+	.os-big { display: grid; place-content: center; justify-items: center; gap: 0.25rem; border-radius: 1.6rem; }
+	.os-big b { font-size: 1.5rem; font-weight: 750; line-height: 1.1; letter-spacing: -0.02em; }
+	.os-big svg { width: 3.5rem; }
+	.os-photo { background: #17694a; color: #fff; }
+	.os-photo svg { width: 5rem; }
+	.os-mat { background: #ffd400; color: #1c1d21; }
+	.os-done { background: #1c1d21; color: #fff; }
+	/* A dusty thumb: wide, imprecise, and still on target. */
+	.os-thumb { position: absolute; left: 62%; top: 24%; width: 4.2rem; height: 4.9rem; border-radius: 50%; background: repeating-radial-gradient(ellipse at 50% 60%, rgb(94 62 30 / 0.6) 0 3px, rgb(94 62 30 / 0.12) 3px 6px); rotate: -18deg; }
+	@media (min-width: 700px) { .os { grid-template-columns: repeat(2, minmax(0, 1fr)); } .os-phone { font-size: min(1rem, 1.9vw); } }
+	@media (prefers-reduced-motion: no-preference) {
+		.os-phone::after { animation: os-glare 7s ease-in-out infinite; }
+		.os-thumb { animation: os-tap 7s infinite both; }
+		.os-photo { animation: os-hit 7s infinite both; }
+	}
+	@keyframes os-glare { 0%, 100% { background-position: 70% 0; } 50% { background-position: 30% 0; } }
+	@keyframes os-tap { 0%, 22% { opacity: 0; scale: 1.3; } 28%, 78% { opacity: 1; scale: 1; } 88%, 100% { opacity: 0; scale: 1; } }
+	@keyframes os-hit { 0%, 25% { scale: 1; } 29% { scale: 0.95; } 35%, 100% { scale: 1; } }
+</style>

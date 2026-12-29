@@ -1,0 +1,71 @@
+---
+/* The crew's app sends the day (photos and materials) and it lands at the office. Recreated, invented data; stock photos (Unsplash licence). */
+import OpsPhone from './OpsPhone.astro';
+const PHOTOS = ['mow', 'trim', 'lawn'];
+const MATERIALS = [['Mulch', '12 bags'], ['Grass seed', '2 bags']];
+const EARLIER = [['Crew 2', 'Hillcrest School', 'soil'], ['Crew 4', 'North Station', 'lawn']];
+---
+
+<div class="or" role="img" aria-label="Recreated screens: a crew sends photos of the finished work and the materials used from the phone, and the report appears at the office">
+	<div class="or-phone"><OpsPhone>
+		<p class="or-hi">Crew 1 · Crew app</p>
+		<p class="or-h"><b>Today's work</b><small>Riverside Offices</small></p>
+		<div class="or-photos">{PHOTOS.map((f, i) => <img style={`--i:${i}`} src={`/cases/ops/${f}.webp`} alt="" width="480" height="360" loading="lazy" decoding="async" />)}</div>
+		<div class="or-mat"><small>Materials used</small>{MATERIALS.map(([m, q]) => <p><b>{m}</b><span>{q}</span></p>)}</div>
+		<p class="or-btn"><span class="was">Send to the office</span><span class="is">✓ Sent</span></p>
+	</OpsPhone></div>
+	<div class="or-win">
+		<p class="or-title"><b>Today at the office</b><span>Reports from the field</span></p>
+		<div class="or-card or-new">
+			<p class="or-who"><b>Crew 1</b><span>Riverside Offices</span><em>New</em></p>
+			<div class="or-photos">{PHOTOS.map((f) => <img src={`/cases/ops/${f}.webp`} alt="" width="480" height="360" loading="lazy" decoding="async" />)}</div>
+			<p class="or-tags">{MATERIALS.map(([m, q]) => <span><b>{m}</b> <i>{q}</i></span>)}</p>
+		</div>
+		{EARLIER.map(([crew, place, f]) => (
+			<div class="or-card or-old"><img src={`/cases/ops/${f}.webp`} alt="" width="480" height="360" loading="lazy" decoding="async" /><p class="or-who"><b>{crew}</b><span>{place}</span></p></div>
+		))}
+	</div>
+</div>
+
+<style>
+	.or { --g: #17694a; --line: #e8e8ea; --grey: #66676d; display: grid; gap: clamp(1.25rem, 4vw, 3.5rem); align-items: center; justify-items: center; padding: clamp(1rem, 4vw, 3.5rem); border-radius: var(--r2); background: var(--sand); color: #1c1d21; font-family: var(--font-inter, 'Inter Variable'), system-ui, sans-serif; font-size: clamp(0.8125rem, 1.15vw, 1rem); line-height: 1.3; }
+	:where(.or) :where(p) { margin: 0; }
+	.or :is(i, em) { font-style: normal; }
+	.or b { font-weight: 650; }
+	.or small, .or-title span, .or-who span { color: var(--grey); font-size: 0.95em; }
+	.or img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0.7em; }
+	.or-phone { display: grid; justify-items: center; width: 100%; }
+	.or-hi { color: var(--grey); }
+	.or-h, .or-title { display: grid; }
+	.or-h b, .or-title b { font-size: 1.55em; line-height: 1.15; letter-spacing: -0.02em; }
+	.or-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5em; }
+	.or-phone .or-photos { grid-template-columns: 1fr 1fr; }
+	.or-phone .or-photos img:first-child { grid-column: 1 / -1; aspect-ratio: 2; }
+	.or-mat { display: grid; gap: 0.4em; }
+	.or-mat p { display: flex; justify-content: space-between; padding: 0.65em 0.8em; border-radius: 0.7em; background: #f3f3f5; }
+	.or-btn { display: grid; margin-top: auto; padding: 1.05em 0.5em; border-radius: 1em; font-size: 1.2em; background: var(--g); color: #fff; font-weight: 650; text-align: center; }
+	.or-btn span { grid-area: 1 / 1; }
+	.was { opacity: 0; }
+	.or-win { display: grid; gap: 0.9em; width: 100%; padding: 1.5em; border-radius: 1.2em; background: #fff; box-shadow: var(--shadow); }
+	.or-card { display: grid; gap: 0.8em; padding: 0.9em; border-radius: 1em; box-shadow: inset 0 0 0 1px var(--line); }
+	.or-new { box-shadow: inset 0 0 0 2px var(--g); }
+	.or-old { grid-template-columns: 4.5em 1fr; align-items: center; }
+	.or-who { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2em 0.6em; }
+	.or-who em { margin-left: auto; padding: 0.2em 0.8em; border-radius: 2em; background: #e2f0e9; color: var(--g); font-weight: 650; }
+	.or-tags { display: flex; flex-wrap: wrap; gap: 0.5em; }
+	.or-tags span { padding: 0.4em 0.85em; border-radius: 2em; background: #f3f3f5; }
+	.or-tags i { color: var(--grey); }
+	@media (min-width: 900px) { .or { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } }
+	@media (prefers-reduced-motion: no-preference) {
+		.or-phone .or-photos img { animation: or-snap 9s calc(var(--i) * 0.5s) infinite both; }
+		.or-btn { animation: or-press 9s infinite both; }
+		.was { animation: or-out 9s infinite both; }
+		.is { animation: or-in 9s infinite both; }
+		.or-new { animation: or-land 9s infinite both; }
+	}
+	@keyframes or-snap { 0%, 3% { opacity: 0; scale: 0.9; } 8%, 85% { opacity: 1; scale: 1; } 89%, 100% { opacity: 0; scale: 1; } }
+	@keyframes or-press { 0%, 32% { scale: 1; background: #1c1d21; } 35% { scale: 0.94; background: #1c1d21; } 39%, 92% { scale: 1; background: var(--g); } 97%, 100% { background: #1c1d21; } }
+	@keyframes or-out { 0%, 35% { opacity: 1; } 38%, 93% { opacity: 0; } 97%, 100% { opacity: 1; } }
+	@keyframes or-in { 0%, 35% { opacity: 0; } 39%, 93% { opacity: 1; } 96%, 100% { opacity: 0; } }
+	@keyframes or-land { 0%, 38% { opacity: 0; translate: -24px 0; } 44%, 94% { opacity: 1; translate: 0; } 98%, 100% { opacity: 0; translate: 0; } }
+</style>

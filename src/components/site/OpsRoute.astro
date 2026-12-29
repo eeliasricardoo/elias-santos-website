@@ -1,0 +1,146 @@
+---
+/* The office changes a truck's route and the driver hears about it: move a stop, then create one. One shared loop.
+   Recreated, invented data. Rows are written in their final order; the animation starts from the old one. */
+import OpsPhone from './OpsPhone.astro';
+import OpsStreets from './OpsStreets.astro';
+const STOPS = [
+	{ name: 'Mill Street', job: 'Drop mulch', x: 200, y: 490, was: 4 },
+	{ name: 'Hillcrest School', job: 'Leave Crew 1', x: 200, y: 190, was: 1 },
+	{ name: 'Riverside Offices', job: 'Bring Mower 04', x: 480, y: 190, was: 2 },
+	{ name: 'North Station', job: 'Pick up tools', x: 480, y: 490, was: 3 },
+	{ name: 'Elm Yard', job: 'Drop plants', x: 620, y: 290 },
+];
+const TIMES = ['8:00', '9:30', '11:00', '1:00', '2:30'];
+---
+
+<div class="rt" role="img" aria-label="Recreated screens: the office moves Mill Street to the first stop of Truck 12 and creates a new stop. The line on the map changes, and the driver's phone receives both updates.">
+	<div class="rt-stage">
+		<div class="rt-win">
+			<div class="rt-side">
+				<p class="rt-h"><b>Truck 12</b><span>Route for Tuesday</span></p>
+				<ol>
+					{STOPS.map((s, i) => (
+						<li>
+							<i>{i + 1}</i>
+							{i === 4 && <span class="rt-add">+ Add stop</span>}
+							<span class:list={['rt-stop', i === 0 && 'mv', i > 0 && i < 4 && 'dn', i === 4 && 'p2']}><b>{s.name}</b><small>{s.job}</small></span>
+							<time>{TIMES[i]}</time>
+						</li>
+					))}
+				</ol>
+				<p class="rt-state"><span class="was">Sent to the driver</span><span class="is">✓ Seen by the driver</span></p>
+			</div>
+			<svg class="rt-map" viewBox="100 0 900 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+				<OpsStreets />
+				<path class="rt-line p0" d="M340 390H200V190H480V490H200" />
+				<path class="rt-line p1" d="M340 390V490H200V190H480V490" />
+				<path class="rt-line p2" d="M340 390V490H200V190H480V490H620V290" />
+				<g transform="translate(340 390)"><rect x="-21" y="-21" width="42" height="42" rx="12" fill="#1c1d21" /><path d="M-10 9V-3L0 -11L10 -3V9Z" fill="#fff" /></g>
+				{STOPS.map((s, i) => (
+					<g transform={`translate(${s.x} ${s.y})`}><g class:list={['rt-pin', i === 4 && 'p2']}>
+						<circle r="22" />
+						{s.was ? <><text class="n p0" y="8">{s.was}</text><text class="n pn" y="8">{i + 1}</text></> : <text class="n" y="8">{i + 1}</text>}
+						<text class="l" x={i === 4 ? -30 : i === 3 ? 28 : 32} y={i === 3 ? 42 : -16} text-anchor={i === 4 ? 'end' : undefined}>{s.name}</text>
+					</g></g>
+				))}
+			</svg>
+		</div>
+		<div class="rt-phone"><OpsPhone>
+			<p class="rt-hi">Truck 12 · Driver app</p>
+			<p class="rt-next"><small>Next stop</small><b class="p0">Hillcrest School</b><b class="pn">Mill Street</b></p>
+			<div class="rt-notes">
+			<p class="rt-idle">No changes so far</p>
+			<p class="rt-note n1"><i>↕</i><span><b>Route changed</b><small>Mill Street is now stop 1</small></span></p>
+			<p class="rt-note p2x"><i>+</i><span><b>New stop</b><small>Elm Yard, at 2:30</small></span></p>
+			</div>
+			<p class="rt-btn"><span class="was">Got it</span><span class="is">✓ Route updated</span></p>
+		</OpsPhone></div>
+	</div>
+</div>
+
+<style>
+	.rt { --g: #17694a; --grey: #66676d; --row: 4.1em; container-type: inline-size; border-radius: var(--r2); background: var(--sand); color: #1c1d21; font-family: var(--font-inter, 'Inter Variable'), system-ui, sans-serif; line-height: 1.25; }
+	:where(.rt) :where(p, ol, li) { margin: 0; padding: 0; list-style: none; }
+	.rt i { font-style: normal; }
+	.rt b { font-weight: 650; }
+	.rt small, .rt-h span, .rt time { color: var(--grey); font-size: 0.92em; }
+	.rt-stage { position: relative; padding: 5.75cqw 4cqw 6.25cqw; font-size: clamp(0.6875rem, 1.22cqw, 1.05rem); }
+	.rt-win { display: grid; grid-template-columns: 22em minmax(0, 1fr); overflow: hidden; width: 93%; height: 43cqw; border-radius: 1.2em; background: #fff; box-shadow: var(--shadow); }
+	.rt-side { display: grid; grid-template-rows: auto auto 1fr; align-content: start; gap: 0.9em; padding: 1.5em 1.2em 1.2em; }
+	.rt-h { display: grid; }
+	.rt-h b { font-size: 1.55em; letter-spacing: -0.02em; }
+	.rt-side li { display: grid; grid-template-columns: 2em minmax(0, 1fr) 2.8em; align-items: center; gap: 0.6em; height: var(--row); }
+	.rt-side li > i { display: grid; place-content: center; width: 2em; height: 2em; border-radius: 50%; background: var(--g); color: #fff; font-weight: 700; }
+	.rt-side time { text-align: right; font-variant-numeric: tabular-nums; }
+	.rt-stop, .rt-add { grid-area: 1 / 2; display: grid; align-content: center; height: calc(var(--row) - 0.5em); padding: 0 0.9em; border-radius: 0.8em; background: #f3f3f5; white-space: nowrap; }
+	.rt-stop.mv { position: relative; z-index: 1; background: #ffe88a; }
+	.rt-stop.p2 { background: #e2f0e9; }
+	.rt-add { border: 1.5px dashed #b9b9bf; background: none; color: var(--grey); font-weight: 600; }
+	.rt-state { display: grid; align-self: end; padding: 0.7em 1em; border-radius: 0.8em; background: #e2f0e9; color: var(--g); font-weight: 600; }
+	.rt-state span, .rt-btn span { grid-area: 1 / 1; }
+	.rt-map { display: block; width: 100%; height: 100%; min-height: 0; }
+	.rt-line { fill: none; stroke: var(--g); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+	.rt-pin circle { fill: var(--g); stroke: #fff; stroke-width: 4; }
+	.rt-map text { font-size: 19px; font-weight: 650; }
+	.rt-map .n { fill: #fff; font-size: 23px; font-weight: 700; text-anchor: middle; }
+	.rt-map .l { fill: #1c1d21; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+	.rt-phone { position: absolute; right: 4cqw; bottom: 3cqw; }
+	.rt-hi { padding-left: 0.3em; color: var(--grey); }
+	.rt-next { display: grid; padding: 0 0.3em 0.3em; }
+	.rt-next b { grid-area: 2 / 1; font-size: 1.7em; letter-spacing: -0.02em; }
+	.rt-notes { position: relative; display: grid; flex: 1; align-content: start; gap: 0.8em; }
+	.rt-idle { position: absolute; display: grid; place-content: center; inset: 0; border-radius: 1.2em; background: #f3f3f5; color: var(--grey); font-weight: 600; opacity: 0; }
+	.rt-note { display: flex; align-items: center; gap: 0.9em; padding: 1em; border-radius: 1.2em; background: var(--yellow); }
+	.rt-note i { display: grid; flex: none; place-content: center; width: 1.9em; height: 1.9em; border-radius: 50%; background: #1c1d21; color: #fff; font-size: 1.25em; font-weight: 700; }
+	.rt-note span { display: grid; }
+	.rt-note b { font-size: 1.25em; letter-spacing: -0.01em; }
+	.rt-note small { color: #3d3a2c; font-size: 1em; }
+	.rt-btn { display: grid; padding: 1.05em 0.5em; border-radius: 1em; background: var(--g); color: #fff; font-size: 1.2em; font-weight: 650; text-align: center; }
+	/* Without motion: the finished route. */
+	.p0, .p1, .was, .rt-add { opacity: 0; }
+
+	@container (max-width: 620px) {
+		.rt-stage { padding: 0.9rem 0.9rem 1.25rem; font-size: 0.8125rem; }
+		.rt-win { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 17rem; width: 100%; height: auto; }
+		.rt-side { padding: 1.1em 1em; }
+		.rt-map text { font-size: 25px; }
+		.rt-map .n { font-size: 27px; }
+		.rt-pin circle { r: 26px; }
+		.rt-phone { position: relative; right: auto; bottom: auto; width: 19em; margin: -2.5em auto 0; }
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.rt-stop.mv { animation: rt-mv 13s infinite both; }
+		.rt-stop.dn { animation: rt-dn 13s infinite both; }
+		.p0 { animation: rt-p0 13s infinite both; }
+		.p1 { animation: rt-p1 13s infinite both; }
+		.p2, .rt-map .p2 { animation: rt-p2 13s infinite both; }
+		.pn { animation: rt-pn 13s infinite both; }
+		.rt-add { animation: rt-add 13s infinite both; }
+		.n1 { animation: rt-n1 13s infinite both; }
+		.p2x { animation: rt-n2 13s infinite both; }
+		.rt-idle { animation: rt-idle 13s infinite both; }
+		.was { animation: rt-was 13s infinite both; }
+		.is { animation: rt-is 13s infinite both; }
+		.rt-state { animation: rt-state 13s infinite both; }
+		.rt-btn { animation: rt-btn 13s infinite both; }
+	}
+	@keyframes rt-mv { 0%, 10% { translate: 0 calc(var(--row) * 3); scale: 1; box-shadow: none; background: #f3f3f5; } 14% { translate: 0 calc(var(--row) * 3); scale: 1.05; box-shadow: 0 1em 2em -0.6em rgb(10 10 10 / 0.45); background: #ffe88a; } 25% { translate: 0 0; scale: 1.05; box-shadow: 0 1em 2em -0.6em rgb(10 10 10 / 0.45); background: #ffe88a; } 28%, 94% { translate: 0 0; scale: 1; box-shadow: none; background: #ffe88a; } 100% { translate: 0 calc(var(--row) * 3); scale: 1; background: #f3f3f5; } }
+	@keyframes rt-dn { 0%, 15% { translate: 0 calc(var(--row) * -1); } 25%, 94% { translate: 0 0; } 100% { translate: 0 calc(var(--row) * -1); } }
+	@keyframes rt-p0 { 0%, 26% { opacity: 1; } 28%, 95% { opacity: 0; } 100% { opacity: 1; } }
+	@keyframes rt-pn { 0%, 26% { opacity: 0; } 28%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+	@keyframes rt-p1 { 0%, 26% { opacity: 0; } 28%, 48% { opacity: 1; } 50%, 100% { opacity: 0; } }
+	@keyframes rt-p2 { 0%, 46% { opacity: 0; scale: 0.8; } 50%, 94% { opacity: 1; scale: 1; } 98%, 100% { opacity: 0; scale: 1; } }
+	@keyframes rt-add { 0%, 46% { opacity: 1; } 49%, 95% { opacity: 0; } 100% { opacity: 1; } }
+	@keyframes rt-n1 { 0%, 29% { opacity: 0; translate: 0 -14px; } 33%, 94% { opacity: 1; translate: 0; } 98%, 100% { opacity: 0; translate: 0; } }
+	@keyframes rt-n2 { 0%, 52% { opacity: 0; translate: 0 -14px; } 56%, 94% { opacity: 1; translate: 0; } 98%, 100% { opacity: 0; translate: 0; } }
+	@keyframes rt-was { 0%, 70% { opacity: 1; } 72%, 95% { opacity: 0; } 100% { opacity: 1; } }
+	@keyframes rt-is { 0%, 71% { opacity: 0; } 74%, 94% { opacity: 1; } 97%, 100% { opacity: 0; } }
+	@keyframes rt-idle { 0%, 28% { opacity: 1; } 30%, 98% { opacity: 0; } 100% { opacity: 1; } }
+	@keyframes rt-state { 0%, 27% { opacity: 0; } 31%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+	@keyframes rt-btn { 0%, 30% { opacity: 0; scale: 1; background: #1c1d21; } 34%, 67% { opacity: 1; scale: 1; background: #1c1d21; } 70% { opacity: 1; scale: 0.94; background: #1c1d21; } 74%, 94% { opacity: 1; scale: 1; background: var(--g); } 98%, 100% { opacity: 0; background: #1c1d21; } }
+</style>
+<style is:global>
+	/* A line that only fades must not scale from the SVG's corner. */
+	.rt .rt-line.p2 { scale: 1 !important; }
+</style>

@@ -1,0 +1,53 @@
+---
+/* Two smaller modules side by side: equipment and the price of a job. Recreated; price − cost matches the Money screen. */
+const TOOLS: [string, string, string, number][] = [
+	['Mower 04', 'With Crew 1', 'now', 62],
+	['Mower 06', 'Free', 'done', 18],
+	['Trimmer 11', 'In repair', 'alert', 100],
+	['Truck 12', 'On the road', 'now', 41],
+];
+const COSTS: [string, string][] = [['Labor', '$1,020'], ['Materials', '$150'], ['Equipment', '$140']];
+---
+
+<div class="tl">
+	<div class="tl-card" role="img" aria-label="Recreated screen: equipment list with who has each tool and how close it is to its next service">
+		<p class="tl-h"><b>Equipment</b><span>Who has it, and when it needs service</span></p>
+		{TOOLS.map(([n, w, s, v]) => (
+			<div class="tl-row"><p><b>{n}</b><em class={s}>{w}</em></p><i class:list={[v === 100 && 'full']}><u style={`width:${v}%`}></u></i></div>
+		))}
+	</div>
+	<div class="tl-card" role="img" aria-label="Recreated screen: a job quote with labor, materials and equipment, the price for the client and the margin">
+		<p class="tl-h"><b>Quote</b><span>Riverside Offices · Maintenance</span></p>
+		{COSTS.map(([k, v]) => <p class="tl-line"><span>{k}</span><b>{v}</b></p>)}
+		<p class="tl-line tl-sum"><span>Cost</span><b>$1,310</b></p>
+		<p class="tl-price"><span>Price for the client</span><b>$2,400</b></p>
+		<p class="tl-margin"><span>Margin</span><b>45%</b></p>
+	</div>
+</div>
+
+<style>
+	.tl { --g: #17694a; --grey: #66676d; display: grid; gap: var(--gap); padding: clamp(1rem, 4vw, 3.5rem); border-radius: var(--r2); background: var(--sand); color: #1c1d21; font-family: var(--font-inter, 'Inter Variable'), system-ui, sans-serif; font-size: clamp(0.875rem, 1.15vw, 1rem); line-height: 1.3; }
+	.tl p { margin: 0; }
+	.tl em, .tl i { font-style: normal; }
+	.tl b { font-weight: 650; font-variant-numeric: tabular-nums; }
+	.tl-card { display: grid; align-content: start; gap: 0.8em; padding: 1.5em; border-radius: 1.2em; background: #fff; box-shadow: var(--shadow); }
+	.tl-h { display: grid; padding-bottom: 0.4em; }
+	.tl-h b { font-size: 1.55em; letter-spacing: -0.02em; }
+	.tl-h span, .tl-line span { color: var(--grey); }
+	.tl-row { display: grid; gap: 0.7em; padding: 0.9em 1em; border-radius: 0.9em; background: #f6f6f7; }
+	.tl-row p { display: flex; align-items: center; justify-content: space-between; }
+	.tl-row em { padding: 0.25em 0.8em; border-radius: 2em; font-size: 0.93em; font-weight: 600; }
+	.now { background: #e2f0e9; color: var(--g); }
+	.done { background: #e6e6e9; color: #55565c; }
+	.alert { background: #fbe4e1; color: #b3261e; }
+	.tl-row i { height: 0.5em; overflow: hidden; border-radius: 1em; background: #e3e3e6; }
+	.tl-row u { display: block; height: 100%; border-radius: inherit; background: var(--g); }
+	.tl-row .full u { background: #b3261e; }
+	.tl-line, .tl-price, .tl-margin { display: flex; align-items: center; justify-content: space-between; padding: 0.5em 0.2em; }
+	.tl-line { border-bottom: 1px solid #ececee; }
+	.tl-sum span { color: inherit; font-weight: 650; }
+	.tl-price b { font-size: 1.9em; letter-spacing: -0.03em; }
+	.tl-margin { padding: 0.9em 1.1em; border-radius: 0.9em; background: var(--g); color: #fff; font-weight: 600; }
+	.tl-margin b { font-size: 1.4em; }
+	@media (min-width: 900px) { .tl { grid-template-columns: 1fr 1fr; } }
+</style>

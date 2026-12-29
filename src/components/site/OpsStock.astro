@@ -1,0 +1,54 @@
+---
+/* Materials: price, what came in, what went out, what is left. Recreated, invented data. */
+const ROWS: [string, string, number, number, boolean?][] = [
+	['Mulch', '$5 a bag', 40, 12],
+	['Grass seed', '$45 a bag', 10, 2],
+	['Fertilizer', '$30 a bag', 6, 5, true],
+	['Sprinkler heads', '$8 each', 50, 14],
+];
+---
+
+<div class="ok" role="img" aria-label="Recreated screen: a pile of 40 bags of mulch loses 12 to the Riverside Offices job, and a table shows price, what came in, what went out and what is left of each material">
+	<div class="ok-card ok-pile">
+		<p class="ok-h"><b>Mulch</b><span>40 bags came in</span></p>
+		<div class="ok-bags">{Array.from({ length: 40 }, (_, i) => <i class:list={[i >= 28 && 'gone']} style={i >= 28 ? `--i:${i - 28}` : undefined}></i>)}</div>
+		<p class="ok-sum"><span><b>12</b> Riverside Offices</span><span><b>28</b> left</span></p>
+	</div>
+	<div class="ok-card">
+		<p class="ok-h"><b>Materials</b><span>Prices and stock</span></p>
+		<div class="ok-table">
+			<p class="ok-th"><span></span><span>In</span><span>Out</span><span>Left</span></p>
+			{ROWS.map(([name, price, inn, out, low], i) => (
+				<p class:list={[i === 0 && 'on', low && 'low']}><span><b>{name}</b><small>{price}</small></span><span>{inn}</span><span>{out}</span><strong>{inn - out}{low && <em>Buy more</em>}</strong></p>
+			))}
+		</div>
+	</div>
+</div>
+
+<style>
+	.ok { --g: #17694a; --grey: #66676d; display: grid; gap: var(--gap); padding: clamp(1rem, 4vw, 3.5rem); border-radius: var(--r2); background: var(--sand); color: #1c1d21; font-family: var(--font-inter, 'Inter Variable'), system-ui, sans-serif; font-size: clamp(0.875rem, 1.15vw, 1rem); line-height: 1.3; }
+	:where(.ok) :where(p) { margin: 0; }
+	.ok em { font-style: normal; }
+	.ok b { font-weight: 650; }
+	.ok-card { display: grid; align-content: start; gap: 1.25em; padding: 1.5em; border-radius: 1.2em; background: #fff; box-shadow: var(--shadow); }
+	.ok-h { display: grid; }
+	.ok-h b { font-size: 1.55em; letter-spacing: -0.02em; }
+	.ok-h span, .ok small, .ok-th { color: var(--grey); }
+	.ok-bags { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.45em; }
+	.ok-bags i { aspect-ratio: 1; border-radius: 28% 28% 34% 34%; background: var(--g); }
+	.ok-bags .gone { background: var(--yellow); }
+	.ok-sum { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5em 1em; font-weight: 600; }
+	.ok-sum span { display: flex; align-items: center; gap: 0.5em; }
+	.ok-sum b { padding: 0.15em 0.6em; border-radius: 0.6em; background: var(--yellow); font-size: 1.35em; }
+	.ok-sum span + span b { background: var(--g); color: #fff; }
+	.ok-table p { display: grid; grid-template-columns: minmax(0, 1fr) 2.6em 2.6em 5.4em; align-items: center; gap: 0.5em; padding: 0.7em 0.8em; border-radius: 0.8em; font-variant-numeric: tabular-nums; }
+	.ok-table p > :not(:first-child) { text-align: right; }
+	.ok-table p > span:first-child { display: grid; }
+	.ok-table .ok-th { padding-block: 0 0.3em; font-size: 0.92em; }
+	.ok-table .on { background: #fff0b0; }
+	.ok-table strong { font-size: 1.15em; font-weight: 700; }
+	.ok-table em { display: block; color: #b3261e; font-size: 0.72em; font-weight: 650; white-space: nowrap; }
+	@media (min-width: 900px) { .ok { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+	@media (prefers-reduced-motion: no-preference) { .ok-bags .gone { animation: ok-go 7s calc(var(--i) * 0.09s) infinite both; } }
+	@keyframes ok-go { 0%, 12% { background: var(--g); scale: 1; } 17% { background: var(--yellow); scale: 1.18; } 22%, 92% { background: var(--yellow); scale: 1; } 98%, 100% { background: var(--g); } }
+</style>
