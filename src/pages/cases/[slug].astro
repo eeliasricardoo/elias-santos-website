@@ -10,7 +10,7 @@ export function getStaticPaths() {
 const { study } = Astro.props as { study: CaseStudy };
 ---
 
-<Layout title={`${study.name} | Elias Ricardo`} description={`${study.title} ${study.hook}`} bodyClass="er" themeColor="#FFD400">
+<Layout title={`${study.name} | Elias Ricardo`} description={`${study.title} ${study.hook}`} ogImage={`/og/cases/${study.slug}.jpg`} bodyClass="er" themeColor="#FFD400">
 	<link slot="head" rel="preload" as="font" type="font/woff2" crossorigin href={anybody} />
 	<CasePage study={study} />
 </Layout>
