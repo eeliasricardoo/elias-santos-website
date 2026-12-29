@@ -1,0 +1,220 @@
+---
+/* Phone screens of the streaming product, rebuilt as mocks: invented titles, stock art, no logo, no prices. */
+type Kind = 'landing' | 'plans' | 'ready' | 'login' | 'catalog' | 'title' | 'player' | 'account' | 'resume' | 'playing';
+interface Props { screens: [Kind, string][] }
+const { screens } = Astro.props;
+const img = (n: string) => `/cases/stream/${n}.webp`;
+---
+
+<div class="sp" data-in>
+	{screens.map(([kind, caption]) => (
+		<figure>
+			<div class:list={['sp-phone', `sp-${kind}`]} role={kind === 'title' || kind === 'playing' ? 'group' : 'img'} aria-label={caption}>
+				{kind === 'landing' && <>
+					<img class="sp-bg" src={img('heiress')} alt="" loading="lazy" />
+					<div class="sp-end"><h4>Every episode.<br />One price.</h4><p>No coins. No ads.</p><em>See plans</em></div>
+				</>}
+				{kind === 'plans' && <>
+					<h4>Pick your plan</h4>
+					<div class="sp-opt on"><b>Weekly</b><span>Low entry price</span></div>
+					<div class="sp-opt"><b>Monthly</b><span>Renews every month</span></div>
+					<div class="sp-opt"><b>Annual</b><span>Renews every year</span></div>
+					<div class="sp-end"><em>Continue</em><small>Cancel anytime</small></div>
+				</>}
+				{kind === 'ready' && <div class="sp-mid"><i class="sp-ok">✓</i><h4>You're in</h4><p>Payment confirmed. Your access is active.</p><em>Start watching</em></div>}
+				{kind === 'login' && <>
+					<div class="sp-mid"><h4>Sign in</h4><span class="sp-field">Phone number</span><span class="sp-field">Password</span><em>Enter</em></div>
+				</>}
+				{kind === 'catalog' && <>
+					<div class="sp-hero"><img src={img('bride')} alt="" loading="lazy" /><h4>The Contract Bride</h4></div>
+					<b class="sp-label">Top 10 this week</b>
+					<div class="sp-row">{['ceo', 'heiress', 'vow'].map((n) => <img src={img(n)} alt="" loading="lazy" />)}</div>
+					<b class="sp-label">New episodes</b>
+					<div class="sp-row">{['twin', 'divorce', 'ceo'].map((n) => <img src={img(n)} alt="" loading="lazy" />)}</div>
+				</>}
+				{kind === 'resume' && <>
+					<h4>Continue watching</h4>
+					{[['vow', 'Midnight Vow', 'Ep. 12'], ['bride', 'The Contract Bride', 'Ep. 3'], ['twin', 'His Secret Twin', 'Ep. 7']].map(([n, t, e]) => <div class="sp-card"><img src={img(n)} alt="" loading="lazy" style={n === 'vow' ? 'object-position: center 10%' : undefined} /><b>{t}</b><span>{e}</span><s></s></div>)}
+				</>}
+				{kind === 'playing' && <>
+					<video class="sp-auto" muted loop playsinline preload="none" poster="/cases/stream/episode-walk.webp" src="/cases/stream/episode-walk.mp4"></video>
+					<div class="sp-hud"><p class="sp-cc">"Walk with me a little longer."</p><b>Midnight Vow · Ep. 12</b><span class="sp-bar"><i></i></span></div>
+					<button type="button" class="sp-close sp-toggle" aria-label="Pause the episode">❚❚</button>
+				</>}
+				{kind === 'title' && <>
+					<div class="sp-hero"><img src={img('ceo')} alt="" loading="lazy" /><h4>Second Chance CEO</h4></div>
+					<button type="button" class="sp-play">▶ Play episode 1</button>
+					{[1, 2, 3].map((n) => <div class="sp-ep"><img src={img(['ceo', 'vow', 'twin'][n - 1])} alt="" loading="lazy" /><span><b>Episode {n}</b>2 min</span></div>)}
+					<span class="sp-tap" aria-hidden="true"></span>
+					<div class="sp-screen">
+						<video muted playsinline preload="none" poster="/cases/stream/episode.webp" src="/cases/stream/episode.mp4"></video>
+						<i class="sp-spin" aria-hidden="true"></i>
+						<div class="sp-hud"><p class="sp-cc"></p><b>Second Chance CEO · Ep. 1</b><span class="sp-bar"><i></i></span></div>
+						<button type="button" class="sp-close" aria-label="Stop the episode">✕</button>
+					</div>
+				</>}
+				{kind === 'player' && <>
+					<img class="sp-bg" src={img('divorce')} alt="" loading="lazy" />
+					<div class="sp-end"><p class="sp-sub">"You signed it. Did you read it?"</p><b>After the Divorce · Ep. 4</b><s></s><em>Next episode →</em></div>
+				</>}
+				{kind === 'account' && <>
+					<h4>My plan</h4>
+					<div class="sp-opt on"><b>Monthly</b><span>Active</span></div>
+					<div class="sp-line">Renewal<span>On</span></div>
+					<div class="sp-line">Payment history<span>›</span></div>
+					<div class="sp-line">Install the app<span>›</span></div>
+					<div class="sp-end"><em class="ghost">Cancel subscription</em><small>Access stays until the paid period ends.</small></div>
+				</>}
+			</div>
+			<figcaption>{caption}</figcaption>
+		</figure>
+	))}
+</div>
+
+<script>
+	/* The title screen shows itself: tap on play, loading, then the episode. A click takes over. */
+	/* The running episode: plays while on screen, muted and looping, with its own pause. */
+	document.querySelectorAll<HTMLElement>('.sp-playing').forEach((phone) => {
+		const video = phone.querySelector('video')!;
+		const bar = phone.querySelector<HTMLElement>('.sp-bar i')!;
+		const toggle = phone.querySelector<HTMLButtonElement>('.sp-toggle')!;
+		let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+		let visible = false;
+		const sync = () => {
+			if (wanted && visible) video.play().catch(() => {});
+			else video.pause();
+			toggle.textContent = wanted ? '❚❚' : '▶';
+			toggle.setAttribute('aria-label', wanted ? 'Pause the episode' : 'Play the episode');
+		};
+		video.addEventListener('timeupdate', () => {
+			bar.style.width = `${(video.currentTime / video.duration) * 100}%`;
+		});
+		toggle.addEventListener('click', () => {
+			wanted = !wanted;
+			sync();
+		});
+		new IntersectionObserver(([entry]) => {
+			visible = entry.isIntersecting;
+			sync();
+		}, { threshold: 0.4 }).observe(phone);
+	});
+
+	const LINES = ["You still remember this song?", "I tried to forget it.", "Then dance with me.", "One more time."];
+	document.querySelectorAll<HTMLElement>('.sp-title').forEach((phone) => {
+		const video = phone.querySelector('video')!;
+		const cc = phone.querySelector<HTMLElement>('.sp-cc')!;
+		const bar = phone.querySelector<HTMLElement>('.sp-bar i')!;
+		const play = phone.querySelector<HTMLButtonElement>('.sp-play')!;
+		const close = phone.querySelector<HTMLButtonElement>('.sp-close')!;
+		let auto = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+		let visible = false;
+		let timers: number[] = [];
+		const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
+		const reset = () => {
+			timers.forEach(clearTimeout);
+			timers = [];
+			video.pause();
+			phone.dataset.state = 'idle';
+		};
+		const start = () => {
+			reset();
+			phone.dataset.state = 'loading';
+			video.load();
+			later(() => {
+				phone.dataset.state = 'playing';
+				video.play().catch(reset);
+			}, 1600);
+		};
+		const demo = () => {
+			if (!auto || !visible) return;
+			later(() => {
+				phone.dataset.state = 'tap';
+				later(start, 600);
+			}, 1800);
+		};
+		video.addEventListener('timeupdate', () => {
+			const at = video.duration ? video.currentTime / video.duration : 0;
+			bar.style.width = `${at * 100}%`;
+			cc.textContent = LINES[Math.min(LINES.length - 1, Math.floor(at * LINES.length))];
+		});
+		video.addEventListener('ended', () => {
+			reset();
+			demo();
+		});
+		play.addEventListener('click', () => {
+			auto = false;
+			start();
+			close.focus({ preventScroll: true });
+		});
+		close.addEventListener('click', () => {
+			auto = false;
+			reset();
+			play.focus({ preventScroll: true });
+		});
+		new IntersectionObserver(([entry]) => {
+			visible = entry.isIntersecting;
+			reset();
+			demo();
+		}, { threshold: 0.6 }).observe(phone);
+	});
+</script>
+
+<style>
+	.sp { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(13.5rem, 1fr); gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.25rem; min-width: 0; }
+	figure { container-type: inline-size; width: 100%; max-width: 17rem; margin: 0 auto; display: grid; align-content: start; gap: 0.75rem; scroll-snap-align: start; }
+	figcaption { color: var(--muted); font-size: 0.9375rem; text-align: center; }
+	.sp-phone { position: relative; display: flex; flex-direction: column; gap: 4cqw; width: 100%; aspect-ratio: 9 / 18; overflow: hidden; padding: 9cqw 6cqw 6cqw; border: 3px solid #2b2924; border-radius: 30px; background: #0e0e10; color: #fff; font-family: var(--font-inter, 'Inter Variable'), system-ui, sans-serif; font-size: 5.4cqw; line-height: 1.3; }
+	h4, p { margin: 0; }
+	h4 { letter-spacing: -0.025em; font-weight: 800; font-size: 9cqw; line-height: 1.05; text-transform: uppercase; }
+	img { display: block; object-fit: cover; }
+	em, i, s { font-style: normal; text-decoration: none; }
+	em { display: block; flex: none; padding: 3.4cqw; border-radius: 3cqw; background: var(--brand); color: #fff; font-weight: 700; text-align: center; }
+	em.ghost { background: rgb(255 255 255 / 0.12); color: #fff; }
+	small { display: block; font-size: 0.85em; opacity: 0.65; text-align: center; }
+	.sp-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+	.sp-landing::after, .sp-player::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgb(0 0 0 / 0.92)); }
+	.sp-end { position: relative; z-index: 1; display: grid; gap: 3cqw; margin-top: auto; }
+	.sp-mid { display: grid; gap: 4cqw; margin-block: auto; text-align: center; }
+	.sp-ok { display: grid; place-content: center; width: 22cqw; height: 22cqw; margin-inline: auto; border-radius: 50%; background: var(--brand); color: #fff; font-size: 11cqw; font-weight: 700; }
+	.sp-field { padding: 3.4cqw; border: 1px solid rgb(255 255 255 / 0.25); border-radius: 3cqw; color: rgb(255 255 255 / 0.55); text-align: left; }
+	.sp-opt { display: grid; padding: 4cqw; border: 1px solid rgb(255 255 255 / 0.18); border-radius: 4cqw; }
+	.sp-opt.on { border: 2px solid var(--brand); background: rgb(215 38 61 / 0.16); }
+	.sp-opt span { font-size: 0.85em; opacity: 0.65; }
+	.sp-hero { position: relative; flex: none; height: 92cqw; margin: -9cqw -6cqw 0; }
+	.sp-title .sp-hero { height: 78cqw; }
+	.sp-hero img { width: 100%; height: 100%; object-position: 70% 20%; }
+	.sp-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 45%, #0e0e10); }
+	.sp-hero h4 { position: absolute; z-index: 1; inset: auto 6cqw 1cqw; text-align: center; }
+	.sp-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; flex: none; }
+	.sp-row img { width: 100%; aspect-ratio: 2 / 3; border-radius: 2cqw; }
+	.sp-ep { display: flex; gap: 3cqw; align-items: center; font-size: 0.85em; }
+	.sp-ep img { width: 24cqw; aspect-ratio: 16 / 10; border-radius: 2cqw; }
+	.sp-ep b { display: block; }
+	.sp-card { display: grid; grid-template-columns: 1fr auto; gap: 1.5cqw 3cqw; font-size: 0.9em; }
+	.sp-card img { grid-column: 1 / -1; width: 100%; height: 33cqw; object-position: center 42%; border-radius: 3cqw; }
+	.sp-card span { opacity: 0.65; }
+	.sp-card s { grid-column: 1 / -1; height: 1.2cqw; border-radius: 2cqw; background: linear-gradient(90deg, var(--brand) 60%, rgb(255 255 255 / 0.25) 60%); }
+	button { font: inherit; cursor: pointer; border: 0; }
+	.sp-play { flex: none; padding: 3.4cqw; border-radius: 3cqw; background: #fff; color: var(--ink); font-weight: 700; transition: scale 150ms; }
+	.sp-tap { position: absolute; z-index: 2; left: 50%; top: 88cqw; width: 14cqw; height: 14cqw; margin-left: -7cqw; border: 3px solid var(--brand); border-radius: 50%; opacity: 0; pointer-events: none; }
+	[data-state='tap'] .sp-play { scale: 0.93; }
+	[data-state='tap'] .sp-tap { animation: sp-tap 600ms ease-out; }
+	@keyframes sp-tap { from { opacity: 1; scale: 0.4; } to { opacity: 0; scale: 2.2; } }
+	.sp-screen { position: absolute; z-index: 3; inset: 0; background: #000; visibility: hidden; opacity: 0; transition: opacity 250ms, visibility 250ms; }
+	[data-state='loading'] .sp-screen, [data-state='playing'] .sp-screen { visibility: visible; opacity: 1; }
+	.sp-screen video { width: 100%; height: 100%; object-fit: cover; }
+	[data-state='loading'] video { opacity: 0.35; }
+	.sp-spin { position: absolute; top: 50%; left: 50%; width: 18cqw; height: 18cqw; margin: -9cqw 0 0 -9cqw; border: 1.4cqw solid rgb(255 255 255 / 0.25); border-top-color: var(--brand); border-radius: 50%; animation: sp-spin 0.8s linear infinite; }
+	@keyframes sp-spin { to { rotate: 360deg; } }
+	[data-state='playing'] .sp-spin { display: none; }
+	.sp-hud { position: absolute; inset: auto 0 0; display: grid; gap: 3cqw; padding: 14cqw 6cqw 7cqw; background: linear-gradient(transparent, rgb(0 0 0 / 0.85)); }
+	[data-state='loading'] .sp-hud { display: none; }
+	.sp-cc { min-height: 2.6em; text-align: center; font-size: 1.05em; text-shadow: 0 1px 4px #000; }
+	.sp-bar { display: block; height: 1.6cqw; border-radius: 2cqw; background: rgb(255 255 255 / 0.3); }
+	.sp-bar i { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--brand); }
+	.sp-close { position: absolute; top: 4cqw; right: 4cqw; width: 44px; height: 44px; border-radius: 50%; background: rgb(0 0 0 / 0.55); color: #fff; }
+	.sp-auto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+	.sp-sub { font-size: 1.05em; text-align: center; margin-bottom: 8cqw; }
+	.sp-end s { height: 1.6cqw; border-radius: 2cqw; background: linear-gradient(90deg, var(--brand) 40%, rgb(255 255 255 / 0.3) 40%); }
+	.sp-line { display: flex; justify-content: space-between; padding: 3cqw 0; border-bottom: 1px solid rgb(255 255 255 / 0.12); }
+</style>

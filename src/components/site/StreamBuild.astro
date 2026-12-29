@@ -1,0 +1,59 @@
+---
+/* The end-to-end claim of the streaming case, step by step. Plays once when it scrolls into view. */
+const STEPS = [
+	['Database', 'I created it: users, plans, titles and payments.', 'M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0'],
+	['Design', 'I designed the platform: flows, interface and design system.', 'M4 20l4-1L20 7l-3-3L5 16zM14 7l3 3'],
+	['Code', 'I built it: front end, API and video playback.', 'M9 7l-5 5 5 5M15 7l5 5-5 5'],
+	['Payments', 'I connected the payment method and tied it to access.', 'M3 6h18v12H3zM3 10h18M7 15h4'],
+	['Testing', 'I tested it: login, payment and access rules.', 'M5 12l5 5 9-10'],
+	['Live', 'I put it in front of real, paying subscribers.', 'M12 3c5 3 6 9 3 14H9C6 12 7 6 12 3zM12 9v.1M9 17l-3 4M15 17l3 4'],
+];
+---
+
+<section class="sb" aria-labelledby="sb-title">
+	<p class="sb-tag">End to end, literally</p>
+	<h2 id="sb-title">I created it from zero to live, using AI.</h2>
+	<p class="sb-lead">This was not only design. I took the product from an empty repository to paying subscribers, with AI as my building partner and no other designer or developer.</p>
+	<ol>
+		{STEPS.map(([name, text, d], i) => (
+			<li style={`--d:${i * 0.45}s`}>
+				<i aria-hidden="true"><svg viewBox="0 0 24 24"><path d={d} /></svg></i>
+				<h3>{name}</h3>
+				<p>{text}</p>
+			</li>
+		))}
+	</ol>
+</section>
+
+<script>
+	const list = document.querySelector('.sb ol');
+	if (list) {
+		const seen = new IntersectionObserver(([entry]) => {
+			if (!entry.isIntersecting) return;
+			list.classList.add('on');
+			seen.disconnect();
+		}, { threshold: 0.25 });
+		seen.observe(list);
+	}
+</script>
+
+<style>
+	.sb { display: grid; gap: 1.25rem; min-width: 0; padding: clamp(1.5rem, 3.4vw, 3rem); border-radius: var(--round); background: var(--ink); color: var(--paper); }
+	p, ol { margin: 0; padding: 0; list-style: none; }
+	.sb-tag { justify-self: start; padding: 0.45rem 1rem; border-radius: 2rem; background: var(--yellow); color: var(--ink); font-weight: 700; font-size: 0.9375rem; }
+	h2 { max-width: 16ch; color: var(--yellow); font-weight: 800; font-size: clamp(2.25rem, 5vw, 4.5rem); font-stretch: 85%; line-height: 0.98; text-wrap: balance; }
+	.sb-lead { max-width: 36em; font-size: 1.1rem; }
+	ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--gap); margin-top: 0.75rem; }
+	li { display: grid; align-content: start; gap: 0.6rem; padding: 1.5rem; border-radius: 24px; background: #1c1b17; }
+	i { display: grid; place-content: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--yellow); }
+	svg { width: 1.75rem; height: 1.75rem; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+	h3 { font-size: 1.5rem; line-height: 1.1; }
+	.on li { animation: rise 0.6s var(--snap, ease) var(--d) both; }
+	.on i { animation: pop 0.5s cubic-bezier(0.3, 1.8, 0.5, 1) calc(var(--d) + 0.2s) both; }
+	.on path { stroke-dasharray: 100; animation: draw 0.9s ease calc(var(--d) + 0.3s) both; }
+	@keyframes rise { from { opacity: 0.15; translate: 0 1.25rem; } }
+	@keyframes pop { from { scale: 0.3; } }
+	@keyframes draw { from { stroke-dashoffset: 100; } }
+	@media (min-width: 1000px) { ol { grid-template-columns: repeat(3, 1fr); } }
+	@media (prefers-reduced-motion: reduce) { .on li, .on i, .on path { animation: none; } }
+</style>

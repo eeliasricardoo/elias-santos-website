@@ -1,0 +1,93 @@
+---
+import type { DemoKind } from './content';
+interface Props {
+	kind: DemoKind;
+}
+const { kind } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 7);
+const RANK = [
+	['Ana', 180],
+	['Rui', 150],
+	['Bia', 130],
+	['You', 110],
+] as const;
+const QUESTIONS = [
+	['Question 1', 8, 3],
+	['Question 2', 6, 4],
+	['Question 3', 9.5, 3],
+] as const;
+const STORIES = ['Manual grade entry', '"Dispensado" status', 'Attempts per student', 'Dates by enrollment'];
+---
+
+<div class:list={["demo", kind === "weights" && "is-ok"]} data-demo={kind}>
+	{kind === 'certificate' && (
+		<>
+			<div class="cert">
+				<p>Certificate</p>
+				<p class="cert-name" data-name>Your name</p>
+				<p>finished a course between two deliveries</p>
+				<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 0c7 0 9 9 15 11s15-3 19 3-1 13 0 19 6 7 6 7-5 1-6 7 4 14 0 19-13 1-19 3-8 11-15 11-9-9-15-11-15 3-19-3 1-13 0-19-6-7-6-7 5-1 6-7-4-14 0-19 13-1 19-3S33 0 40 0Z" fill="#ffd400"/><path d="m25 41 11 11 20-23" fill="none" stroke="#0a0a0a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+			</div>
+			<label class="demo-field" for={`n-${uid}`}>
+				Put your name on it
+				<input id={`n-${uid}`} type="text" maxlength="22" autocomplete="off" placeholder="Your name" />
+			</label>
+		</>
+	)}
+	{kind === 'ranking' && (
+		<>
+			<ol class="rank">
+				{RANK.map(([name, xp], i) => (
+					<li data-xp={xp} data-you={name === 'You' ? '' : undefined} style={`--i:${i};--w:${xp / 260}`}>
+						<span>{name}</span><b>{xp} XP</b>
+					</li>
+				))}
+			</ol>
+			<div class="demo-row">
+				<button type="button" class="btn" data-xp-add>Finish a lesson</button>
+				<p role="status" data-status>You're 4th</p>
+			</div>
+		</>
+	)}
+	{kind === 'weights' && (
+		<>
+			<ul class="wts">
+				{QUESTIONS.map(([name, score, weight]) => (
+					<li data-score={score} data-weight={weight}>
+						<span>{name}<small>scored {score}</small></span>
+						<button type="button" data-step="-1" aria-label={`Less weight on ${name}`}>−</button>
+						<output>{weight}</output>
+						<button type="button" data-step="1" aria-label={`More weight on ${name}`}>+</button>
+					</li>
+				))}
+			</ul>
+			<p class="wts-out" role="status" data-status><b>Grade 7.65</b>(8×3 + 6×4 + 9.5×3) ÷ 10</p>
+		</>
+	)}
+	{kind === 'plans' && (
+		<fieldset class="plans">
+			<legend>Pick a plan</legend>
+			{[['Weekly', 'week'], ['Monthly', 'month'], ['Annual', 'year']].map(([name, unit], i) => (
+				<label>
+					<input type="radio" name={`plan-${uid}`} value={unit} checked={i === 0} />
+					<span>{name}</span>
+					{i === 0 && <small>Low entry price</small>}
+				</label>
+			))}
+			<p class="wts-out" role="status"><b>Renews every <span data-unit>week</span></b>No coins, no ads, no surprises. Cancel anytime.</p>
+		</fieldset>
+	)}
+	{kind === 'stories' && (
+		<>
+			<ol class="strs">
+				{STORIES.map((s, i) => (
+					<li style={`--i:${i}`}>
+						<span>{s}</span>
+						<button type="button" aria-label={`Move up: ${s}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+					</li>
+				))}
+			</ol>
+			<p role="status" data-status>You're the client. What comes first?</p>
+		</>
+	)}
+</div>

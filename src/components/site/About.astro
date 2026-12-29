@@ -1,0 +1,93 @@
+---
+import './site.css';
+import Nav from './Nav.astro';
+import Foot from './Foot.astro';
+import AboutArt from './AboutArt.astro';
+import SkateScene from './SkateScene.astro';
+import { CALENDLY, NUMBERS } from './content';
+
+/* The iFood figures keep the public source they have on the home page. */
+const [certificates, trained, years] = NUMBERS;
+const STATS = [
+	certificates,
+	{ ...trained, value: '335k', label: 'people trained on iFood Decola' },
+	{ value: '115', label: 'students on my own SaaS', source: 'ilevar, live today', href: undefined },
+	years,
+];
+const DO = [
+	['Product design', 'From the problem to the released screen: flows, interface, and the review of what got built.'],
+	['Design systems', 'Tokens and components that keep a product consistent while it grows.'],
+	['Real prototypes', 'Things you can click and break, so decisions are tested before they are expensive.'],
+	['AI products', 'I code with AI from the design side, so what I design is what ships.'],
+];
+const HOW = [['Understand the pain.', 'pain'], ['Design the decision.', 'decide'], ['Validate before building.', 'validate'], ['Ship and measure.', 'ship']] as const;
+const ART = ['product', 'system', 'proto', 'ai'] as const;
+---
+<Nav />
+<main id="main-content">
+	<header class="ab-top">
+		<div>
+			<p class="case-name">About</p>
+			<h1>I design<br />and I build.</h1>
+			<p class="ab-lead">I'm Elias Ricardo, a product designer from Brazil with 6+ years building SaaS, fintech and AI products. I was part of the design behind iFood Decola, used by millions.</p>
+			<p>Today I design and build, including <a href="/cases/ilevar">ilevar</a>, my own platform, live with real students.</p>
+		</div>
+		<img src="/portrait-ink.webp" alt="Elias Ricardo" width="1000" height="1000" fetchpriority="high" />
+	</header>
+
+	<div class="sheet body">
+		<section class="nums" aria-label="In numbers">
+			<dl>
+				{STATS.map((n) => (
+					<div>
+						<dt>{n.label}</dt>
+						<dd class="num-value">{n.value}</dd>
+						<dd class="num-source">{n.href ? <a href={n.href} target="_blank" rel="noopener noreferrer">{n.source}&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> : n.source}</dd>
+					</div>
+				))}
+			</dl>
+		</section>
+
+		<section class="blk blk--items">
+			<div class="ab-head"><h2>What I do</h2><button type="button" class="ab-motion" aria-pressed="false">Pause motion</button></div>
+			<ul class="dec ab-do">{DO.map(([t, x], i) => <li data-in><AboutArt kind={ART[i]} /><h3>{t}</h3><p>{x}</p></li>)}</ul>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>How I work</h2>
+			<ol class="ab-how">{HOW.map(([s, art], i) => <li data-in><AboutArt kind={art} /><span>{i + 1}</span><p>{s}</p></li>)}</ol>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>Outside work</h2>
+			<div class="ab-out">
+				<article class="ab-card ab-card--skate" data-in>
+					<SkateScene />
+					<h3>Raised on a skateboard</h3>
+					<p>Skating taught me to fall, get up and try again. And again, until the trick lands. I still work that way: try early, learn from the fall, adjust, go once more.</p>
+					<ol class="ab-loop" aria-label="Fall, get up, try again"><li>Fall</li><li>Get up</li><li>Try again</li></ol>
+				</article>
+				<article class="ab-card ab-card--music" data-in>
+					<AboutArt kind="music" />
+					<h3>Music producer on the side</h3>
+					<p>FL Studio, a MIDI keyboard, and learning piano. Design and music are the same thing to me: rhythm, timing, knowing what to remove.</p>
+					<ul class="ab-tags"><li>Rhythm</li><li>Timing</li><li>What to remove</li></ul>
+				</article>
+			</div>
+		</section>
+
+		<section class="ab-cta" data-in>
+			<p>Have a product people don't finish using?</p>
+			<a class="btn btn--cta" href={CALENDLY} target="_blank" rel="noopener noreferrer">Let's talk<i aria-hidden="true">→</i></a>
+		</section>
+	</div>
+</main>
+<Foot />
+<script>
+	const button = document.querySelector<HTMLButtonElement>('.ab-motion');
+	button?.addEventListener('click', () => {
+		const still = document.getElementById('main-content')!.classList.toggle('ab-still');
+		button.setAttribute('aria-pressed', String(still));
+		button.textContent = still ? 'Play motion' : 'Pause motion';
+	});
+</script>

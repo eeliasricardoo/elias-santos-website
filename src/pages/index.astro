@@ -1,9 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { PixelHome } from "@/components/pixel/PixelHome";
+import Home from "@/components/site/Home.astro";
+import anybody from "@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2?url";
 ---
 
-<Layout title="Elias Ricardo | Senior Product Designer & UX Engineer">
-	<link slot="head" rel="preload" as="image" href="/optimized/profile-photo-1080w.webp" type="image/webp" fetchpriority="high" />
-	<PixelHome client:load />
+<Layout
+	title="Elias Ricardo | Senior Product Designer"
+	description="I was part of the design of platforms used by millions. Senior product designer from Brazil, remote LATAM, EN / ES / PT."
+	bodyClass="er"
+	themeColor="#FFD400"
+>
+	<link slot="head" rel="preload" as="font" type="font/woff2" crossorigin href={anybody} />
+	<Home />
 </Layout>

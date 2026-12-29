@@ -1,0 +1,201 @@
+---
+/* One stage, one step at a time: replaces a wall of cards. Without JavaScript every step's text stays visible. */
+import RankMock from './RankMock.astro';
+
+export interface Group {
+	label: string;
+	intro?: string[];
+	steps: string[][];
+}
+interface Props { groups: Group[]; name: string }
+const { groups, name } = Astro.props;
+---
+
+<div class="pl" data-player>
+	<div class="pl-top">
+		<div class="pl-tabs" role="group" aria-label={name}>
+			{groups.map((g, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-tab={i}>{g.label}</button>)}
+		</div>
+		<button type="button" class="pl-pause" data-pause>Pause</button>
+	</div>
+	{groups.map((g, i) => (
+		<div class:list={['pl-group', i === 0 && 'on']} data-group={i}>
+			<h3 class="pl-title">{g.label}</h3>
+			{g.intro?.map((p) => <p class="pl-intro">{p}</p>)}
+			<div class="pl-body">
+				<ol class="pl-steps">
+					{g.steps.map(([title, text, context], n) => (
+						<li class:list={[n === 0 && 'on']}>
+							<button type="button" data-step={n} aria-current={n === 0 ? 'step' : undefined}><b>{n + 1}</b><span>{title}</span></button>
+							<div class="pl-more"><strong class="pl-name" aria-hidden="true">{title}</strong><p>{text}</p>{context && <small>{context}</small>}</div>
+						</li>
+					))}
+				</ol>
+				<div class="pl-stage">
+					{g.steps.map((s, n) => <div class:list={['pl-frame', n === 0 && 'on']}><RankMock kind={s[3]} /></div>)}
+					<span class="pl-cursor" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" width="30" height="30"><path d="M5 2.5v17l4.6-4.3 2.7 6.3 3.3-1.4-2.7-6.2h6.3z" fill="#0a0a0a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" /></svg></span>
+				</div>
+			</div>
+		</div>
+	))}
+</div>
+
+<script>
+	/* What the cursor clicks on each drawing: the first of these that exists. */
+	const TARGETS = ['[data-hit]', '.pick', '.win > .cta', '.line .cta', '.seg i:nth-child(2)', '.side .on', '.side .gone', '.sw', '.chip', '.row.hi', '.podium .first', '.spark i:last-child', '.badges i:nth-child(2)', '.row', 'strong', '.win'];
+
+	document.querySelectorAll<HTMLElement>('[data-player]').forEach((pl) => {
+		const groups = [...pl.querySelectorAll<HTMLElement>('[data-group]')];
+		const tabs = [...pl.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+		const pause = pl.querySelector<HTMLButtonElement>('[data-pause]')!;
+		const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		let group = 0;
+		let step = 0;
+		let playing = !reduced;
+		let seen = false;
+		let timers: number[] = [];
+		const stop = () => {
+			timers.forEach(clearTimeout);
+			timers = [];
+		};
+		const next = () => {
+			const count = groups[group].querySelectorAll('.pl-frame').length;
+			if (step + 1 < count) show(group, step + 1);
+			else show((group + 1) % groups.length, 0);
+		};
+		/* Cursor travels to the target, clicks, the drawing answers, and only then the next screen comes. */
+		const run = () => {
+			stop();
+			if (reduced || !seen) return;
+			const stage = groups[group].querySelector<HTMLElement>('.pl-stage')!;
+			const frame = stage.querySelectorAll<HTMLElement>('.pl-frame')[step];
+			const cursor = stage.querySelector<HTMLElement>('.pl-cursor')!;
+			const target = TARGETS.map((q) => frame.querySelector<HTMLElement>(q)).find(Boolean)!;
+			const later = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms));
+			const move = frame.querySelector('.field') ? 1500 : 900;
+			/* Longer sentences stay longer: about 45ms a character, never under 3s. */
+			const read = Math.max(3000, (groups[group].querySelectorAll('.pl-more p')[step].textContent?.length ?? 0) * 45);
+			later(move, () => {
+				const from = stage.getBoundingClientRect();
+				const to = target.getBoundingClientRect();
+				cursor.style.translate = `${to.left - from.left + to.width / 2}px ${to.top - from.top + to.height / 2}px`;
+			});
+			later(move + 800, () => {
+				cursor.classList.remove('click');
+				void cursor.offsetWidth;
+				cursor.classList.add('click');
+				target.classList.add('tapped');
+				if (target.matches('.sw')) target.classList.toggle('on');
+				if (target.matches('.seg i')) target.parentElement!.querySelectorAll('i').forEach((i) => i.classList.toggle('on', i === target));
+			});
+			if (playing) later(move + 800 + read, next);
+		};
+		/* Put toggles and segmented controls back as drawn before a screen comes on again. */
+		const initial = new Map<Element, boolean>();
+		pl.querySelectorAll('.sw, .seg i').forEach((el) => initial.set(el, el.classList.contains('on')));
+		function show(g: number, n: number) {
+			group = g;
+			step = n;
+			tabs.forEach((t, i) => t.setAttribute('aria-pressed', String(i === g)));
+			initial.forEach((on, el) => el.classList.toggle('on', on));
+			pl.querySelectorAll('.tapped').forEach((el) => el.classList.remove('tapped'));
+			groups.forEach((el, i) => {
+				el.classList.toggle('on', i === g);
+				el.querySelectorAll('.pl-steps li').forEach((li, k) => {
+					li.classList.toggle('on', i === g && k === n);
+					li.querySelector('button')!.toggleAttribute('aria-current', i === g && k === n);
+				});
+				el.querySelectorAll('.pl-frame').forEach((f, k) => f.classList.toggle('on', i === g && k === n));
+			});
+			run();
+		}
+		const setPlaying = (on: boolean) => {
+			playing = on;
+			pause.textContent = on ? 'Pause' : 'Play';
+		};
+		pl.classList.add('js');
+		setPlaying(playing);
+		pause.hidden = reduced;
+		tabs.forEach((t, i) => t.addEventListener('click', () => show(i, 0)));
+		groups.forEach((el, i) => {
+			el.querySelector('.pl-stage')!.addEventListener('click', next);
+			el.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+				b.addEventListener('click', () => {
+					setPlaying(false);
+					show(i, Number(b.dataset.step));
+				}),
+			);
+		});
+		pause.addEventListener('click', () => {
+			setPlaying(!playing);
+			if (playing) next();
+			else stop();
+		});
+		new IntersectionObserver(
+			([e]) => {
+				seen = e.isIntersecting;
+				if (seen) show(group, step);
+				else stop();
+			},
+			{ threshold: 0.35 },
+		).observe(pl);
+	});
+</script>
+
+<style>
+	.pl { display: grid; gap: 1rem; min-width: 0; padding: clamp(0.75rem, 1.6vw, 1.25rem); border-radius: var(--round); background: #fff; box-shadow: var(--shadow); }
+	.pl-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
+	.pl-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+	button { cursor: pointer; font: inherit; border: 0; background: none; color: inherit; }
+	.pl-tabs button, .pl-pause { padding: 0.45rem 0.95rem; border-radius: 2rem; background: var(--sand); font-weight: 600; font-size: 0.9375rem; }
+	.pl-tabs button[aria-pressed='true'] { background: var(--ink); color: var(--yellow); }
+	.pl-pause { background: none; border: 1px solid rgb(10 10 10 / 0.18); }
+	.pl-title, .pl-name { display: none; }
+	.pl:not(.js) .pl-top { display: none; }
+	.pl:not(.js) :is(.pl-title, .pl-name) { display: block; }
+	.pl.js .pl-group:not(.on) { display: none; }
+	.pl-group { display: grid; gap: 0.75rem; min-width: 0; }
+	.pl-intro { max-width: 46em; color: var(--muted); }
+	.pl-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+	.pl-stage { position: relative; display: grid; order: -1; min-width: 0; overflow: hidden; border-radius: 22px; container-type: inline-size; cursor: pointer; }
+	.pl-frame { display: grid; grid-area: 1 / 1; visibility: hidden; }
+	.pl-frame.on { visibility: visible; }
+	.pl-stage :global(.rm) { min-height: 19rem; border-radius: 22px; font-size: 0.9375rem; }
+	.pl-steps { display: grid; align-content: start; gap: 0.15rem; min-width: 0; }
+	.pl-steps li { padding: 0.15rem 0.75rem; border-radius: 18px; }
+	.pl-steps li.on { background: var(--paper); }
+	.pl-steps button { display: flex; align-items: center; gap: 0.7rem; width: 100%; padding: 0.55rem 0; text-align: left; font-weight: 600; line-height: 1.25; }
+	.pl-steps b { flex: none; display: grid; place-content: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--sand); font-size: 0.875rem; }
+	.pl-steps li.on b { background: var(--yellow); }
+	.pl-more { display: grid; gap: 0.35rem; padding: 0 0 0.85rem 2.4rem; }
+	.pl.js li:not(.on) .pl-more { display: none; }
+	.pl-more small { color: var(--muted); font-size: 0.875rem; }
+
+	.pl-cursor { position: absolute; z-index: 2; top: 0; left: 0; display: none; pointer-events: none; translate: 75cqw 16rem; transition: translate 750ms cubic-bezier(0.45, 0.05, 0.25, 1); }
+	.pl-cursor svg { display: block; margin: -3px 0 0 -6px; filter: drop-shadow(0 3px 5px rgb(0 0 0 / 0.25)); }
+	.pl-cursor i { position: absolute; top: -18px; left: -18px; width: 36px; height: 36px; border: 3px solid #2563eb; border-radius: 50%; opacity: 0; }
+	.pl-cursor.click i { animation: ripple 450ms ease-out; }
+	.pl-cursor.click svg { animation: tap 220ms ease; transform-origin: top left; }
+	.pl-stage :global(.tapped) { animation: tap 240ms ease !important; }
+	.pl-stage :global(.tapped:is(.cta, .ghost, .seg i, .chip)) { outline: 3px solid rgb(37 99 235 / 0.35); outline-offset: 2px; }
+	@keyframes ripple { from { opacity: 1; scale: 0.2; } to { opacity: 0; scale: 1.5; } }
+	@keyframes tap { 50% { scale: 0.88; } }
+	@media (prefers-reduced-motion: no-preference) { .pl.js .pl-cursor { display: block; } }
+	/* Narrow screens: numbers in a row, only the current step spelled out, next to its drawing. */
+	@media (max-width: 899px) {
+		.pl.js .pl-steps { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+		.pl.js .pl-steps li { display: contents; }
+		.pl.js .pl-steps span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+		.pl.js .pl-steps button { width: auto; padding: 0; border-radius: 50%; }
+		.pl.js .pl-steps b { width: 2.5rem; height: 2.5rem; }
+		.pl.js .pl-steps li.on b { background: var(--yellow); }
+		.pl.js .pl-steps li.on .pl-more { order: 1; flex-basis: 100%; margin-top: 0.5rem; padding: 1rem; border-radius: 18px; background: var(--paper); }
+		.pl.js .pl-name { display: block; font-weight: 600; }
+	}
+	@media (min-width: 900px) {
+		.pl-body { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: stretch; }
+		.pl-stage { order: 0; }
+		.pl-stage :global(.rm) { min-height: 26rem; }
+		.pl-stage :global(.win) { zoom: 1.4; }
+	}
+</style>

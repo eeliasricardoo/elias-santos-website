@@ -1,0 +1,200 @@
+---
+import './site.css';
+import Nav from './Nav.astro';
+import Foot from './Foot.astro';
+import StreamLanding from './StreamLanding.astro';
+import StreamAdmin from './StreamAdmin.astro';
+import StreamPhones from './StreamPhones.astro';
+import StreamBuild from './StreamBuild.astro';
+import StreamSystem from './StreamSystem.astro';
+import BeforeAfter from './BeforeAfter.astro';
+
+const TOP = [
+	{ value: '923', label: 'active users' },
+	{ value: '394', label: 'titles in the catalog' },
+	{ value: '3', label: 'plans: weekly, monthly and annual' },
+];
+const ROLE = [
+	['Product and flows', 'Subscription, access rules, cancellation and renewal, mapped before screens.'],
+	['Interface', 'Landing page, catalog, player, profile and billing, mobile first and installable as an app.'],
+	['Design system', 'Semantic colour tokens and 47 base components, documented in Storybook.'],
+	['Engineering', 'React front end, serverless API, Postgres, payment events and signed video links.'],
+];
+const DECISIONS = [
+	['One goal per screen.', "The landing doesn't browse, it converts: hero, proof, plans, checkout. Catalog lives behind the subscription, where it belongs."],
+	['Pricing that matches the audience.', "Weekly, monthly and annual plans, with the weekly plan front and center — low entry price, recurring revenue. No coins, no ads, no surprises. That line is in the copy because it's the differentiator."],
+	['An admin the client actually uses.', 'Dashboard with users, active subscriptions, pending cancellations, new users in 7/30 days, catalog size and revenue. Films, tags, users and billing in one place, with top-10 and homepage curation by drag of covers.'],
+	['Trust at checkout.', 'Secure payment, immediate access, cancel anytime — said plainly, at the moment of decision.'],
+];
+const FLOW: [string, boolean?][] = [
+	['Lands on the public page'],
+	['Picks a plan'],
+	['Pays at the external checkout'],
+	['Payment event arrives and access is activated', true],
+	['Signs in with a phone number'],
+	['Browses the catalog'],
+	['Presses play'],
+	['Plan is checked and a signed link is issued', true],
+];
+const RULES = [
+	['Not signed in', 'Asked to sign in.'],
+	['Signed in, plan covers the title', 'The video plays. The link is signed and stops working after three hours, so it cannot be passed around.'],
+	['Signed in, title belongs to another plan', 'A paywall over the title, with one action: see plans.'],
+	['Plan has expired', 'A dedicated page that says so plainly and offers renewal.'],
+	['Cancellation requested', 'Access continues to the end of the paid period; the admin sees it as a pending cancellation.'],
+	['Payment refunded or disputed', 'Access ends immediately.'],
+];
+const AREAS = [
+	['Dashboard', 'How is the business today? Users, active subscriptions, pending cancellations, new sign-ups and the health of payment events.'],
+	['Titles', 'What is in the catalog? Sync from the video host, edit details, preview as a viewer, choose what appears on the public page and order the Top 10.'],
+	['Tags', 'How is it organised? The categories viewers browse by.'],
+	['Users', 'Who is this customer? Search, see and edit the plan, revoke access.'],
+	['Charges', 'What was paid? Payment history and totals, without opening the payment provider.'],
+];
+const SYSTEM = [
+	{ value: '47', label: 'base components' },
+	{ value: '29', label: 'documented in Storybook' },
+	{ value: '2', label: 'token layers: value and role' },
+	{ value: '13', label: 'test files on access, payment and login' },
+];
+const STACK = [
+	['Front end', 'React 19, TanStack Start and Router, Tailwind CSS 4, shadcn/ui'],
+	['Back end', 'Serverless functions, Postgres (Neon)'],
+	['Sign-in', 'Phone and password, session in an HttpOnly cookie, login rate limiting'],
+	['Video', 'CDN streaming with links signed per viewer'],
+	['Payments', 'Two providers through payment events, with failure tracking'],
+	['Quality', 'Vitest on the access, payment and login paths; Storybook for the interface'],
+];
+---
+<Nav />
+<main id="main-content">
+	<header class="st-top">
+		<div>
+			<p class="case-name">Streaming platform · client project, not Toolzz</p>
+			<h1><b data-count="hero">1,123</b> <span>users. A streaming product that sells itself.</span></h1>
+			<p class="st-sub">Subscription streaming for short-form dramas in Brazil, built for a client. I created it end to end with AI: database, design, code, payments and testing.</p>
+		</div>
+		<StreamLanding bare />
+	</header>
+
+	<div class="sheet body">
+		<section class="nums nums--3" aria-label="Results">
+			<dl>{TOP.map((n) => <div><dt>{n.label}</dt><dd class="num-value" data-count>{n.value}</dd></div>)}</dl>
+			<p class="st-note">Client name withheld. Numbers from the product's admin dashboard, December 2026.</p>
+		</section>
+
+		<StreamBuild />
+
+		<section class="blk" data-in>
+			<h2>The context</h2>
+			<div class="blk-text"><p>Short vertical dramas exploded in Brazil, but the market was ugly: coin-based apps that nickel-and-dime the viewer, content delivered through Drive links, no real product. My client wanted the opposite — a proper subscription streaming platform, at a fixed price.</p></div>
+		</section>
+
+		<section class="blk" data-in>
+			<h2>The problem</h2>
+			<div class="blk-text">
+				<p>The audience is mobile-first, price-sensitive and impatient. Every extra step between "I want to watch" and the first episode kills the sale. And behind the scenes, the client needed to run the whole operation alone: catalog, users, billing, cancellations.</p>
+				<p>The hard part is the minute between paying and watching. People pay at an external checkout, so the moment of highest intent happens on someone else's page. If access is not ready when they come back, the product fails at the exact moment it was just paid for.</p>
+			</div>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>The market before, the product after</h2>
+			<BeforeAfter
+				before={['Coin-based apps', 'Charged bit by bit', 'Content sent as Drive links', 'No real product']}
+				after={['One subscription, fixed price', 'Pays at the checkout', 'Access turns on', 'Press play']}
+				note="My client wanted the opposite of a coin meter: a real product, at a fixed price."
+			/>
+		</section>
+
+		<section class="blk blk--items" aria-label="From the public page to access">
+			<StreamPhones screens={[['landing', 'The public page does one job: get to the plans.'], ['plans', 'Three plans, weekly first and already selected.'], ['ready', 'Back from the checkout, access is already on.']]} />
+		</section>
+
+		<section class="blk" data-in>
+			<h2>My role</h2>
+			<div class="blk-text">
+				<p>End to end, not just design: I created the database, designed the platform, built it with AI, connected the payment method and tested it. That covers the conversion landing page, pricing funnel, subscriber area, playback and the full admin dashboard.</p>
+				<p>I was the only designer and the only developer. Every flow I drew was a flow I would also have to build and keep running, so I designed for fewer moving parts. Sign-in is a phone number and a password, because that is what this audience already has in hand.</p>
+			</div>
+			<dl class="rows">{ROLE.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>Key decisions</h2>
+			<ol class="dec">{DECISIONS.map(([t, x]) => <li data-in><h3>{t}</h3><p>{x}</p></li>)}</ol>
+			<div class="case-view case-view--solo" data-in>
+				<figure class="shot"><StreamLanding /><figcaption>The home page as a mock: a featured series, one play button and the week's top titles. Titles and artwork are invented.</figcaption></figure>
+			</div>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>From an ad to the first play in eight steps</h2>
+			<ol class="flow">{FLOW.map(([t, sys]) => <li class={sys ? 'sys' : ''} data-in><span>{sys ? 'System' : 'Viewer'}</span><p>{t}</p></li>)}</ol>
+			<StreamPhones screens={[['login', 'Sign-in with what people already have: a phone number.'], ['catalog', 'The catalog, behind the subscription.'], ['title', 'One title, one primary action. Press play.'], ['playing', 'The episode running, full screen.']]} />
+			<div class="blk-text" data-in>
+				<p>Two of the eight steps have no screen at all, and those two decide whether the experience feels instant or broken.</p>
+				<p>Step four is the fragile one. Each payment event is processed once even if it is sent twice, failures are recorded instead of swallowed, and the dashboard shows the health of those events so the client notices a problem before a customer does. A second payment provider is wired in as a fallback.</p>
+			</div>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>One play button, six possible answers</h2>
+			<div class="blk-text" data-in><p>Pressing play looks like one action and is really a question: who is this person, what did they pay for, and is it still valid? I wrote the answers as a table first and designed a screen for each one, so that no combination ends in a spinner or a generic error.</p></div>
+			<div class="states" role="img" aria-label="Three mock screens: the video playing, a paywall with a See plans button, and an expired plan with a Renew button">
+				<div class="p-c" data-in><img src="/cases/stream/vow.webp" alt="" loading="lazy" /><i class="pause"></i><s></s></div>
+				<div class="p-d" data-in><img src="/cases/stream/twin.webp" alt="" loading="lazy" /><b>This title is part of another plan</b><em>See plans</em></div>
+				<div data-in><img src="/cases/stream/heiress.webp" alt="" loading="lazy" /><b>Your plan ended</b><em>Renew</em></div>
+			</div>
+			<dl class="rows" data-in>{RULES.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+			<div class="blk-text" data-in><p>The check runs on the server every time, not in the interface. Hiding a button is a courtesy to the viewer; the rule that protects the client's content lives where it cannot be bypassed.</p></div>
+		</section>
+
+		<section class="blk" data-in>
+			<h2>Instant on a mid-range phone</h2>
+			<div class="blk-text">
+				<p>Most viewers are on mobile data. The product starts preparing the video the moment a finger touches a title, before the tap is finished. The catalog is cached on the device, so returning viewers see it immediately while fresh data loads behind it. It installs as an app and updates in the background without signing anyone out.</p>
+				<p>The interface is dark and quiet so the artwork carries it. The one primary action on the featured title is white on dark: there is never a question about what to press.</p>
+			</div>
+		</section>
+
+		<section class="blk blk--items" aria-label="Watching and managing the plan">
+			<StreamPhones screens={[['player', 'Vertical player, with the next episode one tap away.'], ['account', 'Plan and cancellation in plain sight.'], ['resume', 'Returning viewers pick up where they stopped.']]} />
+		</section>
+
+		<section class="blk blk--items">
+			<h2>A panel the client runs without me</h2>
+			<div class="blk-text" data-in><p>The second user of this product is the client. They add titles, answer customers and watch revenue. I designed the admin as five plain areas, each named after the question it answers. It is a work tool made of tables and numbers, so it is light, dense and plain.</p></div>
+			<figure class="shot" data-in><StreamAdmin /><figcaption>Rebuilt mock. The totals are real; the event strip and the covers are illustrative, and grey bars are values kept private.</figcaption></figure>
+			<dl class="rows" data-in>{AREAS.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+		</section>
+
+		<section class="blk blk--items" data-in>
+			<h2>A small design system</h2>
+			<div class="blk-text">
+				<p>Raw colour values are defined once, and every component refers to them by role and never by a literal colour. Each plan tier, success and warning has its own token, so a state never borrows a colour that means something else.</p>
+				<p>Components are documented in Storybook with their variants, including the ones that are awkward to reach in the live product: the paywall, the player, the expired state. Visible focus, form fields that don't zoom on tap, safe areas on notched screens and reduced motion are written into the system, not left to each screen.</p>
+			</div>
+			<figure class="shot"><StreamSystem stats={SYSTEM} /><figcaption>A rebuilt sample of the system: the product has its own type and its own red. Values are illustrative.</figcaption></figure>
+		</section>
+
+		<section class="blk" data-in>
+			<h2>Under the hood</h2>
+			<dl class="rows">{STACK.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+		</section>
+
+		<section class="blk" data-in>
+			<h2>The outcome</h2>
+			<div class="blk-text">
+				<p>1,123 registered users. 923 active users. 394 titles in the catalog. A client running a real subscription business on a product I designed and built.</p>
+				<p class="st-note">Client name withheld. Numbers from the product's admin dashboard, December 2026.</p>
+			</div>
+		</section>
+
+		<a class="next" href="/cases/ilevar">
+			<span class="case-name">Next: ilevar</span>
+			<span class="next-title">A platform for language schools, live with real students.</span>
+		</a>
+	</div>
+</main>
+<Foot />

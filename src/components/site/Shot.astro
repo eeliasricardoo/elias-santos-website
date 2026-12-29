@@ -1,0 +1,19 @@
+---
+import type { Shot } from './content';
+import CourseScreen from './CourseScreen.astro';
+interface Props {
+	shot: Shot;
+	eager?: boolean;
+	caption?: boolean;
+}
+const { shot, eager, caption = true } = Astro.props;
+---
+
+<figure class="shot">
+	{shot.src === 'course-player' ? (
+		<CourseScreen />
+	) : (
+		<img src={`/cases/${shot.src}.webp`} alt={shot.alt} width="1760" height="1040" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+	)}
+	{caption && <figcaption>{shot.caption} <span>{shot.src === 'course-player' ? 'Product: Toolzz' : 'Image: Toolzz'}</span></figcaption>}
+</figure>

@@ -1,0 +1,19 @@
+---
+import type { Video } from './content';
+interface Props {
+	video: Video;
+}
+const { video } = Astro.props;
+---
+
+<!-- YouTube only loads after the click. -->
+<figure class="video">
+	<div class="video-box" data-video={video.id} data-title={video.title}>
+		<img src={`/cases/${video.cover}.webp`} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+		<button type="button" class="btn">
+			<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 1.5v13l11-6.500z" fill="currentColor" /></svg>
+			Official video <span>{video.length}</span>
+		</button>
+	</div>
+	<figcaption>{video.caption}</figcaption>
+</figure>

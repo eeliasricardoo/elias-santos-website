@@ -1,0 +1,70 @@
+---
+/* The ugly before, then what replaced it: two rows that play once when they scroll into view. */
+export interface Props {
+	before: string[];
+	after: string[];
+	note: string;
+	beforeLabel?: string;
+	afterLabel?: string;
+}
+const { before, after, note, beforeLabel = 'Before', afterLabel = 'After' } = Astro.props;
+const ROWS = [
+	{ kind: 'before', label: beforeLabel, steps: before, mark: '✕', end: 'It failed' },
+	{ kind: 'after', label: afterLabel, steps: after, mark: '✓', end: 'It worked' },
+];
+---
+
+<div class="ba">
+	{ROWS.map((row, r) => (
+		<div class={`ba-row ba-row--${row.kind}`}>
+			<h3>{row.label}</h3>
+			<ol>
+				{row.steps.map((s, i) => (
+					<li style={`--d:${(r * before.length + i) * 0.18}s`}>
+						<span>{s}</span>
+						{i === row.steps.length - 1 && <><b aria-hidden="true" /><i aria-hidden="true">{row.mark}</i><span class="sr-only">{row.end}</span></>}
+					</li>
+				))}
+			</ol>
+		</div>
+	))}
+	<p class="ba-note">{note}</p>
+</div>
+
+<script>
+	const seen = new IntersectionObserver((entries) => {
+		for (const e of entries) {
+			if (!e.isIntersecting) continue;
+			e.target.classList.add('on');
+			seen.unobserve(e.target);
+		}
+	}, { threshold: 0.3 });
+	document.querySelectorAll('.ba').forEach((el) => seen.observe(el));
+</script>
+
+<style>
+	.ba { display: grid; gap: var(--gap); min-width: 0; }
+	ol, p { margin: 0; padding: 0; list-style: none; }
+	.ba-row { display: grid; gap: 1rem; padding: clamp(1.25rem, 2.4vw, 2rem); border-radius: var(--round); }
+	h3 { margin: 0; font-family: inherit; font-size: 0.875rem; font-weight: 700; font-stretch: 100%; letter-spacing: 0.08em; text-transform: uppercase; }
+	ol { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+	li { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+	li span:not(.sr-only) { padding: 0.75rem 1.1rem; border-radius: 16px; font-weight: 600; line-height: 1.25; }
+	li:not(:last-child)::after, li b::after { content: '↓'; padding-left: 1.1rem; font-weight: 700; }
+	li i { display: grid; place-content: center; width: 3rem; height: 3rem; border-radius: 50%; font-style: normal; font-weight: 800; font-size: 1.35rem; }
+	.ba-row--before { background: #ebe8e2; color: #6d5f5b; }
+	.ba-row--before span:not(.sr-only) { background: #f8f6f2; box-shadow: inset 0 0 0 1.5px #d6cbc6; }
+	.ba-row--before li i { background: #a9544c; color: #fff; }
+	.ba-row--after { background: var(--yellow); color: var(--ink); }
+	.ba-row--after span:not(.sr-only) { background: #fff; }
+	.ba-row--after li i { background: var(--ink); color: var(--yellow); }
+	.ba-note { max-width: 34em; font-family: var(--display); font-weight: 700; font-size: clamp(1.35rem, 2.2vw, 2rem); line-height: 1.15; text-wrap: balance; }
+	@media (min-width: 1000px) {
+		ol, li { flex-direction: row; flex-wrap: wrap; align-items: center; }
+		li { flex-wrap: nowrap; }
+		li:not(:last-child)::after, li b::after { content: '→'; padding: 0; }
+	}
+	.ba.on li { animation: ba-in 0.5s var(--snap, ease) var(--d) both; }
+	@keyframes ba-in { from { opacity: 0.15; translate: -12px 0; } }
+	@media (prefers-reduced-motion: reduce) { .ba.on li { animation: none; } }
+</style>

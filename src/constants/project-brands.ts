@@ -34,7 +34,7 @@ export const PROJECT_BRAND_BY_SLUG: Record<string, BrandColor> = {
   'sfmc-magic-builder': 'violet',
   ranking: 'orange',
   'support-queue': 'pink',
-  netflix: 'red',
+  'streaming-platform': 'red',
   'spatial-home': 'cyan',
   'stanley-black-decker': 'orange',
 };

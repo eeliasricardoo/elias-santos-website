@@ -1,0 +1,13 @@
+---
+// Poster type: each line is stretched to the full width with the font's own width axis.
+interface Props {
+	lines: string[];
+	/** Line breaks for narrow screens. */
+	narrow?: string[];
+}
+const { lines, narrow } = Astro.props;
+---
+
+<span class="ex" data-elastic data-lines={JSON.stringify(lines)} data-narrow={JSON.stringify(narrow ?? lines)} aria-hidden="true">
+	{lines.map((l) => <span class="ex-line"><span>{l}</span></span>)}
+</span>

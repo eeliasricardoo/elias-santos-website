@@ -1,0 +1,57 @@
+---
+/* A half-pipe run in the style of arcade skate games, with an original skater:
+   drop in, try the trick, bail, get up, land it. Drawn here, animated by skate.ts. */
+---
+
+<div class="sk">
+	<svg viewBox="0 0 400 240" role="img" aria-label="A skater on a half-pipe tries a flip trick, falls, gets up and lands it">
+		<rect width="400" height="240" rx="18" fill="#16151a" />
+		<circle cx="322" cy="62" r="30" fill="#ffd400" opacity=".14" />
+		<path fill="#201f26" d="M0 150h34v-28h22v18h30v-40h26v30h40v-18h34v44h30v-30h28v-20h30v44h36v-34h30v20h30v-30h30v142H0z" />
+		<path fill="#8a5a34" d="M0 110H20C20 160 60 200 110 200H290C340 200 380 160 380 110H400V240H0Z" />
+		<path fill="none" stroke="#e0a86b" stroke-width="5" d="M20 110C20 160 60 200 110 200H290C340 200 380 160 380 110" />
+		<path stroke="#6e4526" stroke-width="2" d="M60 184v56M110 201v39M170 201v39M230 201v39M290 201v39M340 184v56" />
+		<path stroke="#e8e6df" stroke-width="6" stroke-linecap="round" d="M3 110h18M379 110h18" />
+		<g class="board">
+			<g class="deck">
+				<path fill="#ffd400" d="M-25-3q-6-1-8-6l3-2q3 4 8 4h40q5 0 8-4l3 2q-2 5-8 6z" />
+				<path stroke="#9aa0a6" stroke-width="3" d="M-17-3v4M17-3v4" />
+				<circle cx="-17" cy="4" r="4.5" fill="#faf7ef" /><circle cx="17" cy="4" r="4.5" fill="#faf7ef" />
+			</g>
+		</g>
+		<g class="rider" fill="none" stroke-linecap="round" stroke-linejoin="round">
+			<path data-b="armB" stroke="#b9855f" stroke-width="6" />
+			<path data-b="sleeveB" stroke="#b7263a" stroke-width="9" />
+			<path data-b="legB" stroke="#2f4a6d" stroke-width="10" />
+			<path data-b="shoeB" stroke="#d8d4c8" stroke-width="7" />
+			<path data-b="padB" stroke="#111" stroke-width="12" />
+			<path data-b="torso" stroke="#d7354a" stroke-width="17" />
+			<path data-b="legF" stroke="#3d5f8a" stroke-width="10" />
+			<path data-b="shoeF" stroke="#faf7ef" stroke-width="7" />
+			<path data-b="padF" stroke="#111" stroke-width="12" />
+			<g data-b="head">
+				<circle r="9.5" fill="#d9a07a" />
+				<path fill="#ffd400" d="M-11-1a11 11 0 0 1 22 0l3 3h-8q-2-4-17-2z" />
+				<circle cx="5" cy="3" r="1.4" fill="#16151a" />
+			</g>
+			<path data-b="armF" stroke="#d9a07a" stroke-width="6" />
+			<path data-b="sleeveF" stroke="#d7354a" stroke-width="9" />
+		</g>
+		<g class="sparks" fill="none" stroke="#ffd400" stroke-width="3" stroke-linecap="round"><path d="M-30-6l-12-6M-26 6l-13 3M30-6l12-6M26 6l13 3M0-20v-10" /></g>
+		<g class="hud" font-family="var(--display)" font-weight="800">
+			<text class="hud-trick" x="14" y="28" font-size="17" fill="#ffd400">360 FLIP + GRAB</text>
+			<text class="hud-sub" x="14" y="44" font-size="10" fill="#faf7ef" opacity=".7">SPECIAL</text>
+			<rect x="62" y="37" width="80" height="7" rx="3.5" fill="#faf7ef" opacity=".18" />
+			<rect class="hud-meter" x="62" y="37" width="80" height="7" rx="3.5" fill="#d7354a" />
+			<text class="hud-score" x="386" y="28" font-size="20" fill="#faf7ef" text-anchor="end">12,500</text>
+		</g>
+	</svg>
+</div>
+
+<script>
+	import './skate';
+</script>
+
+<style>
+	.sk svg { display: block; width: 100%; height: auto; border-radius: 18px; }
+</style>

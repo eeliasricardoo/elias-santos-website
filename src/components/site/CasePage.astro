@@ -1,0 +1,71 @@
+---
+import './site.css';
+import Nav from './Nav.astro';
+import Foot from './Foot.astro';
+import Elastic from './Elastic.astro';
+import Shot from './Shot.astro';
+import Video from './Video.astro';
+import RankingStudy from './RankingStudy.astro';
+import UniversityStudy from './UniversityStudy.astro';
+import BeforeAfter from './BeforeAfter.astro';
+import { CASES, MAIN_CASE, type CaseStudy } from './content';
+
+interface Props {
+	study: CaseStudy;
+}
+const { study } = Astro.props;
+const all = [...CASES, MAIN_CASE];
+const [cover, ...more] = study.shots;
+const next = all[(all.indexOf(study) + 1) % all.length];
+---
+<Nav />
+<main id="main-content">
+	<header class="top">
+		<h1><span class="sr-only">{study.name}</span><Elastic lines={study.poster} /></h1>
+		<p class="top-title"><span class="case-name">{study.demo ? `Case ${study.index}` : `${study.index}, 2022–2025`}</span>{study.title} {study.hook}{study.lead && <span class="top-lead">{study.lead}</span>}</p>
+	</header>
+
+	<div class="sheet body">
+		<div class="tz-banner">
+			<span class="toolzz" role="img" aria-label="Toolzz"></span>
+			<p><b>A Toolzz product.</b> I was part of the design team, from 2022 to 2025. The product, the brands and the images belong to Toolzz and its clients.</p>
+		</div>
+		<div class="case-view case-view--solo">
+			<Shot shot={cover} eager />
+		</div>
+		{study.slug === 'university' && <UniversityStudy />}
+		{study.blocks.map((b, i) => (
+			<Fragment>
+				{study.slug === 'gamification' && b.label === 'The outcome' && <RankingStudy />}
+				<section class:list={['blk', b.items && 'blk--items']}>
+					<h2>{b.label}</h2>
+					{b.items ? (
+						<ol class={`dec dec--${b.items.length}`}>
+							{b.items.map((d) => <li><h3>{d.title}</h3><p>{d.text}</p></li>)}
+						</ol>
+					) : (
+						<div class="blk-text">{b.text?.map((p) => <p>{p}</p>)}</div>
+					)}
+					{b.label === 'The outcome' && study.facts && (
+						<dl class="facts">{study.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+					)}
+				</section>
+				{study.compare?.at === b.label && (
+					<section class="blk blk--items">
+						<h2>{study.compare.title}</h2>
+						<BeforeAfter {...study.compare} />
+					</section>
+				)}
+				{i === (study.demo && !study.video ? 2 : 0) && more.length > 0 && (
+					<div class:list={['shots', (more.length > 1 || study.video) && 'shots--2']}>{study.video && <Video video={study.video} />}{more.map((s) => <Shot shot={s} />)}</div>
+				)}
+			</Fragment>
+		))}
+
+		<a class="next" href={`/cases/${next.slug}`}>
+			<span class="case-name">Next: {next.name}</span>
+			<span class="next-title">{next.title} {next.hook}</span>
+		</a>
+	</div>
+</main>
+<Foot />

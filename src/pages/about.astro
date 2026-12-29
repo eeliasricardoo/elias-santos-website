@@ -1,0 +1,10 @@
+---
+import Layout from "../layouts/Layout.astro";
+import About from "@/components/site/About.astro";
+import anybody from "@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2?url";
+---
+
+<Layout title="About | Elias Ricardo" description="Product designer from Brazil with 6+ years in SaaS, fintech and AI products. Raised on a skateboard, produces music on the side." bodyClass="er" themeColor="#FFD400">
+	<link slot="head" rel="preload" as="font" type="font/woff2" crossorigin href={anybody} />
+	<About />
+</Layout>

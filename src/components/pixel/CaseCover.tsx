@@ -1,6 +1,6 @@
 import type { StoryProject } from '@/components/landing/story-data';
 import { ProjectWireframe } from '@/components/portfolio/ui';
-import { CatalogCover } from '@/components/portfolio/netflix/mocks';
+import { CatalogCover } from '@/components/portfolio/streaming-platform/mocks';
 import { CarouselCover, ChatAICover, EmailFlowCover, IlevarCover, RankingCover, SaileCover, SpatialHomeCardCover, StanleyCardCover, SupportQueueCover } from './case-covers';
 
 /** Covers drawn for one case, keyed by project index. */

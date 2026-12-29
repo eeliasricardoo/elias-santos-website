@@ -1,5 +1,22 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "framework": "astro"
+  "framework": "astro",
+  "redirects": [
+    {
+      "source": "/portfolio/netflix",
+      "destination": "/portfolio/streaming-platform",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/netflix/",
+      "destination": "/portfolio/streaming-platform",
+      "permanent": true
+    },
+    {
+      "source": "/og/netflix.jpg",
+      "destination": "/og/streaming-platform.jpg",
+      "permanent": true
+    }
+  ]
 }

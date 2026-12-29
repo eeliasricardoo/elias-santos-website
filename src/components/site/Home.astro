@@ -1,0 +1,149 @@
+---
+import './site.css';
+import Nav from './Nav.astro';
+import Foot from './Foot.astro';
+import Elastic from './Elastic.astro';
+import Shot from './Shot.astro';
+import Video from './Video.astro';
+import StreamLanding from './StreamLanding.astro';
+import { CALENDLY, CASES, COMPANIES, MAIN_CASE, NUMBERS, type Client } from './content';
+
+/* Every earlier case stays one click away. */
+/* Same visual weight for every logo: equal area, then a small optical correction. */
+const size = (c: Client) => `--k:${(Math.sqrt(c.w / c.h) * (c.scale ?? 1)).toFixed(3)}`;
+---
+<Nav />
+<main id="main-content">
+	<section class="hero">
+		<div class="hero-copy">
+			<h1>
+				<span class="sr-only">I was part of the design of platforms used by millions.</span>
+				<Elastic lines={['I was part', 'of the design', 'of platforms', 'used by', 'millions.']} />
+			</h1>
+			<div class="hero-text">
+				<p class="badge"><b>Available</b> Senior Product Designer · Remote LATAM · EN / ES / PT</p>
+				<p>I'm Elias Ricardo, a product designer from Brazil. For three years I designed the learning platform behind iFood Decola, B3's education hub, and training programs at Bradesco, BTG, Unimed and Sebrae. Today I help companies ship products people actually finish using.</p>
+				<div class="hero-cta">
+					<a class="btn" href={CALENDLY} target="_blank" rel="noopener noreferrer">Talk to me</a>
+					<a class="btn btn--line" href="#work">See the cases</a>
+				</div>
+			</div>
+		</div>
+		<img class="hero-face" src="/portrait-ink.webp" alt="Elias Ricardo" width="1000" height="1000" fetchpriority="high" />
+	</section>
+
+	<div class="sheet">
+	<section class="nums" aria-label="Impact in numbers">
+		<dl>
+			{NUMBERS.map((n) => (
+				<div>
+					<dt>{n.label}</dt>
+					<dd class="num-value">{n.value}</dd>
+					<dd class="num-source">{n.href ? <a href={n.href} target="_blank" rel="noopener noreferrer">{n.source}&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> : n.source}</dd>
+				</div>
+			))}
+		</dl>
+	</section>
+
+	<section class="marquee" data-marquee aria-labelledby="clients-title">
+		<div class="marquee-head">
+			<h2 id="clients-title">Companies I've worked with</h2>
+			<button type="button" aria-pressed="false" aria-label="Pause company logos"><span></span></button>
+		</div>
+		<div class="marquee-view">
+			<div class="marquee-track">
+				{/* Four copies: two always cover the widest screen while the track slides by half. */}
+				{[0, 1, 2, 3].map((copy) => (
+					<ul aria-hidden={copy ? 'true' : undefined}>
+						{COMPANIES.map((c) => (
+							<li><img src={`/logos/clients/${c.logo}.webp`} alt={copy ? '' : c.name} width={c.w} height={c.h} decoding="async" style={size(c)} /></li>
+						))}
+					</ul>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section id="work" class="cases" aria-label="Cases">
+		<div class="tz-banner">
+			<span class="toolzz" role="img" aria-label="Toolzz"></span>
+			<p><b>The next four cases are Toolzz's products.</b> I was one of the designers behind them, from 2022 to 2025. The product, the brands and the images belong to Toolzz and its clients.</p>
+		</div>
+		{CASES.map((c) => (
+			<article class="case">
+				<header>
+					<div>
+						<p class="by-toolzz"><span class="toolzz" role="img" aria-label="Toolzz"></span>Toolzz product · I was part of the design team</p>
+						<p class="case-name">{c.index} — {c.name}</p>
+						<h2>{c.title} <span>{c.hook}</span></h2>
+						{c.lead && <p class="case-lead">{c.lead}</p>}
+					</div>
+					<a class="btn btn--cta" href={`/cases/${c.slug}`}>Read the case<span class="sr-only">: {c.name}</span><i aria-hidden="true">→</i></a>
+				</header>
+				<div class="case-view case-view--solo">
+					<Shot shot={c.shots[0]} />
+				</div>
+				{c.video && (
+					<div class="case-view case-view--video">
+						<Video video={c.video} />
+						<div class="aside">
+							<p>Couriers don't sit at desks. They learn on a phone, in short breaks.</p>
+							<p>Decola runs on Toolzz's learning platform. I was part of the design team behind it from 2022 to 2025.</p>
+						</div>
+					</div>
+				)}
+			</article>
+		))}
+
+		<article class="case">
+			<header>
+				<div>
+					<p class="by-own">Client project, not Toolzz · Built end to end by me, with AI</p>
+					<p class="case-name">05 — Streaming platform</p>
+					<h2>1,123 users. <span>A streaming product that sells itself.</span></h2>
+				</div>
+				<a class="btn btn--cta" href="/portfolio/streaming-platform">Read the case<span class="sr-only">: Streaming platform</span><i aria-hidden="true">→</i></a>
+			</header>
+			<div class="case-view case-view--solo">
+				<figure class="shot"><StreamLanding /><figcaption>Subscription streaming for a client. I created it from zero to live with AI: database, design, code, payments and testing. Client name withheld; titles and artwork here are invented.</figcaption></figure>
+			</div>
+		</article>
+
+		<article class="case case--main">
+			<div>
+				<span class="toolzz" role="img" aria-label={MAIN_CASE.name}></span>
+				<h2>{MAIN_CASE.title}</h2>
+				<p>The LMS, Bots and Chat. For about a year I was UX Lead, reviewing the work of two designers.</p>
+				<a class="btn btn--cta" href={`/cases/${MAIN_CASE.slug}`}>Read the main case<i aria-hidden="true">→</i></a>
+			</div>
+			<img src="/cases/decola-phones-dark.webp" alt="Two phone screens from iFood Decola, running on Toolzz: a daily trail and a points reward" width="1760" height="1040" loading="lazy" decoding="async" />
+		</article>
+	</section>
+
+	<section class="more" aria-labelledby="more-title">
+		<h2 id="more-title">More work</h2>
+		<a class="solo" href="/cases/ilevar">
+			<img src="/portfolios/ilevar/landing-new-poster.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" />
+			<div>
+				<h3>ilevar</h3>
+				<p>My own platform for language schools: AI prepares the lesson, a real teacher teaches it. The product and its design system, in one case.</p>
+				<span class="btn">Read the case</span>
+			</div>
+		</a>
+	</section>
+
+	<section id="about" class="about">
+		<h2 class="sr-only">About</h2>
+		<p class="about-lead">I'm Elias Ricardo, Senior Product Designer and UX Engineer, based in Brazil, working remotely with teams in English, Spanish and Portuguese.</p>
+		<div class="about-more">
+			<p>Six-plus years across SaaS, fintech, healthcare, EdTech and AI. I design, I prototype, and I build with AI — including <a href="/cases/ilevar">ilevar</a>, my own language-teaching platform, live with real students and teachers. <a href="/about">More about me</a></p>
+			<p>At Toolzz, I designed for its clients: iFood, B3, Bradesco, BTG, Unimed and Sebrae. With other teams: Serasa, Zurich and Stanley Black &amp; Decker.</p>
+		</div>
+		<div class="how">
+			<h2>How I work</h2>
+			<p>I talk to the people with the problem, show the client the design before anyone builds it, and review the built screens myself before release.</p>
+		</div>
+	</section>
+	</div>
+</main>
+<Foot />
