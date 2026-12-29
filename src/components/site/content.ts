@@ -10,8 +10,9 @@ export const SOCIAL = [
 
 export interface Client { name: string; logo: string; w: number; h: number; scale?: number }
 
-/** Same list and order as the previous home, minus Toolzz, whose logo sits on the main case. Solvedex: name and logo only, never its clients or products. */
+/** Toolzz first: his longest job, and its cases now sit on /cases, so the logo belongs here. Solvedex: name and logo only, never its clients or products. */
 export const COMPANIES: Client[] = [
+	{ name: 'Toolzz', logo: 'toolzz', w: 700, h: 170 },
 	{ name: 'Stanley Black & Decker', logo: 'stanley-black-decker', w: 697, h: 72, scale: 0.85 },
 	{ name: 'Oliver Agency', logo: 'oliver', w: 900, h: 158 },
 	{ name: 'Trailmerge', logo: 'trailmerge', w: 900, h: 199 },
