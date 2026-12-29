@@ -422,6 +422,8 @@ body.er {
 .foot h2 { height: clamp(12rem, 24vw, 60svh); }
 .foot-mail { display: inline-block; margin-top: 2rem; font-weight: 600; font-size: clamp(1.4rem, 3.4vw, 2.75rem); letter-spacing: -0.02em; text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.15em; }
 .foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 2.5rem; }
+.foot-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.foot .btn--line { color: var(--ink); }
 .foot-row ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .foot-row li a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
 
@@ -495,6 +497,7 @@ body.er {
 .ab-motion { min-height: 44px; padding: 0 1.25rem; border: 1.5px solid var(--ink); border-radius: 2rem; background: none; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
 .ab-do li > svg { margin-bottom: 0.5rem; }
 .ab-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; padding: var(--card); border-radius: var(--round); background: #fff; box-shadow: var(--shadow); }
+.ab-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .ab-cta p { flex: 1 1 20rem; font-family: var(--display); font-weight: 700; font-size: var(--t1); font-stretch: 90%; line-height: 1.04; text-wrap: balance; }
 @media (min-width: 600px) and (max-width: 1099px) { .ab-how { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 900px) {
