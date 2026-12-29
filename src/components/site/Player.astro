@@ -159,12 +159,12 @@ const { groups, name } = Astro.props;
 	.pl-group { display: grid; gap: 0.75rem; min-width: 0; }
 	.pl-intro { max-width: 46em; color: var(--muted); }
 	.pl-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
-	.pl-stage { position: relative; display: grid; order: -1; min-width: 0; overflow: hidden; border-radius: 22px; container-type: inline-size; cursor: pointer; }
+	.pl-stage { position: relative; display: grid; order: -1; min-width: 0; overflow: hidden; border-radius: var(--r2); container-type: inline-size; cursor: pointer; }
 	.pl-frame { display: grid; grid-area: 1 / 1; visibility: hidden; }
 	.pl-frame.on { visibility: visible; }
-	.pl-stage :global(.rm) { min-height: 19rem; border-radius: 22px; font-size: 0.9375rem; }
+	.pl-stage :global(.rm) { min-height: 19rem; border-radius: var(--r2); font-size: 0.9375rem; }
 	.pl-steps { display: grid; align-content: start; gap: 0.15rem; min-width: 0; }
-	.pl-steps li { padding: 0.15rem 0.75rem; border-radius: 18px; }
+	.pl-steps li { padding: 0.15rem 0.75rem; border-radius: var(--r3); }
 	.pl-steps li.on { background: var(--paper); }
 	.pl-steps button { display: flex; align-items: center; gap: 0.7rem; width: 100%; padding: 0.55rem 0; text-align: left; font-weight: 600; line-height: 1.25; }
 	.pl-steps b { flex: none; display: grid; place-content: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--sand); font-size: 0.875rem; }
@@ -191,7 +191,7 @@ const { groups, name } = Astro.props;
 		.pl.js .pl-steps button { width: auto; padding: 0; border-radius: 50%; }
 		.pl.js .pl-steps b { width: 2.5rem; height: 2.5rem; }
 		.pl.js .pl-steps li.on b { background: var(--yellow); }
-		.pl.js .pl-steps li.on .pl-more { order: 1; flex-basis: 100%; margin-top: 0.5rem; padding: 1rem; border-radius: 18px; background: var(--paper); }
+		.pl.js .pl-steps li.on .pl-more { order: 1; flex-basis: 100%; margin-top: 0.5rem; padding: 1rem; border-radius: var(--r3); background: var(--paper); }
 		.pl.js .pl-name { display: block; font-weight: 600; }
 	}
 	@media (min-width: 900px) {

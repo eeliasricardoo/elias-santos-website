@@ -151,13 +151,13 @@ const STACK = ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'shadcn
 
 		<section class="blk blk--items">
 			<h2>One person, the whole loop</h2>
-			<p class="il-lead">I work on it as a UX Engineer, so there is no handoff. I map the flow, draw the component, ship it, read the ticket when it confuses someone and watch the recording to see why.</p>
+			<p class="blk-lead">I work on it as a UX Engineer, so there is no handoff. I map the flow, draw the component, ship it, read the ticket when it confuses someone and watch the recording to see why.</p>
 			<ol class="il-grid il-grid--3">{HATS.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
 		</section>
 
 		<section class="blk blk--items">
 			<h2>One loop, two people, one shared room</h2>
-			<p class="il-lead">Teacher and student only meet in the live room, so every other screen answers one question: does it get this person in prepared, or carry something useful out?</p>
+			<p class="blk-lead">Teacher and student only meet in the live room, so every other screen answers one question: does it get this person in prepared, or carry something useful out?</p>
 			<ol class="il-loop">{LOOP.map(([who, what, ai], i) => <li class:list={[ai && 'ai']} style={`--d:${i}`}><b>{who}</b><span>{what}</span></li>)}</ol>
 			<figure class="il-screen">
 				<video src={`${P}/ai-homework.mp4`} poster={`${P}/ai-homework-poster.webp`} width="1280" height="676" muted loop playsinline data-loop aria-label="Homework on a phone, one exercise per screen"></video>
@@ -167,13 +167,13 @@ const STACK = ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'shadcn
 
 		<section class="blk blk--items">
 			<h2>No dead ends at the room door</h2>
-			<p class="il-lead">Room links get shared, bookmarked and opened at the wrong time. I designed those moments before the happy path.</p>
+			<p class="blk-lead">Room links get shared, bookmarked and opened at the wrong time. I designed those moments before the happy path.</p>
 			<dl class="il-rules">{ROOM.map(([w, t]) => <div><dt>{w}</dt><dd>{t}</dd></div>)}</dl>
 		</section>
 
 		<section class="blk blk--items">
 			<h2>The AI output is a draft</h2>
-			<p class="il-lead">A lesson sent straight to students would save the most time, and remove the teacher's judgment from the one place it matters. So it lands as editable, timed steps: "You review it and decide what stays."</p>
+			<p class="blk-lead">A lesson sent straight to students would save the most time, and remove the teacher's judgment from the one place it matters. So it lands as editable, timed steps: "You review it and decide what stays."</p>
 			<div class="il-two">
 				<figure class="il-screen">
 					<video src={`${P}/ai-builder.mp4`} poster={`${P}/ai-builder-poster.webp`} width="1280" height="622" muted loop playsinline data-loop aria-label="A lesson assembling itself from one request"></video>
@@ -188,7 +188,7 @@ const STACK = ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'shadcn
 
 		<section class="blk blk--items">
 			<h2>Tickets are my user research</h2>
-			<p class="il-lead">53 closed tickets, median about one day from opening to closing. Four of them changed how a screen works.</p>
+			<p class="blk-lead">53 closed tickets, median about one day from opening to closing. Four of them changed how a screen works.</p>
 			<div class="il-ticket">
 				<h3>The status was one click too deep <em class="done">Closed the same day</em></h3>
 				<BeforeAfter before={['"Off the trail" lives inside each student profile', 'Admin opens profiles one by one']} after={['A status in the lesson column', 'Seen on the dashboard']} note="Same place, same pattern, no new screen." />
@@ -234,7 +234,7 @@ const STACK = ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'shadcn
 
 		<section class="blk blk--items">
 			<h2>Fast, and starting to look generated</h2>
-			<p class="il-lead">Nothing was broken, but the product was losing its voice. Before deciding anything, I audited it screen by screen and file by file.</p>
+			<p class="blk-lead">Nothing was broken, but the product was losing its voice. Before deciding anything, I audited it screen by screen and file by file.</p>
 			<BeforeAfter
 				before={['Two loud primary buttons', 'Ten hand-made copies of one label', 'Three level colour maps that disagreed', 'An invisible outline, held by 37 !important']}
 				after={['One primary action per screen', 'One component', 'One map per meaning', 'Chunky style retired and tested']}
@@ -273,7 +273,7 @@ const STACK = ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'shadcn
 
 		<section class="blk blk--items">
 			<h2>Every state, before anyone asks</h2>
-			<p class="il-lead">An agent builds the happy path. A component is not done until its other states are drawn. Some are product decisions: the under-18 state exists because a school must record a guardian's consent.</p>
+			<p class="blk-lead">An agent builds the happy path. A component is not done until its other states are drawn. Some are product decisions: the under-18 state exists because a school must record a guardian's consent.</p>
 			<ol class="il-states">{DIALOG.map(([f, l], i) => <li style={`--d:${i}`}><img src={`${P}/${f}.webp`} loading="lazy" alt={`Add student dialog: ${l}`} /><span>{l}</span></li>)}</ol>
 			<div class="il-two il-two--mid">
 				<figure class="il-screen"><img src={`${P}/st-notebook.webp`} width="2000" height="1638" loading="lazy" alt="Six states of the class notebook dialog" /><figcaption>Empty states say why they are empty and what to do next.</figcaption></figure>
@@ -294,12 +294,12 @@ const STACK = ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'shadcn
 				<li><b>2</b><span>tokens per colour: a fill and a readable ink</span></li>
 				<li><b>26</b><span>end-to-end specs on the main flows</span></li>
 			</ul>
-			<p class="il-lead">Contrast is calculated from the live stylesheet. If a pair fails, the token is fixed; the limit is never lowered. Every animation turns off under reduced motion, and a test checks it.</p>
+			<p class="blk-lead">Contrast is calculated from the live stylesheet. If a pair fails, the token is fixed; the limit is never lowered. Every animation turns off under reduced motion, and a test checks it.</p>
 		</section>
 
 		<section class="blk blk--items">
 			<h2>Every activity, designed twice</h2>
-			<p class="il-lead">Teacher and student see the same activity at the same moment. The teacher needs the answer and the reveal; the student needs to answer without being told.</p>
+			<p class="blk-lead">Teacher and student see the same activity at the same moment. The teacher needs the answer and the reveal; the student needs to answer without being told.</p>
 			<figure class="il-screen"><img src={`${P}/ds2-quiz.webp`} width="2400" height="848" loading="lazy" alt="A quiz drawn for teacher and student" /><figcaption>Quiz: the teacher decides when to reveal.</figcaption></figure>
 			<div class="il-two">
 				<figure class="il-screen"><img src={`${P}/ds2-matching.webp`} width="2400" height="781" loading="lazy" alt="Matching drawn for teacher and student" /><figcaption>Matching: a marking sheet for one, a game for the other.</figcaption></figure>
@@ -318,7 +318,7 @@ const STACK = ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'shadcn
 
 		<section class="blk blk--items">
 			<h2>When the AI got the answer wrong</h2>
-			<p class="il-lead">"I need to ___ the oven before baking." The AI marked "switch off" as correct. A student wrote "switch on" and was marked wrong. The design was consistent and the content was false.</p>
+			<p class="blk-lead">"I need to ___ the oven before baking." The AI marked "switch off" as correct. A student wrote "switch on" and was marked wrong. The design was consistent and the content was false.</p>
 			<BeforeAfter
 				before={['Model writes exercise and key', 'Screen repeats its confidence', 'Right answer marked wrong']}
 				after={['Model writes exercise and key', 'A second pass answers blind', 'Only agreeing items stay', 'Teacher is warned']}
@@ -341,14 +341,14 @@ const STACK = ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'shadcn
 
 		<section class="blk blk--items">
 			<h2>A system AI agents can follow</h2>
-			<p class="il-lead">Agents make building cheap; the system keeps the product from looking cheap. My job moved from drawing every screen to deciding the rules every screen has to follow.</p>
+			<p class="blk-lead">Agents make building cheap; the system keeps the product from looking cheap. My job moved from drawing every screen to deciding the rules every screen has to follow.</p>
 			<ol class="il-grid il-grid--4">{AGENTS.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
 			<figure class="il-screen"><img src={`${P}/ds-system.webp`} width="2400" height="712" loading="lazy" alt="Internal admin screens with their states" /></figure>
 		</section>
 
 		<section class="blk blk--items">
 			<h2>What changed, in numbers</h2>
-			<ul class="il-stats il-stats--ink">{CHANGED.map(([v, l]) => <li><b>{v}</b><span>{l}</span></li>)}</ul>
+			<ul class="il-stats">{CHANGED.map(([v, l]) => <li><b>{v}</b><span>{l}</span></li>)}</ul>
 			<p class="il-note">Counts from the code and the Figma file, dated in the system document (12 November 2026).</p>
 		</section>
 
@@ -371,6 +371,7 @@ const STACK = ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'shadcn
 		<a class="next" href="/cases/toolzz">
 			<span class="case-name">Next: Toolzz, 2022–2025</span>
 			<span class="next-title">Three years. Three products. One learning platform.</span>
+			<i aria-hidden="true">→</i>
 		</a>
 	</div>
 </main>
@@ -395,35 +396,34 @@ const STACK = ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'shadcn
 <style>
 	.il img, .il video { display: block; max-width: 100%; height: auto; }
 	.il-screen { margin: 0; min-width: 0; }
-	.il-screen img, .il-screen video { width: 100%; border-radius: 24px; background: var(--sand); box-shadow: var(--shadow); }
-	.il-screen figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
+	.il-screen img, .il-screen video { width: 100%; border-radius: var(--r2); background: var(--sand); box-shadow: var(--shadow); }
+	.il-screen figcaption { margin-top: 0.75rem; color: var(--muted); font-size: var(--t-small); line-height: 1.4; }
 	.il-two.il-two--even { align-items: stretch; }
 	.il-two.il-two--mid { align-items: center; }
 	.il-read { display: grid; gap: 0.6rem; min-width: 0; }
 	.il-read ul { display: grid; gap: 0.6rem; }
-	.il-read li { padding: 0.9rem 1.1rem; border-radius: 18px; background: #fff; box-shadow: var(--shadow); font-weight: 600; font-size: 1rem; }
+	.il-read li { padding: 0.9rem 1.1rem; border-radius: var(--r3); background: #fff; box-shadow: var(--shadow); font-weight: 600; font-size: 1rem; }
 	.il-ticket :global(.ba-note) { font-family: inherit; font-size: 1rem; font-weight: 600; }
 	.il-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-	.il-lead { max-width: 46em; }
 	.il-two { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--gap); }
 	.il-pains { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.6rem; }
 	.il-pains li, .il-tags li { padding: 0.65rem 1.1rem; border-radius: 2rem; background: var(--sand); font-weight: 600; font-size: 1rem; }
 	.il-tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.6rem; }
 	.il-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
-	.il-grid li, .il-card { display: grid; align-content: start; gap: 0.6rem; padding: clamp(1.25rem, 2vw, 1.75rem); border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
-	.il h3 { font-size: 1.3rem; }
+	.il-grid li, .il-card { display: grid; align-content: start; gap: 0.6rem; padding: var(--tile); border-radius: var(--r2); background: #fff; box-shadow: var(--shadow); }
+	.il h3 { font-size: var(--t3); }
 	.il-quote { font-weight: 700; }
-	.il-grid li img { width: 100%; max-height: 15rem; object-fit: contain; border-radius: 14px; background: var(--sand); }
+	.il-grid li img { width: 100%; max-height: 15rem; object-fit: contain; border-radius: var(--r3); background: var(--sand); }
 
-	.il-loop { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
-	.il-loop li { display: grid; align-content: start; gap: 0.35rem; padding: 1.1rem 1.25rem; border-radius: 20px; background: #fff; box-shadow: var(--shadow); animation: il-step 9s var(--snap) calc(var(--d) * 1.5s) infinite; }
+	.il-loop { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+	.il-loop li { display: grid; align-content: start; gap: 0.35rem; padding: 1.1rem 1.25rem; border-radius: var(--r2); background: #fff; box-shadow: var(--shadow); animation: il-step 9s var(--snap) calc(var(--d) * 1.5s) infinite; }
 	.il-loop li.ai { background: var(--yellow); }
 	.il-loop b { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.06em; }
 	.il-loop span { line-height: 1.3; }
 	@keyframes il-step { 0%, 24%, 100% { translate: 0; outline: 3px solid transparent; } 6%, 16% { translate: 0 -8px; outline: 3px solid var(--ink); } }
 
 	.il-rules { display: grid; gap: 0.5rem; }
-	.il-rules div { display: grid; gap: 0.25rem 1.5rem; padding: 1rem 1.25rem; border-radius: 20px; background: #fff; box-shadow: var(--shadow); }
+	.il-rules div { display: grid; gap: 0.25rem 1.5rem; padding: 1rem 1.25rem; border-radius: var(--r3); background: #fff; box-shadow: var(--shadow); }
 	.il-rules dt { font-weight: 700; }
 
 	.il-ticket { display: grid; gap: 0.9rem; min-width: 0; }
@@ -433,40 +433,39 @@ const STACK = ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'shadcn
 	.il-bars span { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0.9rem; border-radius: 12px; background: linear-gradient(90deg, var(--yellow) calc(var(--w) * 2), var(--sand) 0); font-weight: 600; font-size: 1rem; }
 
 	.il-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--gap); }
-	.il-stats li { display: grid; align-content: start; gap: 0.5rem; padding: 1.25rem; border-radius: 24px; background: var(--butter); }
+	.il-stats li { display: grid; align-content: start; gap: 0.5rem; padding: 1.25rem; border-radius: var(--r2); background: var(--butter); }
 	.il-stats b { font-family: var(--display); font-weight: 800; font-stretch: 85%; font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 1; white-space: nowrap; }
 	.il-stats span { font-weight: 600; font-size: 1rem; line-height: 1.3; }
-	.il-stats--ink li { background: var(--ink); color: var(--paper); }
-	.il-stats--ink b { color: var(--yellow); }
-	.il-note { color: var(--muted); font-size: 0.9375rem; }
+	.il-note { color: var(--muted); font-size: var(--t-small); }
 
-	.il-chapter { display: grid; justify-items: start; gap: 0.75rem; margin-inline: calc(var(--pad) * -1); padding: clamp(3rem, 7vw, 6rem) var(--pad); background: var(--ink); color: var(--paper); scroll-margin-top: 4rem; }
+	.il-chapter { display: grid; justify-items: start; gap: 0.75rem; margin-inline: calc(var(--pad) * -1); padding: var(--section) var(--pad); background: var(--ink); color: var(--paper); scroll-margin-top: 4rem; }
 	.il-chapter .case-name { color: var(--yellow); }
 	.il-chapter h2 { color: var(--yellow); font-size: clamp(2.5rem, 7vw, 6rem); }
 	.il-chapter p:not(.case-name) { max-width: 34em; }
 
-	.il-states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 0.75rem; }
+	.il-states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--gap); }
 	.il-states li, .il-clock li { display: grid; align-content: start; gap: 0.5rem; }
-	.il-states img { width: 100%; border-radius: 16px; box-shadow: var(--shadow); }
-	.il-states span { font-weight: 700; font-size: 0.9375rem; text-align: center; }
+	.il-states img { width: 100%; border-radius: var(--r3); box-shadow: var(--shadow); }
+	.il-states span { font-weight: 700; font-size: var(--t-small); text-align: center; }
 	.il-clock { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
-	.il-clock li { padding: 1rem; border-radius: 24px; background: var(--sand); }
-	.il-clock img { width: 100%; border-radius: 14px; }
-	.il-clock b { font-family: var(--display); font-size: 1.5rem; }
+	.il-clock li { padding: 1rem; border-radius: var(--r2); background: var(--sand); }
+	.il-clock img { width: 100%; border-radius: var(--r3); }
+	.il-clock b { font-family: var(--display); font-size: var(--t3); }
 	.il-clock span { font-weight: 600; font-size: 1rem; }
 
-	.il-consent { grid-column: 1 / -1; display: grid; gap: 0.75rem; width: min(100%, 30rem); padding: 1.75rem; border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
+	.il .il-consent { display: grid; gap: 0.75rem; padding: var(--tile); border-radius: var(--r2); background: #fff; box-shadow: var(--shadow); }
 	.il-consent ul { display: grid; gap: 0.4rem; }
 	.il-consent li::before { content: '✓ '; font-weight: 800; }
 	.il-consent-label { font-weight: 700; }
-	.il-consent-no { padding: 0.75rem 1rem; border-radius: 14px; background: var(--butter); font-weight: 700; }
-	.il-consent-foot { color: var(--muted); font-size: 0.9375rem; }
+	.il-consent-no { padding: 0.75rem 1rem; border-radius: var(--r3); background: var(--butter); font-weight: 700; }
+	.il-consent-foot { color: var(--muted); font-size: var(--t-small); }
 
+	@media (min-width: 900px) { .il .il-consent { grid-column: 2; } }
 	@media (min-width: 760px) {
 		.il-two, .il-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		.il-states { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 		.il-clock { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-		.il-rules div { grid-template-columns: 18rem minmax(0, 1fr); }
+		.il-rules div { grid-template-columns: var(--cols); }
 		.il-loop { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	}
 	@media (min-width: 1100px) {

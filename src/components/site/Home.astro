@@ -77,7 +77,6 @@ const size = (c: Client) => `--k:${(Math.sqrt(c.w / c.h) * (c.scale ?? 1)).toFix
 						<h2>{c.title} <span>{c.hook}</span></h2>
 						{c.lead && <p class="case-lead">{c.lead}</p>}
 					</div>
-					<a class="btn btn--cta" href={`/cases/${c.slug}`}>Read the case<span class="sr-only">: {c.name}</span><i aria-hidden="true">→</i></a>
 				</header>
 				<div class="case-view case-view--solo">
 					<Shot shot={c.shots[0]} />
@@ -91,21 +90,21 @@ const size = (c: Client) => `--k:${(Math.sqrt(c.w / c.h) * (c.scale ?? 1)).toFix
 						</div>
 					</div>
 				)}
+				<a class="btn btn--cta" href={`/cases/${c.slug}`}>Read the case<span class="sr-only">: {c.name}</span><i aria-hidden="true">→</i></a>
 			</article>
 		))}
 
 		<article class="case">
 			<header>
 				<div>
-					<p class="by-own">Client project, not Toolzz · Built end to end by me, with AI</p>
-					<p class="case-name">05 — Streaming platform</p>
+					<div class="case-top"><p class="case-name">05 — Streaming platform</p><p class="by-own">Client project, not Toolzz · Built end to end by me, with AI</p></div>
 					<h2>1,123 users. <span>A streaming product that sells itself.</span></h2>
 				</div>
-				<a class="btn btn--cta" href="/portfolio/streaming-platform">Read the case<span class="sr-only">: Streaming platform</span><i aria-hidden="true">→</i></a>
 			</header>
 			<div class="case-view case-view--solo">
 				<figure class="shot"><StreamLanding /><figcaption>Subscription streaming for a client. I created it from zero to live with AI: database, design, code, payments and testing. Client name withheld; titles and artwork here are invented.</figcaption></figure>
 			</div>
+			<a class="btn btn--cta" href="/portfolio/streaming-platform">Read the case<span class="sr-only">: Streaming platform</span><i aria-hidden="true">→</i></a>
 		</article>
 
 		<article class="case case--main">
@@ -126,7 +125,7 @@ const size = (c: Client) => `--k:${(Math.sqrt(c.w / c.h) * (c.scale ?? 1)).toFix
 			<div>
 				<h3>ilevar</h3>
 				<p>My own platform for language schools: AI prepares the lesson, a real teacher teaches it. The product and its design system, in one case.</p>
-				<span class="btn">Read the case</span>
+				<span class="btn btn--cta">Read the case<i aria-hidden="true">→</i></span>
 			</div>
 		</a>
 	</section>

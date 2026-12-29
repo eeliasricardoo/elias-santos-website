@@ -28,7 +28,7 @@ export const NUMBERS: { value: string; label: string; source: string; href?: str
 	{ value: '335k', label: 'delivery couriers and partner restaurants trained', source: 'Source: Toolzz blog',
 		href: 'https://blog.toolzz.net/blog/news-ifood-capacita-335-mil-parceiros-com-toolzz-lxp-e-ia-e9da5b2a/' },
 	{ value: '6+ years', label: 'of experience in product design', source: 'SaaS, fintech, healthcare, EdTech and AI' },
-	{ value: '607', label: 'components · 1,426\u00a0variants', source: 'In the ilevar design system I built' },
+	{ value: '923', label: 'active users on a product I built alone', source: 'Streaming platform, built end to end with AI' },
 ];
 
 export type DemoKind = 'certificate' | 'ranking' | 'weights' | 'stories' | 'plans';
