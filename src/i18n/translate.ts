@@ -9,7 +9,7 @@ type Lang = 'pt' | 'es';
 type Entry = [string, string] | [string[], string[]];
 const DICT = dictionary as unknown as Record<string, Entry>;
 const ATTRS = /(\s(?:alt|aria-label|title|placeholder|data-title|data-lines|data-narrow)=")([^"]*)(")/g;
-const PAGES = /(\shref=")(\/(?:(?:about|cases\/[\w-]+|portfolio\/streaming-platform)\/?)?(?:#[\w-]+)?)(")/g;
+const PAGES = /(\shref=")(\/(?:(?:about|cases(?:\/[\w-]+)?|portfolio\/streaming-platform)\/?)?(?:#[\w-]+)?)(")/g;
 
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 

@@ -22,7 +22,7 @@ const next = all[(all.indexOf(study) + 1) % all.length];
 <main id="main-content">
 	<header class="top">
 		<h1><span class="sr-only">{study.name}</span><Elastic lines={study.poster} /></h1>
-		<p class="top-title"><span class="case-name">{study.demo ? `Case ${study.index}` : `${study.index}, 2022–2025`}</span>{study.title} {study.hook}{study.lead && <span class="top-lead">{study.lead}</span>}</p>
+		<p class="top-title"><span class="case-name">{study.demo ? 'Toolzz, 2022–2025' : `${study.index}, 2022–2025`}</span>{study.title} {study.hook}{study.lead && <span class="top-lead">{study.lead}</span>}</p>
 	</header>
 
 	<div class="sheet body">

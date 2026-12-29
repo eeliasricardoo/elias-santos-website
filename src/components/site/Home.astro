@@ -6,7 +6,7 @@ import Elastic from './Elastic.astro';
 import CaseCard from './CaseCard.astro';
 import StreamLanding from './StreamLanding.astro';
 import OpsTransform from './OpsTransform.astro';
-import { CALENDLY, CASES, COMPANIES, MAIN_CASE, NUMBERS, type Client } from './content';
+import { CALENDLY, CASES, COMPANIES, NUMBERS, type Client } from './content';
 
 /* Every earlier case stays one click away. */
 /* Same visual weight for every logo: equal area, then a small optical correction. */
@@ -70,7 +70,7 @@ const size = (c: Client) => `--k:${(Math.sqrt(c.w / c.h) * (c.scale ?? 1)).toFix
 		<article class="case">
 			<header>
 				<div>
-					<p class="case-name">05 — Streaming platform</p>
+					<p class="case-name">Streaming platform</p>
 					<h2>1,123 users. <span>A streaming product that sells itself.</span></h2>
 				</div>
 			</header>
@@ -83,7 +83,7 @@ const size = (c: Client) => `--k:${(Math.sqrt(c.w / c.h) * (c.scale ?? 1)).toFix
 		<article class="case">
 			<header>
 				<div>
-					<p class="case-name">06 — Field operations</p>
+					<p class="case-name">Field operations</p>
 					<h2>Goodbye, spreadsheets. <span>One platform, from the office to the field.</span></h2>
 				</div>
 			</header>
@@ -93,34 +93,20 @@ const size = (c: Client) => `--k:${(Math.sqrt(c.w / c.h) * (c.scale ?? 1)).toFix
 			<a class="btn btn--cta" href="/cases/field-operations">Read the case<span class="sr-only">: Field operations</span><i aria-hidden="true">→</i></a>
 		</article>
 
-		</section>
-
-	<section class="more" aria-labelledby="more-title">
-		<h2 id="more-title">More work</h2>
-		<div class="tz-banner">
-			<span class="toolzz" role="img" aria-label="Toolzz"></span>
-			<p><b>These cases are Toolzz's products.</b> I was one of the designers behind them, from 2022 to 2025. The product, the brands and the images belong to Toolzz and its clients.</p>
-		</div>
-		<div class="more-cases">
-			{CASES.slice(1).map((c) => <CaseCard c={c} />)}
-			<article class="case case--main">
+		<article class="case">
+			<header>
 				<div>
-					<span class="toolzz" role="img" aria-label={MAIN_CASE.name}></span>
-					<h2>{MAIN_CASE.title}</h2>
-					<p>The LMS, Bots and Chat. For about a year I was UX Lead, reviewing the work of two designers.</p>
-					<a class="btn btn--cta" href={`/cases/${MAIN_CASE.slug}`}>Read the main case<i aria-hidden="true">→</i></a>
+					<p class="case-name">ilevar</p>
+					<h2>AI prepares the lesson. <span>A real teacher still teaches it.</span></h2>
 				</div>
-				<img src="/cases/decola-phones-dark.webp" alt="Two phone screens from iFood Decola, running on Toolzz: a daily trail and a points reward" width="1760" height="1040" loading="lazy" decoding="async" />
-			</article>
-		</div>
-		<a class="solo" href="/cases/ilevar">
-			<img src="/portfolios/ilevar/landing-new-poster.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" />
-			<div>
-				<h3>ilevar</h3>
-				<p>My own platform for language schools: AI prepares the lesson, a real teacher teaches it. The product and its design system, in one case.</p>
-				<span class="btn btn--cta">Read the case<i aria-hidden="true">→</i></span>
+			</header>
+			<div class="case-view case-view--solo">
+				<figure class="shot"><img src="/portfolios/ilevar/landing-new-poster.webp" alt="The ilevar home page: The AI for your language school" width="1280" height="720" loading="lazy" decoding="async" /><figcaption>My own platform for language schools, live with real students. The product and its design system, in one case.</figcaption></figure>
 			</div>
-		</a>
+			<a class="btn btn--cta" href="/cases/ilevar">Read the case<span class="sr-only">: ilevar</span><i aria-hidden="true">→</i></a>
+		</article>
+
+		<a class="btn btn--cta cases-more" href="/cases">See more cases<i aria-hidden="true">→</i></a>
 	</section>
 
 	<section id="about" class="about">

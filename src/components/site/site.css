@@ -317,13 +317,6 @@ body.er {
 }
 
 /* ——— More work ——— */
-.more > h2 { font-size: var(--t2); }
-.solo { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: var(--card); margin-top: var(--head); padding: var(--card); border-radius: var(--round); background: #fff; box-shadow: var(--shadow); }
-.solo img { display: block; width: 100%; height: auto; border-radius: var(--r2); background: var(--sand); }
-.solo > div { display: grid; justify-items: start; gap: 0.9rem; }
-.solo h3 { font-size: var(--t1); }
-.solo p { max-width: 30em; color: var(--muted); }
-@media (min-width: 900px) { .solo { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
 
 /* ——— Streaming case ——— */
 .is-below { translate: 0 2.75rem; }
@@ -460,11 +453,10 @@ body.er {
 .btn--cta:hover i { translate: 4px 0; }
 
 /* Who owns the work: Toolzz's mark, large. */
-.more-cases { display: grid; gap: var(--gap); }
-@media (min-width: 1000px) {
-	.more-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-	.more-cases > .case:nth-child(n + 3) { grid-column: 1 / -1; }
-}
+.cases-more { width: 100%; min-height: 76px; justify-content: space-between; padding-left: clamp(1.5rem, 2.6vw, 2.25rem); font-size: var(--t-lead); }
+.cases-more { background: var(--yellow); color: var(--ink); }
+.cases-more:hover { background: #ffe25c; }
+.cases-more i { background: var(--ink); color: var(--yellow); }
 .tz-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2.5rem; padding: var(--card); border-radius: var(--round); background: var(--ink); color: var(--paper); }
 .tz-banner .toolzz { flex: none; width: clamp(11rem, 20vw, 17rem); }
 .tz-banner p { flex: 1 1 22rem; max-width: 46em; }
