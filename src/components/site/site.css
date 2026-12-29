@@ -462,7 +462,6 @@ body.er {
 .tz-banner .toolzz { flex: none; width: clamp(11rem, 20vw, 17rem); }
 .tz-banner p { flex: 1 1 22rem; max-width: 46em; }
 .tz-banner b { display: block; margin-bottom: 0.25rem; color: var(--yellow); font-size: var(--t-lead); line-height: 1.25; }
-.by-own { display: inline-block; padding: 0.55rem 1.1rem; border-radius: 2rem; background: var(--yellow); color: var(--ink); font-size: var(--t-small); font-weight: 700; }
 .states img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; opacity: 0.35; }
 .states b, .states em { position: relative; }
 
