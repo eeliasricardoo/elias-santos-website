@@ -1,0 +1,65 @@
+---
+/* The Toolzz course player, rebuilt in English so it stays sharp. The presenter is a stock photo (Unsplash licence). */
+const LESSONS = [
+	['Defining the ideal customer profile', '12 min'],
+	['Mapping the buying journey', '9 min'],
+	['Qualifying a lead', '14 min'],
+	['The first conversation', '11 min'],
+	['Handling objections', '16 min'],
+	['Closing the sale', '10 min'],
+];
+---
+
+<div class="cs" role="img" aria-label="Course player on the Toolzz learning platform: the lesson list with progress beside a video lesson">
+	<div class="cs-bar"><i></i><i></i><i></i><span>toolzz.lms</span></div>
+	<div class="cs-body">
+		<div class="cs-side">
+			<b>Sales mastery: from prospecting to closing</b>
+			<p class="cs-progress"><span>Your progress</span><span>7%</span></p>
+			<p class="cs-meter"><i></i></p>
+			<ol>{LESSONS.map(([t, d], i) => <li class={i ? '' : 'on'}><i>{i ? i + 1 : '▶'}</i><span>{t}<small>{d}</small></span></li>)}</ol>
+		</div>
+		<div class="cs-main">
+			<b>Defining the ideal customer profile (ICP)</b>
+			<small>Lesson 1 of 14</small>
+			<div class="cs-video">
+				<img src="/cases/course-presenter.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" />
+				<p class="cs-ctrl"><b>▶</b><i></i><span>02:14 / 12:08</span></p>
+			</div>
+			<p class="cs-actions"><span>Materials</span><span>Forum</span><em>Next lesson →</em></p>
+		</div>
+	</div>
+</div>
+
+<style>
+	.cs { container-type: inline-size; overflow: hidden; border-radius: 24px; background: #fff; color: #1c1d21; box-shadow: var(--shadow); font-family: var(--font-inter, 'Inter Variable'), system-ui, sans-serif; font-size: clamp(0.6875rem, 1.35cqw, 0.9375rem); line-height: 1.35; text-align: left; }
+	p, ol { margin: 0; padding: 0; list-style: none; }
+	i, em { font-style: normal; }
+	b { display: block; font-weight: 600; }
+	small { display: block; color: #6b6e76; font-size: 0.85em; }
+	.cs-bar { display: flex; align-items: center; gap: 0.45em; padding: 0.8em 1.1em; background: #f1f2f4; }
+	.cs-bar i { width: 0.7em; height: 0.7em; border-radius: 50%; background: #cfd1d6; }
+	.cs-bar span { margin-inline: auto; padding: 0.25em 4em; border-radius: 0.5em; background: #fff; color: #6b6e76; font-size: 0.85em; }
+	.cs-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); }
+	.cs-side { display: grid; align-content: start; gap: 0.6em; padding: 1.2em; border-right: 1px solid #eceef1; }
+	.cs-progress { display: flex; justify-content: space-between; color: #6b6e76; font-size: 0.85em; }
+	.cs-meter { height: 0.4em; border-radius: 1em; background: #eceef1; }
+	.cs-meter i { display: block; width: 7%; height: 100%; border-radius: 1em; background: #2563eb; }
+	.cs-side li { display: flex; gap: 0.7em; align-items: center; padding: 0.55em 0.5em; border-radius: 0.6em; }
+	.cs-side li i { display: grid; flex: none; place-content: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: #f1f2f4; font-size: 0.85em; }
+	.cs-side li.on { background: #e8effe; font-weight: 600; }
+	.cs-side li.on i { background: #2563eb; color: #fff; }
+	.cs-main { display: grid; align-content: start; gap: 0.4em; padding: 1.4em 1.6em; }
+	.cs-main > b { font-size: 1.35em; }
+	.cs-video { position: relative; overflow: hidden; margin-top: 0.6em; aspect-ratio: 16 / 9; border-radius: 0.9em; }
+	.cs-video img { display: block; width: 100%; height: 100%; object-fit: cover; }
+	.cs-ctrl { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 0.9em; padding: 0.7em 1em; background: linear-gradient(transparent, rgb(0 0 0 / 0.6)); color: #fff; font-size: 0.85em; }
+	.cs-ctrl i { flex: 1; height: 0.35em; border-radius: 1em; background: linear-gradient(90deg, #2563eb 18%, rgb(255 255 255 / 0.45) 18%); }
+	.cs-actions { display: flex; gap: 1.4em; align-items: center; margin-top: 0.6em; color: #6b6e76; }
+	.cs-actions em { margin-left: auto; padding: 0.55em 1.2em; border-radius: 2em; background: #2563eb; color: #fff; font-weight: 600; }
+	@container (max-width: 560px) {
+		.cs-body { grid-template-columns: minmax(0, 1fr); }
+		.cs-side { display: none; }
+		.cs-main { padding: 1.1em; }
+	}
+</style>

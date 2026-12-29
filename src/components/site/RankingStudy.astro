@@ -1,0 +1,187 @@
+---
+import Player from './Player.astro';
+import RankScreen from './RankScreen.astro';
+/* The ranking system study, carried over from the old /portfolio/ranking page into the gamification case. */
+const METRICS = [
+	['+40%', 'engagement'],
+	['+12,000', 'users'],
+	['18', 'institutions'],
+];
+const PODIUM = [
+	['Top Student', 'Level 15', '8,500 XP'],
+	['Active Learner', 'Level 12', '7,200 XP'],
+	['Dedicated Student', 'Level 10', '6,800 XP'],
+];
+const PAINS = [
+	['No ranking visibility', "Students can't track their progress.", 'invisible'],
+	['No opt-in system', 'No way for students to choose participation.', 'nochoice'],
+	['Data uncertainty', 'Historical data use is unclear.', 'unknown'],
+	['Low interface clarity', 'Admins and students struggle with the UI.', 'clutter'],
+];
+const OBJECTIVES = [
+	['Real time', 'Create a dynamic ranking based on XP, updated in real-time.', 'realtime'],
+	['Choice', 'Allow students to opt-in or opt-out of the ranking.', 'optin-yes'],
+	['Interface', 'Ensure an intuitive and responsive interface for admins and students.', 'devices'],
+	['Filters', 'Implement view filters (by unit, by period: week, month, year).', 'filters'],
+	['Privacy', "Guarantee security and privacy, respecting students' decisions.", 'off'],
+];
+const BENCHMARK = [
+	['Duolingo', 'Weekly ranking with opt-in and reward incentives.', 'weekly'],
+	['Khan Academy', 'Points system and leaderboard per class.', 'class'],
+	['Coursera', 'Use of badges and points to encourage engagement.', 'badges'],
+];
+const INSIGHTS = [
+	['Transparency in participation.', 'Users should be able to easily opt-in or opt-out of the ranking.', 'settings'],
+	['Immediate visual feedback.', "Highlighting the user's position on the leaderboard improves engagement.", 'panel'],
+	['Intuitive filters.', "Allowing different time filters increases the ranking's usability.", 'progress'],
+];
+const PERSONAS = [
+	['Alice', 'Engaged student'],
+	['Bob', 'Private student'],
+	['Carla', 'Institution administrator'],
+];
+const JOURNEYS = [
+	{
+		title: 'Student participating in the ranking',
+		steps: [
+			['Access the platform', 'Alice logs into the educational platform.', 'Login screen', 'login'],
+			['Opt-in modal', 'The system presents a modal asking if she wants to participate in the ranking.', 'Participation question: Yes', 'optin-yes'],
+			['Participation confirmation', 'Alice opts in and sees her initial ranking position.', 'Current position: #15', 'joined'],
+			['Tracking progress', 'She can view her position in real-time and filter by different periods.', 'Weekly #12 · Monthly #8 · Total #15', 'progress'],
+			['Improving position', 'Alice is motivated to earn more XP to climb the ranking.', 'XP earned: +150 · up to #10', 'climb'],
+			['Rewards', 'If she reaches the top, she receives an incentive from the institution.', 'Top 3 prize: $500', 'reward'],
+		],
+	},
+	{
+		title: 'Student opting out of the ranking',
+		steps: [
+			['Access the platform', 'Bob logs into the system.', 'Login screen', 'login'],
+			['Opt-in modal', 'He decides not to participate in the ranking.', 'Participation question: No', 'optin-no'],
+			['Exclusion from the ranking', 'The system hides the ranking interface for him.', 'Ranking hidden', 'hidden'],
+			['Reactivation option', 'Bob can access settings and change his decision later.', 'Settings panel: 24h delay', 'settings'],
+		],
+	},
+	{
+		title: 'Administrator managing the ranking',
+		steps: [
+			['Access the admin panel', 'Carla navigates to the ranking section.', 'Admin dashboard', 'admin'],
+			['Enable the ranking', 'She decides to activate the ranking system for the institution.', 'System activation: active', 'enable'],
+			['Configure the ranking', 'Chooses whether to use historical data and sets tie-breaking rules.', 'Historical data: enabled · Tie-breaking: last XP', 'config'],
+			['Monitor the ranking', 'Analyzes reports and checks student performance.', 'Active students: 247 · Avg. XP: 1,250 · Top performer: Maria S.', 'monitor'],
+			['Manage students', 'Can see which students participate and manually add or remove them if necessary.', 'Student management: add / remove', 'manage'],
+		],
+	},
+];
+const SOLUTION = [
+	{
+		title: 'Ranking rules',
+		rows: [
+			['XP-based ranking', 'Students are ranked by their total accumulated experience points (XP). The more XP you earn, the higher your position in the ranking.', 'xp'],
+			['Tie-breaking system', 'When two students have the same XP, the one who earned their last XP most recently gets the higher position.', 'tie'],
+			['Flexible filtering', 'Students can view rankings by different time periods: total XP, weekly, monthly, yearly, or custom date ranges.', 'filters'],
+		],
+	},
+	{
+		title: 'Student participation',
+		rows: [
+			['Privacy-first approach', 'All students start excluded from the ranking by default for privacy protection. They must actively choose to participate.', 'off'],
+			['Opt-in process', 'On first access, students see a friendly modal asking if they want to participate. If they accept, their profile picture and name appear in the ranking.', 'optin-yes'],
+			['Flexible control', 'Students can change their participation status anytime through their settings panel, with a 24-hour delay to prevent abuse.', 'settings'],
+		],
+	},
+	{
+		title: 'Admin access',
+		rows: [
+			['Complete control', 'Administrators can enable or disable the entire ranking system for their institution with one click.', 'enable'],
+			['Historical data management', 'When activating the ranking, administrators can choose whether to include past XP data or start fresh.', 'config'],
+			['Granular activation', 'The ranking can be activated for specific schools or departments within the institution, allowing for targeted implementation.', 'schools'],
+		],
+	},
+	{
+		title: 'User interface',
+		rows: [
+			['Student panel', 'Students see the top 10 ranked students with their own position highlighted. The interface is designed to be motivating and easy to understand.', 'panel'],
+			['Admin dashboard', 'Administrators have access to a comprehensive dashboard with ranking management, student oversight, and detailed performance reports.', 'monitor'],
+			['Intuitive navigation', 'Simple date filters allow users to view rankings by different time periods, making navigation and visualization straightforward.', 'filters'],
+		],
+	},
+];
+const TESTS = [
+	['Usability tests', 'Comprehensive testing with students and administrators to validate user experience and workflow efficiency.'],
+	['Accessibility validation', 'Thorough testing of keyboard navigation and screen reader compatibility to ensure inclusive design.'],
+	['Performance tests', 'Optimization testing to ensure fast loading times and smooth user interactions across all devices.'],
+];
+const ADJUSTMENTS = [
+	['Improved opt-in clarity', 'Added clear explanations about privacy protection and what information will be displayed in the ranking.'],
+	['Reorganized filters', 'Restructured filter options in a more intuitive order, making it easier for users to find and apply their desired filters.'],
+	["Highlighting the student's ranking", "Enhanced visibility of the student's current position in the ranking to provide better context and motivation."],
+];
+const items = (list: string[][]) => list.map(([title, text, mock]) => [title, text, '', mock]);
+const DISCOVERY = [
+	{
+		label: 'Identified problem',
+		intro: ['Platform administrators want to identify the most engaged students and incentivize them through rewards. However, the current system lacks a structured mechanism to classify and display the best-performing students.', 'The main pain points are:'],
+		steps: items(PAINS),
+	},
+	{ label: 'Project objectives', steps: items(OBJECTIVES) },
+	{ label: 'Research and benchmarking', intro: ['To support the design, we conducted user research and analyzed similar systems, such as:'], steps: items(BENCHMARK) },
+	{ label: 'Key insights from research', steps: items(INSIGHTS) },
+];
+---
+
+<section class="blk" id="ranking">
+	<h2>The ranking system, up close</h2>
+	<div class="blk-text">
+		<p>In digital education platforms, gamification has been an effective tool for engaging students. One of the main gamified mechanisms is the ranking system, which allows students to track their progress and compare their performance with peers.</p>
+		<p>This case study documents the UX design process for implementing a ranking system based on XP (experience points) within a learning platform: a competitive yet inclusive ranking, designed to boost student engagement.</p>
+	</div>
+</section>
+<dl class="facts facts--3">{METRICS.map(([v, l]) => <div><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
+<div class="case-view case-view--solo">
+	<figure class="video">
+		<video class="rk-video" controls muted loop playsinline preload="none" poster="/cases/ranking-video.webp">
+			<source src="/portfolios/ranking/ranking-demo.webm" type="video/webm" />
+			<source src="/portfolios/ranking/ranking-demo.mp4" type="video/mp4" />
+		</video>
+		<figcaption>The XP ranking interface.</figcaption>
+	</figure>
+</div>
+<dl class="rows">{PODIUM.map(([n, level, xp]) => <div><dt>{n}</dt><dd>{level} · {xp}</dd></div>)}</dl>
+
+<section class="blk blk--items">
+	<h2>From problem to insight</h2>
+	<Player name="Discovery" groups={DISCOVERY} />
+</section>
+
+<section class="blk blk--items">
+	<h2>Personas</h2>
+	<ol class="dec dec--3 personas">{PERSONAS.map(([n, role]) => <li><img src={`/portfolios/ranking/${n}.webp`} alt="" width="800" height="533" loading="lazy" decoding="async" /><h3>{n}</h3><p>{role}</p></li>)}</ol>
+</section>
+
+<section class="blk blk--items">
+	<h2>User journey map</h2>
+	<div class="blk-text"><p>Three paths through the same system — participating, opting out, and administering.</p></div>
+	<Player name="Journeys" groups={JOURNEYS.map((j) => ({ label: j.title, steps: j.steps }))} />
+</section>
+
+<section class="blk blk--items">
+	<h2>Solution definition</h2>
+	<div class="blk-text"><p>A comprehensive ranking system that balances student engagement with privacy protection, providing administrators with full control over the platform's competitive features.</p></div>
+	<RankScreen caption="Active ranking with student data. Rebuilt screen; names, e-mails and scores are fictitious." />
+	<RankScreen empty caption="Empty state: no results found." />
+	<Player name="Solution" groups={SOLUTION.map((s) => ({ label: s.title, steps: items(s.rows) }))} />
+</section>
+
+<section class="blk blk--items">
+	<h2>Testing and iterations</h2>
+	<div class="blk-text"><p>Comprehensive testing and iterative improvements based on user feedback and accessibility requirements.</p></div>
+	<h3 class="rk-sub">Tests conducted</h3>
+	<dl class="rows">{TESTS.map(([t, x]) => <div><dt>{t}</dt><dd>{x}</dd></div>)}</dl>
+	<h3 class="rk-sub">Key adjustments</h3>
+	<dl class="rows">{ADJUSTMENTS.map(([t, x]) => <div><dt>{t}</dt><dd>{x}</dd></div>)}</dl>
+	<div class="blk-text">
+		<p>The ranking system provides gamified engagement, allowing students to track their progress while admins encourage active participation.</p>
+		<p>This case study demonstrates the importance of user-centered design, with decisions based on research and testing, ensuring a functional and accessible solution.</p>
+		<p>Interested in applying similar strategies to your product? Let's discuss how we can elevate your user retention.</p>
+	</div>
+</section>

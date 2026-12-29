@@ -178,17 +178,17 @@ export const STORY_PROJECTS: readonly StoryProject[] = [
         index: '03',
         title: 'Streaming Platform',
         description:
-            'A subscription streaming service with more than 500 active users. I designed and built all of it: the viewer app, the design system, the payment and access logic, and the admin panel the client runs it from.',
+            'A subscription streaming service for short-form dramas, with 1,123 registered users. I created all of it from zero with AI: the database, the viewer app, the design system, the payment and access logic, the tests and the admin panel the client runs it from.',
         tags: ['Product Design', 'UX Engineering', 'React · Design System'],
-        link: '/portfolio/netflix',
-        image: '/portfolios/netflix/hero-featured.jpg',
-        metric: '500+ active users',
+        link: '/portfolio/streaming-platform',
+        image: '/og/streaming-platform.jpg',
+        metric: '1,123 users · 923 active users',
         period: '2026 – present',
         tint: '#f2e2df',
         summary: {
             problem: "Subscribers pay at an external checkout, so the product has to turn a payment into working access before they come back, and answer correctly every time someone presses play.",
             role: "Sole designer and developer: user flows, access rules, interface, design system, serverless back end and the admin panel.",
-            result: "In production with more than 500 active users, run day to day by a non-technical client from the admin I designed.",
+            result: "In production with 1,123 registered users and 923 active users, run day to day by a non-technical client from the admin I designed.",
         },
     },
     {
@@ -216,7 +216,7 @@ export const STORY_PROJECTS: readonly StoryProject[] = [
         description:
             'An EdTech gamification system shaped through research, user journeys, and interface design, then implemented around real-time leaderboard behavior, SSR, and caching.',
         tags: ['UX Engineering', 'Product Design', 'SSR · Caching'],
-        link: '/portfolio/ranking',
+        link: '/cases/gamification#ranking',
         image: '/portfolios/ranking/ranking.webp',
         video: '/portfolios/ranking/ranking-demo.webm',
         metric: 'Sub-100ms Sync',

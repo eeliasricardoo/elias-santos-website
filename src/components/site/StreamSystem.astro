@@ -1,0 +1,177 @@
+---
+/* A sample of the streaming product's design system: its own type and red, separate from this portfolio's. */
+interface Props { stats: { value: string; label: string }[] }
+const { stats } = Astro.props;
+const RAMP = [['100', '#FFE1E5'], ['300', '#FF8A98'], ['500', '#D7263D'], ['700', '#8E1626'], ['900', '#45131B']];
+const NEUTRALS = [['background', '#0E0E10'], ['surface', '#17171B'], ['border', '#2E2E35'], ['muted', '#A1A1AA'], ['text', '#FFFFFF']];
+const SEMANTIC = [['success', '#1F9D55'], ['warning', '#F59E0B'], ['danger', '#FF5A6E']];
+const TYPE = [['Display', '40 / 800', 'display'], ['Title', '22 / 700', 'title'], ['Body', '15 / 400', 'body'], ['Caption', '12 / 500', 'caption']];
+const SPACE = [4, 8, 12, 16, 24, 32];
+const RADIUS = [['sm', '6px'], ['md', '12px'], ['lg', '20px'], ['full', '999px']];
+---
+
+<div class="ds" role="img" aria-label="Sample of the design system: type in Inter, a red colour ramp with neutral and semantic tokens, buttons, fields, a plan card, title card states, spacing and radius">
+	<section class="ds-card ds-type">
+		<h3>Typography</h3>
+		<p class="ds-specimen">Aa</p>
+		<p class="ds-family">Inter<span>400 · 500 · 700 · 800</span></p>
+		<ul>{TYPE.map(([n, s, c]) => <li><span class={c}>{n}</span><small>{s}</small></li>)}</ul>
+	</section>
+
+	<section class="ds-card ds-colour">
+		<h3>Colour, by role</h3>
+		<div class="ds-hero"><b>primary</b><span>#D7263D</span><em>Buttons, progress, the one action on screen</em></div>
+		<ul class="ds-ramp">{RAMP.map(([n, v]) => <li style={`background:${v}`} class={Number(n) < 500 ? 'ds-light' : ''}><b>{n}</b><span>{v}</span></li>)}</ul>
+		<ul class="ds-neutrals">{NEUTRALS.map(([n, v]) => <li><i style={`background:${v}`}></i><b>{n}</b><span>{v}</span></li>)}</ul>
+		<ul class="ds-semantic">{SEMANTIC.map(([n, v]) => <li><i style={`background:${v}`}></i>{n}</li>)}</ul>
+	</section>
+
+	<section class="ds-card ds-buttons">
+		<h3>Buttons</h3>
+		<em class="btn-p">Subscribe</em>
+		<em class="btn-w">▶ Play</em>
+		<em class="btn-s">My list</em>
+		<em class="btn-d">Disabled</em>
+	</section>
+
+	<section class="ds-card ds-fields">
+		<h3>Fields</h3>
+		<small>Default</small><span class="ds-field">Phone number</span>
+		<small>Focus</small><span class="ds-field ds-focus">11 9<u></u></span>
+		<small>Error</small><span class="ds-field ds-error">Wrong password</span>
+	</section>
+
+	<section class="ds-card ds-plan">
+		<h3>Plan card</h3>
+		<div class="ds-ticket">
+			<span class="ds-tag">plan-weekly</span>
+			<b>Weekly</b>
+			<ul><li>Every episode</li><li>No ads, no coins</li><li>Cancel anytime</li></ul>
+			<em class="btn-p">Continue</em>
+		</div>
+		<p class="ds-dots"><span style="--c:#D7263D">weekly</span><span style="--c:#7C5CFF">monthly</span><span style="--c:#D99A2B">annual</span></p>
+	</section>
+
+	<section class="ds-card ds-titles">
+		<h3>Title card, every state</h3>
+		<div class="ds-row">
+			<figure><div><img src="/cases/stream/heiress.webp" alt="" loading="lazy" /></div><figcaption>Default</figcaption></figure>
+			<figure class="ds-on"><div><img src="/cases/stream/ceo.webp" alt="" loading="lazy" /><i class="ds-playdot">▶</i></div><figcaption>Focus</figcaption></figure>
+			<figure><div><img src="/cases/stream/vow.webp" alt="" loading="lazy" /><s></s></div><figcaption>Watching</figcaption></figure>
+			<figure><div><img src="/cases/stream/bride.webp" alt="" loading="lazy" /><i class="ds-rank">1</i></div><figcaption>Top 10</figcaption></figure>
+			<figure class="ds-lock"><div><img src="/cases/stream/twin.webp" alt="" loading="lazy" /><i class="ds-padlock"><svg viewBox="0 0 24 24"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3" /></svg></i></div><figcaption>Locked</figcaption></figure>
+		</div>
+		<p class="ds-badges"><span class="ds-ok">Active</span><span class="ds-warn">Cancelling</span><span class="ds-red">Expired</span><span>Free preview</span></p>
+	</section>
+
+	<section class="ds-card ds-shape">
+		<h3>Spacing</h3>
+		<ul class="ds-space">{SPACE.map((n) => <li><i style={`width:${n}px;height:${n}px`}></i>{n}</li>)}</ul>
+		<h3>Radius</h3>
+		<ul class="ds-radius">{RADIUS.map(([n, v]) => <li><i style={`border-radius:${v}`}></i><b>{n}</b><span>{v}</span></li>)}</ul>
+	</section>
+
+	<dl class="ds-stats">{stats.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+</div>
+
+<style>
+	.ds { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; min-width: 0; padding: clamp(0.75rem, 1.6vw, 1.25rem); border-radius: var(--round); background: #0e0e10; color: #fff; font-family: var(--font-inter, 'Inter Variable'), system-ui, sans-serif; font-size: 0.875rem; line-height: 1.3; }
+	p, ul, figure, dl, dd { margin: 0; padding: 0; list-style: none; }
+	i, em, u { font-style: normal; text-decoration: none; }
+	h3 { margin: 0; font-family: inherit; font-size: 0.6875rem; font-weight: 600; font-stretch: 100%; letter-spacing: 0.12em; text-transform: uppercase; color: #a1a1aa; }
+	small, li span, figcaption { color: #a1a1aa; font-size: 0.75rem; }
+	.ds-card { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; padding: clamp(1.1rem, 1.8vw, 1.5rem); border-radius: 22px; background: #17171b; }
+
+	.ds-specimen { font-size: clamp(6rem, 11vw, 9rem); font-weight: 800; letter-spacing: -0.06em; line-height: 0.95; }
+	.ds-family { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; font-size: 1.25rem; font-weight: 700; }
+	.ds-family span { color: #a1a1aa; font-size: 0.75rem; font-weight: 500; }
+	.ds-type ul { margin-top: auto; }
+	.ds-type li { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; padding: 0.7rem 0; border-top: 1px solid #2e2e35; }
+	.ds-type li .display, .ds-type li .title, .ds-type li .body, .ds-type li .caption { color: #fff; }
+	.ds-type li .display { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.035em; }
+	.ds-type li .title { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.015em; }
+	.ds-type li .body { font-size: 0.9375rem; }
+	.ds-type li .caption { font-size: 0.75rem; font-weight: 500; }
+
+	.ds-hero { display: grid; align-content: end; gap: 0.15rem; min-height: 9rem; padding: 1.25rem; border-radius: 16px; background: #d7263d; }
+	.ds-hero b { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; }
+	.ds-hero em { margin-top: 0.4rem; font-size: 0.8125rem; }
+	.ds-ramp { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: hidden; border-radius: 14px; }
+	.ds-ramp li { display: grid; align-content: end; min-height: 4.5rem; padding: 0.6rem; }
+	.ds-ramp li span { color: inherit; font-size: 0.625rem; }
+	.ds-ramp .ds-light { color: #45131b; }
+	.ds-neutrals { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.6rem; }
+	.ds-neutrals i { display: block; aspect-ratio: 1; max-width: 3.25rem; margin-bottom: 0.45rem; border: 1px solid #3a3a42; border-radius: 50%; }
+	.ds-neutrals b { display: block; font-size: 0.6875rem; font-weight: 600; overflow-wrap: anywhere; }
+	.ds-neutrals span { font-size: 0.625rem; }
+	.ds-semantic, .ds-dots { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+	.ds-semantic li { display: flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.75rem; border: 1px solid #2e2e35; border-radius: 2rem; font-size: 0.75rem; }
+	.ds-semantic i { width: 0.65rem; height: 0.65rem; border-radius: 50%; }
+
+	.btn-p, .btn-w, .btn-s, .btn-d { display: block; padding: 0.8rem 1rem; border-radius: 12px; font-weight: 700; text-align: center; }
+	.btn-p { background: #d7263d; }
+	.btn-w { background: #fff; color: #0e0e10; }
+	.btn-s { border: 1px solid #3a3a42; }
+	.btn-d { background: #222228; color: #6b6b73; }
+	.ds-field { padding: 0.75rem 0.9rem; border: 1px solid #3a3a42; border-radius: 12px; color: #a1a1aa; }
+	.ds-field.ds-focus { border: 2px solid #fff; color: #fff; }
+	.ds-field u { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: #d7263d; animation: blink 1s steps(2) infinite; }
+	@keyframes blink { to { visibility: hidden; } }
+	.ds-field.ds-error { border: 2px solid #ff5a6e; color: #ff8a98; }
+
+	.ds-ticket { display: grid; gap: 0.75rem; padding: 1.1rem; border: 2px solid #d7263d; border-radius: 18px; background: #221216; }
+	.ds-ticket .ds-tag { justify-self: start; padding: 0.25rem 0.6rem; border-radius: 2rem; background: #45131b; color: #ff8a98; font-size: 0.6875rem; font-weight: 600; }
+	.ds-ticket b { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; }
+	.ds-ticket li { padding: 0.15rem 0; }
+	.ds-ticket li::before { content: '✓'; margin-right: 0.5rem; color: #ff5a6e; font-weight: 700; }
+	.ds-dots span { display: flex; align-items: center; gap: 0.4rem; color: #a1a1aa; font-size: 0.75rem; }
+	.ds-dots span::before { content: ''; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--c); }
+
+	.ds-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+	.ds-row figure > div { position: relative; overflow: hidden; border-radius: 12px; }
+	.ds-row img[src*="bride"] { object-position: 74% center; }
+	.ds-row img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+	figcaption { margin-top: 0.5rem; text-align: center; }
+	.ds-row .ds-on > div { outline: 2px solid #fff; outline-offset: 3px; }
+	.ds-playdot { position: absolute; inset: 0; display: grid; place-content: center; width: 2.75rem; height: 2.75rem; margin: auto; border-radius: 50%; background: #fff; color: #0e0e10; }
+	.ds-row s { position: absolute; inset: auto 0.5rem 0.5rem; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #d7263d 62%, rgb(255 255 255 / 0.35) 62%); }
+	.ds-rank { position: absolute; top: 0; left: 0; padding: 0.3rem 0.65rem; border-radius: 0 0 12px; background: #d7263d; font-weight: 800; }
+	.ds-lock img { opacity: 0.35; }
+	.ds-padlock { position: absolute; inset: 0; display: grid; place-content: center; }
+	.ds-padlock svg { width: 2rem; height: 2rem; fill: none; stroke: #fff; stroke-width: 2; }
+	.ds-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; }
+	.ds-badges span { padding: 0.35rem 0.75rem; border-radius: 2rem; background: #2e2e35; font-size: 0.75rem; font-weight: 600; }
+	.ds-badges .ds-ok { background: #123b26; color: #6ee7a1; }
+	.ds-badges .ds-warn { background: #3d2e0b; color: #fbc75a; }
+	.ds-badges .ds-red { background: #45131b; color: #ff8a98; }
+
+	.ds-space { display: flex; flex-wrap: wrap; align-items: end; gap: 0.9rem; margin-bottom: 0.75rem; }
+	.ds-space li { display: grid; justify-items: center; gap: 0.4rem; color: #a1a1aa; font-size: 0.6875rem; }
+	.ds-space i { display: block; border-radius: 2px; background: #d7263d; }
+	.ds-radius { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+	.ds-radius li { display: grid; gap: 0.2rem; }
+	.ds-radius i { display: block; height: 3.25rem; border: 1px solid #5a5a63; background: #222228; }
+
+	.ds-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; padding: clamp(1.25rem, 2.4vw, 1.75rem); border-radius: 22px; background: #fff; color: #0e0e10; }
+	.ds-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.25rem; }
+	.ds-stats dd { font-size: clamp(2.25rem, 4vw, 3.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+	.ds-stats dt { color: #52525b; font-size: 0.8125rem; }
+
+	@media (max-width: 480px) { .ds-neutrals { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+	@media (min-width: 700px) {
+		.ds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.ds-colour, .ds-titles, .ds-stats { grid-column: 1 / -1; }
+		.ds-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+		.ds-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	}
+	@media (min-width: 1100px) {
+		.ds { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+		.ds-type { grid-column: span 4; }
+		.ds-colour { grid-column: span 8; }
+		.ds-buttons, .ds-fields, .ds-plan { grid-column: span 4; }
+		.ds-titles { grid-column: span 8; }
+		.ds-shape { grid-column: span 4; }
+		.ds-stats { grid-column: 1 / -1; }
+	}
+	@media (prefers-reduced-motion: reduce) { .ds-field u { animation: none; } }
+</style>

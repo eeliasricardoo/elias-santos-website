@@ -1,0 +1,164 @@
+---
+/* Small interface drawings for the ranking study. Decorative: the text beside each one says the same thing. */
+interface Props { kind: string }
+const { kind } = Astro.props;
+const rows = (list: [string, string, string?][]) => list;
+---
+
+<div class="rm" aria-hidden="true">
+	{kind === 'login' && <div class="win"><b>Sign in</b><i class="field">name@school.com</i><i class="field">••••••••</i><em class="cta">Enter</em></div>}
+
+	{(kind === 'optin-yes' || kind === 'optin-no') && (
+		<div class="win center"><span class="ico">🏆</span><b>Join the ranking?</b><small>Your photo and name will show.</small>
+			<p class="two"><em class:list={['ghost', kind === 'optin-no' && 'pick']}>No</em><em class:list={[kind === 'optin-yes' ? 'cta pick' : 'ghost']}>Yes</em></p></div>
+	)}
+
+	{kind === 'joined' && <div class="win center"><span class="tick">✓</span><b>You're in</b><strong>#15</strong><small>Current position</small></div>}
+
+	{kind === 'progress' && (
+		<div class="win"><p class="seg"><i class="on">Week</i><i>Month</i><i>Total</i></p>
+			<div class="bars"><span style="--h:52%">#12</span><span style="--h:82%">#8</span><span style="--h:40%">#15</span></div></div>
+	)}
+
+	{kind === 'climb' && <div class="win center"><em class="chip">+150 XP</em><p class="move"><s>#15</s><span>→</span><strong>#10</strong></p><div class="meter"><i style="width:70%"></i></div></div>}
+
+	{kind === 'reward' && <div class="win center"><p class="podium"><i style="--h:34px">2</i><i class="first" style="--h:52px">1</i><i style="--h:24px">3</i></p><em class="chip gold">Top 3 prize · $500</em></div>}
+
+	{kind === 'hidden' && <div class="win"><p class="side"><i>Courses</i><i>Trails</i><i class="gone">Ranking</i><i>Profile</i></p><small>Ranking hidden</small></div>}
+
+	{kind === 'settings' && <div class="win"><b>Settings</b><p class="line">Join the ranking <u class="sw"></u></p><em class="chip">Changes after 24h</em></div>}
+
+	{kind === 'admin' && <div class="win app"><p class="side"><i>Courses</i><i>Users</i><i class="on">Ranking</i><i>Reports</i></p><div class="ghosts"><i></i><i></i><i></i></div></div>}
+
+	{kind === 'enable' && <div class="win"><p class="line"><b>Ranking system</b><u class="sw" data-hit></u></p><small>Active for the institution</small></div>}
+
+	{kind === 'config' && <div class="win"><p class="line">Include past XP <u class="sw" data-hit></u></p><p class="line">Start fresh <u class="sw"></u></p><p class="line">Tie-break <em class="chip">Last XP</em></p></div>}
+
+	{kind === 'monitor' && <div class="win"><p class="kpis"><span><strong>247</strong>Active</span><span><strong>1,250</strong>Avg. XP</span></p><div class="spark">{[30, 42, 38, 55, 61, 58, 74, 88].map((h) => <i style={`height:${h}%`}></i>)}</div><small>Top performer: Maria S.</small></div>}
+
+	{kind === 'manage' && <div class="win">{rows([['Alice', 'Remove'], ['Bob', 'Add'], ['Maria S.', 'Remove']]).map(([n, a]) => <p class="line"><span class="who"><i></i>{n}</span><em class={a === 'Add' ? 'cta' : 'ghost'}>{a}</em></p>)}</div>}
+
+	{kind === 'xp' && <div class="win">{rows([['1', 'Alice', '2,770 XP'], ['2', 'Maria S.', '2,410 XP'], ['3', 'Jorge', '1,980 XP']]).map(([p, n, x]) => <p class="row"><b>{p}</b>{n}<span>{x}</span></p>)}</div>}
+
+	{kind === 'tie' && <div class="win"><p class="row hi"><b>1</b>Alice<span>900 XP · today</span></p><p class="row"><b>2</b>Jorge<span>900 XP · Monday</span></p><small>Same XP: the latest one ranks higher</small></div>}
+
+	{kind === 'filters' && <div class="win center"><p class="seg"><i class="on">Total</i><i>Week</i><i>Month</i><i>Year</i></p><em class="chip">13 Jun – 14 Jul</em></div>}
+
+	{kind === 'off' && <div class="win"><p class="line">Show me in the ranking <u class="sw"></u></p><em class="chip">Off by default</em></div>}
+
+	{kind === 'profile' && <div class="win"><p class="row hi"><b>15</b><span class="who"><i></i>Alice</span><span>your photo and name</span></p></div>}
+
+	{kind === 'schools' && <div class="win">{rows([['School A', 'on'], ['School B', ''], ['Department C', 'on']]).map(([n, on]) => <p class="line">{n} <u class:list={['sw', on]}></u></p>)}</div>}
+
+	{kind === 'panel' && <div class="win">{rows([['1', 'Maria S.'], ['2', 'Jorge'], ['3', 'Carla']]).map(([p, n]) => <p class="row"><b>{p}</b>{n}</p>)}<p class="row hi"><b>15</b>You</p></div>}
+	{kind === 'realtime' && <div class="win"><p class="line"><b>Ranking</b><em class="chip">● Live</em></p><p class="row hi"><b>1</b>Alice<span>+150 XP now</span></p><p class="row"><b>2</b>Maria S.<span>2,410 XP</span></p></div>}
+
+	{kind === 'devices' && <div class="devices"><div class="desk"><i></i><i></i><i></i><i></i></div><div class="phone"><i></i><i></i><i></i></div></div>}
+
+	{kind === 'weekly' && <div class="win"><p class="line"><b>This week</b><em class="chip gold">Reward</em></p><p class="row hi"><b>1</b>You<span>320 XP</span></p><p class="row"><b>2</b>Rui<span>290 XP</span></p><small>Opt-in · resets weekly</small></div>}
+
+	{kind === 'class' && <div class="win"><p class="seg"><i class="on">Class A</i><i>Class B</i></p><p class="row"><b>1</b>Ana<span>180 pts</span></p><p class="row"><b>2</b>Bia<span>130 pts</span></p></div>}
+
+	{kind === 'badges' && <div class="win center"><p class="badges"><i>★</i><i>🏅</i><i>◆</i></p><em class="chip">+50 points</em></div>}
+
+	{kind === 'invisible' && <div class="win center"><strong class="q">#?</strong><b>Your position</b><small>Nothing to show</small></div>}
+
+	{kind === 'nochoice' && <div class="win"><p class="row"><b>1</b><span class="who"><i></i>Your name</span></p><p class="line">Leave ranking <em class="ghost off">Not available</em></p></div>}
+
+	{kind === 'unknown' && <div class="win center"><b>Past XP</b><p class="move"><strong class="q">?</strong></p><small>Counted or not?</small></div>}
+
+	{kind === 'clutter' && <div class="win"><div class="clutter">{[90, 40, 70, 55, 30, 80, 45, 65, 35, 75, 50, 60].map((w) => <i style={`width:${w * 0.9}px`}></i>)}</div></div>}
+</div>
+
+<style>
+	.rm { display: grid; min-height: 12.5rem; padding: 1rem; border-radius: 18px; background: var(--sand); font-size: 0.8125rem; line-height: 1.3; }
+	.win { display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; width: 100%; max-width: 19rem; margin: auto; padding: 1rem; border-radius: 14px; background: #fff; box-shadow: var(--shadow); }
+	.center { align-items: center; text-align: center; }
+	b { font-weight: 600; }
+	strong { font-family: var(--display); font-weight: 800; font-size: 1.9rem; line-height: 1; }
+	small { color: var(--muted); font-size: 0.75rem; }
+	em { font-style: normal; font-weight: 600; }
+	i, u, s { font-style: normal; text-decoration: none; }
+	.field { padding: 0.4rem 0.7rem; border: 1px solid #e4e2dc; border-radius: 8px; color: var(--muted); }
+	.cta, .ghost { padding: 0.35rem 0.9rem; border-radius: 2rem; text-align: center; }
+	.cta { background: #2563eb; color: #fff; }
+	.ghost { background: #f0efeb; }
+	.pick { outline: 2px solid var(--ink); outline-offset: 2px; }
+	.two { display: flex; gap: 0.75rem; margin-top: 0.25rem; }
+	.ico { font-size: 1.6rem; }
+	.tick { display: grid; place-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: #2563eb; color: #fff; }
+	.seg { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: #f0efeb; }
+	.seg i { flex: 1; padding: 0.25rem 0.55rem; border-radius: 8px; text-align: center; }
+	.seg .on { background: #fff; font-weight: 600; box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); }
+	.bars { display: flex; align-items: end; justify-content: space-around; height: 5.5rem; }
+	.bars span { display: flex; justify-content: center; width: 2.6rem; height: var(--h); padding-top: 0.25rem; border-radius: 8px 8px 0 0; background: #dbe7fd; font-weight: 600; }
+	.chip { align-self: flex-start; padding: 0.25rem 0.7rem; border-radius: 2rem; background: #e5edfd; color: #1d4ed8; }
+	.center .chip { align-self: center; }
+	.chip.gold { background: var(--butter); color: var(--ink); }
+	.move { display: flex; align-items: baseline; gap: 0.6rem; }
+	.move s { color: var(--muted); font-size: 1.1rem; text-decoration: line-through; }
+	.meter { width: 100%; height: 6px; border-radius: 3px; background: #f0efeb; overflow: hidden; }
+	.meter i { display: block; height: 100%; background: #2563eb; }
+	.podium { display: flex; align-items: end; gap: 0.3rem; }
+	.podium i { display: grid; place-content: start center; width: 2.5rem; height: var(--h); padding-top: 0.2rem; border-radius: 8px 8px 0 0; background: #f0efeb; font-weight: 600; }
+	.podium .first { background: var(--yellow); }
+	.side { display: flex; flex-direction: column; gap: 2px; }
+	.side i { padding: 0.3rem 0.6rem; border-radius: 8px; }
+	.side .on { background: #e5edfd; color: #1d4ed8; font-weight: 600; }
+	.side .gone { border: 1px dashed #c9c6bd; color: #b7b3a8; text-decoration: line-through; }
+	.app { flex-direction: row; }
+	.ghosts { display: flex; flex: 1; flex-direction: column; gap: 0.4rem; }
+	.ghosts i { flex: 1; border-radius: 6px; background: #f0efeb; }
+	.line, .row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+	.row { justify-content: flex-start; padding: 0.35rem 0.6rem; border-radius: 8px; background: #f6f5f1; }
+	.row b { min-width: 1.2rem; }
+	.row > span:last-child:not(.who) { margin-left: auto; color: var(--muted); font-size: 0.75rem; }
+	.row.hi { background: #e5edfd; }
+	.who { display: flex; align-items: center; gap: 0.45rem; }
+	.who i { width: 1.25rem; height: 1.25rem; border-radius: 50%; background: #c9c6bd; }
+	.sw { transition: background 250ms; flex: none; position: relative; width: 2rem; height: 1.15rem; border-radius: 1rem; background: #d8d5cc; }
+	.sw::after { content: ''; position: absolute; top: 2px; left: 2px; width: calc(1.15rem - 4px); height: calc(1.15rem - 4px); border-radius: 50%; background: #fff; transition: translate 250ms; }
+	.sw.on { background: #2563eb; }
+	.sw.on::after { translate: calc(2rem - 1.15rem) 0; }
+	.kpis { display: flex; gap: 1.5rem; }
+	.kpis span { display: flex; flex-direction: column; color: var(--muted); }
+	.kpis strong { color: var(--ink); font-size: 1.5rem; }
+	.spark { display: flex; align-items: end; gap: 4px; height: 3rem; }
+	.spark i { flex: 1; border-radius: 3px; background: #2563eb; opacity: 0.8; }
+	.badges { display: flex; gap: 0.6rem; }
+	.badges i { display: grid; place-content: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--butter); font-size: 1.2rem; }
+	.q { color: #b7b3a8; font-size: 2.6rem; }
+	.off { color: #a39f94; }
+	.clutter { display: flex; flex-wrap: wrap; gap: 4px; }
+	.clutter i { height: 0.9rem; border-radius: 3px; background: #dedbd2; }
+	.devices { display: flex; align-items: end; justify-content: center; gap: 0.6rem; margin: auto; width: 100%; }
+	.desk, .phone { display: flex; flex-direction: column; gap: 6px; padding: 0.7rem; border-radius: 12px; background: #fff; box-shadow: var(--shadow); }
+	.desk { width: 68%; }
+	.phone { width: 22%; }
+	.devices i { height: 0.85rem; border-radius: 4px; background: #f0efeb; }
+	.devices i:nth-child(2) { background: #c7d8fb; }
+
+	/* Motion: replays each time its step comes on stage. */
+	@media (prefers-reduced-motion: no-preference) {
+		:global(.pl-frame.on) .win { animation: in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+		:global(.pl-frame.on) .row, :global(.pl-frame.on) .line, :global(.pl-frame.on) .badges i, :global(.pl-frame.on) .side i, :global(.pl-frame.on) .devices > div, :global(.pl-frame.on) .clutter i { animation: in 480ms ease 250ms both; }
+		:global(.pl-frame.on) .row:nth-of-type(2), :global(.pl-frame.on) .line:nth-of-type(2), :global(.pl-frame.on) :is(.badges, .side) i:nth-child(2) { animation-delay: 420ms; }
+		:global(.pl-frame.on) .row:nth-of-type(3), :global(.pl-frame.on) .line:nth-of-type(3), :global(.pl-frame.on) :is(.badges, .side) i:nth-child(3) { animation-delay: 590ms; }
+		:global(.pl-frame.on) :is(.row:nth-of-type(4), .side i:nth-child(4)) { animation-delay: 760ms; }
+		:global(.pl-frame.on) .field { animation: type 700ms steps(16) 250ms both; }
+		:global(.pl-frame.on) .field + .field { animation-delay: 750ms; }
+		:global(.pl-frame.on) :is(.tick, strong, .ico) { animation: pop 500ms cubic-bezier(0.2, 1.6, 0.4, 1) 300ms both; }
+		:global(.pl-frame.on) .chip { animation: pop 500ms cubic-bezier(0.2, 1.6, 0.4, 1) 650ms both; }
+		:global(.pl-frame.on) :is(.bars span, .podium i, .spark i) { transform-origin: bottom; animation: grow 700ms cubic-bezier(0.2, 0.8, 0.2, 1) 300ms both; }
+		:global(.pl-frame.on) .podium .first { animation-delay: 700ms; }
+		:global(.pl-frame.on) .spark i:nth-child(even) { animation-delay: 500ms; }
+		:global(.pl-frame.on) .meter i { transform-origin: left; animation: fill 1400ms ease 500ms both; }
+		:global(.pl-frame.on) .gone { animation: gone 500ms ease 900ms both; }
+	}
+	@keyframes in { from { opacity: 0; translate: 0 10px; } }
+	@keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+	@keyframes pop { from { opacity: 0; scale: 0.5; } }
+	@keyframes grow { from { scale: 1 0; } }
+	@keyframes fill { from { scale: 0 1; } }
+	@keyframes gone { from { border-color: transparent; color: var(--ink); text-decoration-color: transparent; } }
+</style>

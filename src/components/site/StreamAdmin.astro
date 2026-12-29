@@ -1,0 +1,26 @@
+---
+/* Rebuilt admin dashboard. Totals are real and aggregate; there is no personal data. */
+const NAV = ['Dashboard', 'Titles', 'Tags', 'Users', 'Charges'];
+const EVENTS = 'ppppppppprpppppppppppfpppppppppppppprppp'.split('');
+const TOP = ['bride', 'ceo', 'heiress', 'vow', 'twin'];
+---
+
+<div class="ad" role="img" aria-label="Mock of the admin dashboard: 1,123 users, 923 active users, 394 titles, a strip of payment events and the Top 10 covers ready to be dragged">
+	<ul class="ad-nav">{NAV.map((n, i) => <li class={i ? '' : 'on'}>{n}</li>)}</ul>
+	<div class="ad-main">
+		<div class="ad-kpi ad-kpi--big"><span>Users</span><b data-count>1,123</b></div>
+		<div class="ad-kpi ad-kpi--ink"><span>Active users</span><b data-count>923</b></div>
+		<div class="ad-kpi"><span>Titles in the catalog</span><b data-count>394</b></div>
+		<div class="ad-kpi"><span>Pending cancellations</span><i class="ad-hide"></i></div>
+		<div class="ad-kpi"><span>New users, 7 and 30 days</span><i class="ad-hide ad-hide--l"></i></div>
+		<div class="ad-wide">
+			<span>Payment events</span>
+			<div class="ad-events">{EVENTS.map((e) => <i class={e}></i>)}</div>
+			<p><i class="p"></i>Processed <i class="r"></i>Retried <i class="f"></i>Failed</p>
+		</div>
+		<div class="ad-wide">
+			<span>Top 10, drag to reorder</span>
+			<div class="ad-top">{TOP.map((t, i) => <i style={`background-image:linear-gradient(transparent 55%, rgb(0 0 0 / 0.8)), url(/cases/stream/${t}.webp)`}>{i + 1}</i>)}</div>
+		</div>
+	</div>
+</div>

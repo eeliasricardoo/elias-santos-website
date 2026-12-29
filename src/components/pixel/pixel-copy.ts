@@ -8,7 +8,7 @@ export const HERO_INTRO =
 export const CASE_LINES: Record<string, { mood: MascotMood; say: string }> = {
     '01': { mood: 'wink', say: 'Emails went from 80 minutes to 10–20.' },
     '02': { mood: 'smirk', say: 'My main case. Figma, code and support, same person.' },
-    '03': { mood: 'idle2', say: 'Over 500 active users. I designed and built all of it.' },
+    '03': { mood: 'idle2', say: '1,123 users. I designed and built all of it.' },
     '04': { mood: 'surprised', say: 'A triage model that cut waiting by 22%.' },
     '05': { mood: 'smirk', say: 'Gamification — with research first, points second.' },
     '06': { mood: 'squint', say: 'Built to understand token streaming before a client needed it.' },

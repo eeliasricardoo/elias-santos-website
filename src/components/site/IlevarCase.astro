@@ -1,0 +1,480 @@
+---
+/* The two ilevar cases in one: the product first, then the design system that holds it together. */
+import './site.css';
+import Nav from './Nav.astro';
+import Foot from './Foot.astro';
+import Elastic from './Elastic.astro';
+import BeforeAfter from './BeforeAfter.astro';
+
+const P = '/portfolios/ilevar';
+
+const TOP = [
+	{ value: '16', label: 'activity types in the live classroom' },
+	{ value: '607', label: 'Figma components, 1,426 variants' },
+	{ value: '113', label: 'automated design-system checks' },
+	{ value: '4', label: 'interface languages: PT, EN, ES, FR' },
+];
+
+const PAINS = [
+	'Teachers spend Sundays building lessons',
+	'Rescheduling happens on WhatsApp',
+	'Online classes turn into calls students only watch',
+	'Nobody practises between lessons',
+	'A teacher leaves and the history leaves too',
+	'Students who see no progress cancel',
+];
+
+const HATS = [
+	['Figma design system', 'Tokens, components and screen patterns, each with its real states.'],
+	['Front end', 'The same structure in code: atoms, molecules, organisms.'],
+	['Full stack', 'Next.js, React and TypeScript in production, live classroom and billing included.'],
+	['Support', 'An in-product widget with guides, changelog and tickets that reach me with context.'],
+	['User flows', 'States and edge cases mapped before screens, revised with what support shows.'],
+	['Behaviour data', 'Clarity heatmaps and recordings, loaded only after consent.'],
+];
+
+const LOOP: [string, string, boolean?][] = [
+	['AI drafts', 'Describe the lesson in one line', true],
+	['Teacher', 'Reviews and prepares the plan'],
+	['Together, live', 'Video, activity and chat on one screen'],
+	['Teacher', 'Summary, notes and attendance'],
+	['AI drafts', 'Homework built from that lesson', true],
+	['Student', 'Does it on the phone, finds it later in the notebook'],
+];
+
+const ROOM = [
+	['Not signed in', 'Sent to login.'],
+	['Not part of this lesson', 'Sent to their own bookings.'],
+	['Lesson already finished', 'Sent to the summary, not an empty room.'],
+	['Student is early', 'Back to the dashboard: "room not open yet".'],
+	['Inside the entry window', 'Joins the room.'],
+];
+
+const CLARITY = [
+	['386', 'sessions from 77 people in 30 days'],
+	['263', 'from people who had been here before'],
+	['4', 'sessions with rage clicks'],
+	['149', 'sessions with a click that did nothing'],
+	['184', 'sessions with a quick back'],
+];
+
+const QUESTIONS = [
+	'Do teachers understand Library, Lessons and Templates without being told?',
+	'Who confirms a pending booking, and can both sides tell pending from confirmed?',
+	'Is one onboarding screen enough for a new teacher?',
+	'Does the full class-group path work on mobile?',
+];
+
+const COLOUR = [
+	['Selection', '"This one."', 'A selected tab, chip or menu item is always the brand blue.', 'ds-nav-flyout', 1600, 595],
+	['Status', '"Worked, needs you, failed."', 'Four tones, and one component that maps every status to one of them.', 'fx-sessionrow', 1136, 1344],
+	['Category', '"A different kind of thing."', 'A separate palette for the 16 activity types. It never means status.', 'ds2-activity', 1200, 349],
+] as const;
+
+const DIALOG = [
+	['state-form', 'Empty'],
+	['state-weak', 'Weak password'],
+	['state-strong', 'Strong password'],
+	['state-minor', 'Under 18'],
+	['state-submit', 'Submitting'],
+	['state-created', 'Created'],
+];
+
+const CLOCK = [
+	['09:45', 'fx-nl0', 'Disabled, and it says when it opens', 308],
+	['09:54', 'fx-nl1', 'Starts in 6 minutes', 308],
+	['10:00', 'fx-nl2', 'Live now', 308],
+	['Later', 'fx-nl3', 'Nothing scheduled: book one', 228],
+] as const;
+
+const AI_UI = [
+	['Progress in words', 'While the model works, the panel says what is happening instead of spinning.'],
+	['Input shown first', "The dialog says what the AI will read: this student's notes, mistakes and vocabulary."],
+	['Defaults in the open', 'Advanced options stay closed, and the closed row says what the defaults are.'],
+	['The button names both effects', '"Generate & assign": the student gets it right away.'],
+];
+
+const AGENTS = [
+	['Code is the source of truth', 'Colours and components live in code; Figma is reconciled against what users see.'],
+	['Specs on every component', 'Each description names its file and rules, readable by a person or an agent.'],
+	['Rules as "avoid this, do this"', 'The agents’ reference file names the test that will fail.'],
+	['113 checks', 'Low contrast, raw colours, hand-made copies and the retired orange button are rejected.'],
+];
+
+const CHANGED = [
+	['2 → 1', 'visual identities'],
+	['3 → 1', 'colour maps per meaning'],
+	['37 → 0', '!important rules fighting components'],
+	['676 → 4', 'hand-typed font sizes to named steps'],
+	['361', 'coloured texts moved to a readable ink'],
+];
+
+const OPEN = [
+	['Raw buttons', '400 in 147 files, next to 485 uses of the Button component. Not audited yet.'],
+	['One page shell', 'Only 18 of 66 dashboard pages use the shared header.'],
+	['One title scale', '57 page titles use seven different sizes and weights.'],
+	['AI answer keys', 'How often the blind check catches a wrong key is not measured yet.'],
+];
+
+const LESSONS = [
+	['Names make design decisions', 'Nobody chose a second primary button. A colour stored under the wrong name did.'],
+	['A test that passes empty is worse than none', 'I broke every rule on purpose. Two tests passed anyway.'],
+	['Write for the reader who forgets', 'An agent meets the system fresh every session. Those rules turned out clearer for people too.'],
+];
+
+const STACK = ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'shadcn/ui', 'Motion', 'PostgreSQL on Supabase', 'Prisma, 57 models', 'WebRTC 1:1', 'Cloudflare Calls', 'OpenRouter', 'Stripe', 'Vitest and Playwright'];
+---
+<Nav />
+<main id="main-content">
+	<header class="top">
+		<h1><span class="sr-only">ilevar</span><Elastic lines={['ilevar']} /></h1>
+		<p class="top-title"><span class="case-name">My own product · 2026, ongoing</span>AI prepares the lesson. A real teacher still teaches it.<span class="top-lead">A platform for language schools, and the design system that keeps it looking like one product.</span></p>
+	</header>
+
+	<div class="sheet body il">
+		<figure class="il-screen">
+			<video src={`${P}/landing-new.mp4`} poster={`${P}/landing-new-poster.webp`} width="1280" height="720" autoplay muted loop playsinline data-loop aria-label="ilevar landing page, recorded from the live site"></video>
+		</figure>
+		<p class="il-links">
+			<a class="btn" href="https://ilevar.com" target="_blank" rel="noopener noreferrer">Open ilevar.com</a>
+			<a class="btn btn--line" href="#system">Jump to the design system</a>
+			<a class="btn btn--line" href="https://www.figma.com/design/7Jp9KZAPYgKUxvl5a5yVWQ/Ilevar-%E2%80%94-Design-system" target="_blank" rel="noopener noreferrer">Design system in Figma</a>
+		</p>
+
+		<section class="nums"><dl>{TOP.map((n) => <div><dt>{n.label}</dt><dd class="num-value">{n.value}</dd></div>)}</dl></section>
+
+		<section class="blk">
+			<h2>The problem</h2>
+			<div class="blk-text"><p>A language lesson lives in pieces: the call in Zoom, the material in a PDF, the quiz in Kahoot, the notes in Notion. School owners describe the rest in almost the same words.</p></div>
+			<ul class="il-pains">{PAINS.map((t) => <li>{t}</li>)}</ul>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>One person, the whole loop</h2>
+			<p class="il-lead">I work on it as a UX Engineer, so there is no handoff. I map the flow, draw the component, ship it, read the ticket when it confuses someone and watch the recording to see why.</p>
+			<ol class="il-grid il-grid--3">{HATS.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>One loop, two people, one shared room</h2>
+			<p class="il-lead">Teacher and student only meet in the live room, so every other screen answers one question: does it get this person in prepared, or carry something useful out?</p>
+			<ol class="il-loop">{LOOP.map(([who, what, ai], i) => <li class:list={[ai && 'ai']} style={`--d:${i}`}><b>{who}</b><span>{what}</span></li>)}</ol>
+			<figure class="il-screen">
+				<video src={`${P}/ai-homework.mp4`} poster={`${P}/ai-homework-poster.webp`} width="1280" height="676" muted loop playsinline data-loop aria-label="Homework on a phone, one exercise per screen"></video>
+				<figcaption>The last step: homework built from the lesson, one exercise per screen, with the result going back to the teacher.</figcaption>
+			</figure>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>No dead ends at the room door</h2>
+			<p class="il-lead">Room links get shared, bookmarked and opened at the wrong time. I designed those moments before the happy path.</p>
+			<dl class="il-rules">{ROOM.map(([w, t]) => <div><dt>{w}</dt><dd>{t}</dd></div>)}</dl>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>The AI output is a draft</h2>
+			<p class="il-lead">A lesson sent straight to students would save the most time, and remove the teacher's judgment from the one place it matters. So it lands as editable, timed steps: "You review it and decide what stays."</p>
+			<div class="il-two">
+				<figure class="il-screen">
+					<video src={`${P}/ai-builder.mp4`} poster={`${P}/ai-builder-poster.webp`} width="1280" height="622" muted loop playsinline data-loop aria-label="A lesson assembling itself from one request"></video>
+					<figcaption>One request becomes a plan that fills the time budget.</figcaption>
+				</figure>
+				<figure class="il-screen">
+					<img src={`${P}/lesson-plan.webp`} width="1456" height="825" loading="lazy" alt="A lesson plan with nine timed steps" />
+					<figcaption>A real lesson: nine steps, 60 of 60 minutes.</figcaption>
+				</figure>
+			</div>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>Tickets are my user research</h2>
+			<p class="il-lead">53 closed tickets, median about one day from opening to closing. Four of them changed how a screen works.</p>
+			<div class="il-ticket">
+				<h3>The status was one click too deep <em class="done">Closed the same day</em></h3>
+				<BeforeAfter before={['"Off the trail" lives inside each student profile', 'Admin opens profiles one by one']} after={['A status in the lesson column', 'Seen on the dashboard']} note="Same place, same pattern, no new screen." />
+			</div>
+			<div class="il-ticket">
+				<h3>The banner covered its own exit <em class="done">Closed in two days</em></h3>
+				<BeforeAfter before={['A yellow banner stays on top', 'Panel title and close button hidden', 'First "Exit" only closes the panel']} after={['Panel starts below the banner', 'One click on Exit leaves the mode']} note="Found in QA, by running the two features together." />
+			</div>
+			<div class="il-two il-two--even">
+				<article class="il-card">
+					<h3>A mistake with no way back <em>Designed, not shipped</em></h3>
+					<p>A school marked a lesson finished by mistake and could not find "Reopen". The design puts it in the student's history, behind a confirmation, only for roles that can complete it.</p>
+				</article>
+				<article class="il-card">
+					<h3>More exercises, fewer finished <em>Open</em></h3>
+					<div class="il-bars"><span style="--w:44%">3 exercises <b>44%</b></span><span style="--w:30%">9 exercises <b>30%</b></span></div>
+					<p>Homework handed in within 7 days, in the school's own usage. My hypothesis: nine buttons look like a bigger task. The proposal is one button per type with progress inside. The cause is not proven.</p>
+				</article>
+			</div>
+			<figure class="il-screen">
+				<video src={`${P}/human-support.mp4`} poster={`${P}/human-support-poster.webp`} width="1280" height="584" muted loop playsinline data-loop aria-label="How the public site shows support requests"></video>
+			</figure>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>What 30 days of Clarity say</h2>
+			<ul class="il-stats">{CLARITY.map(([v, l]) => <li><b>{v}</b><span>{l}</span></li>)}</ul>
+			<div class="il-two">
+				<figure class="il-screen"><img src={`${P}/clarity.webp`} width="1900" height="1314" loading="lazy" alt="Microsoft Clarity dashboard for ilevar, last 30 days" /></figure>
+				<div class="il-read">
+					<p>People come back and are not fighting the interface. Dead clicks and quick backs are high: likely things that look clickable and are not, and menu labels that don't predict where they lead. Next to validate:</p>
+					<ul>{QUESTIONS.map((q) => <li>{q}</li>)}</ul>
+				</div>
+			</div>
+
+		</section>
+
+		<div class="il-chapter" id="system">
+			<p class="case-name">Part two</p>
+			<h2>The design system</h2>
+			<p>Built with coding agents, ilevar grew screen by screen and started to look generated. This is the system that gave it one voice, for people and for agents.</p>
+		</div>
+
+		<section class="blk blk--items">
+			<h2>Fast, and starting to look generated</h2>
+			<p class="il-lead">Nothing was broken, but the product was losing its voice. Before deciding anything, I audited it screen by screen and file by file.</p>
+			<BeforeAfter
+				before={['Two loud primary buttons', 'Ten hand-made copies of one label', 'Three level colour maps that disagreed', 'An invisible outline, held by 37 !important']}
+				after={['One primary action per screen', 'One component', 'One map per meaning', 'Chunky style retired and tested']}
+				note="Not a new coat of paint: a few decisions, made once, drawn, built and written down." />
+			<div class="il-two">
+				<figure class="il-screen">
+					<video src={`${P}/hero.mp4`} poster={`${P}/hero-poster.webp`} width="1280" height="712" muted loop playsinline data-loop aria-label="The previous ilevar landing page"></video>
+					<figcaption><b>Landing before.</b> A generated page with its pixel mascot.</figcaption>
+				</figure>
+				<figure class="il-screen">
+					<video src={`${P}/landing-new.mp4`} poster={`${P}/landing-new-poster.webp`} width="1280" height="720" muted loop playsinline data-loop aria-label="The current ilevar landing page"></video>
+					<figcaption><b>Landing now.</b> Rebuilt in November 2026 on the system's tokens, from the approved Figma design.</figcaption>
+				</figure>
+			</div>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>Token for token</h2>
+			<div class="blk-text"><p>The Figma file is organised the way the product is built: foundations, icons, atoms, molecules, organisms, patterns, then screens by who uses them. 134 colour tokens each carry the CSS variable they map to. When file and code disagree, the code wins and Figma is fixed.</p></div>
+			<div class="il-two">
+				<figure class="il-screen"><img src={`${P}/ds-cover.webp`} width="1600" height="1000" loading="lazy" alt="Cover of the ilevar design system file in Figma" /></figure>
+				<figure class="il-screen"><img src={`${P}/ds-color.webp`} width="1520" height="1050" loading="lazy" alt="Colour foundations, each swatch with its CSS variable" /></figure>
+				<figure class="il-screen"><img src={`${P}/ds-type.webp`} width="1520" height="1050" loading="lazy" alt="Type styles annotated with their classes" /></figure>
+				<figure class="il-screen"><img src={`${P}/ds-buttons.webp`} width="1420" height="921" loading="lazy" alt="Button component set with variants, sizes and states" /></figure>
+			</div>
+			<div class="blk-text"><p>The second loud button had a funny origin: the brand orange was stored under the name "secondary", so every secondary button inherited it. A name chose it. Now one button has 11 variants, and two gradient ones are reserved for actions that call AI.</p></div>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>Colour has one job at a time</h2>
+			<ol class="il-grid il-grid--3">
+				{COLOUR.map(([t, q, d, img, w, h]) => <li><h3>{t}</h3><p class="il-quote">{q}</p><p>{d}</p><img src={`${P}/${img}.webp`} width={w} height={h} loading="lazy" alt="" /></li>)}
+			</ol>
+			<figure class="il-screen"><img src={`${P}/fx-cefr.webp`} width="3800" height="372" loading="lazy" alt="The CEFR level map from A1 to C1" /><figcaption>One level map, A1 to C1: ring, chip and banner read the same colour.</figcaption></figure>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>Every state, before anyone asks</h2>
+			<p class="il-lead">An agent builds the happy path. A component is not done until its other states are drawn. Some are product decisions: the under-18 state exists because a school must record a guardian's consent.</p>
+			<ol class="il-states">{DIALOG.map(([f, l], i) => <li style={`--d:${i}`}><img src={`${P}/${f}.webp`} loading="lazy" alt={`Add student dialog: ${l}`} /><span>{l}</span></li>)}</ol>
+			<div class="il-two il-two--mid">
+				<figure class="il-screen"><img src={`${P}/st-notebook.webp`} width="2000" height="1638" loading="lazy" alt="Six states of the class notebook dialog" /><figcaption>Empty states say why they are empty and what to do next.</figcaption></figure>
+				<figure class="il-screen"><img src={`${P}/ds-dialog-states.webp`} width="1994" height="706" loading="lazy" alt="One dialog in four states" /><figcaption>Empty, filled, saving and error, side by side.</figcaption></figure>
+			</div>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>Components that know the time</h2>
+			<ol class="il-clock">{CLOCK.map(([t, f, l, h], i) => <li style={`--d:${i}`}><b>{t}</b><img src={`${P}/${f}.webp`} width="1456" height={h} loading="lazy" alt="" /><span>{l}</span></li>)}</ol>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>Accessibility lives in the token</h2>
+			<ul class="il-stats">
+				<li><b>6.26:1</b><span>white on the brand blue, #0563A8</span></li>
+				<li><b>5.99:1</b><span>focus ring against the page</span></li>
+				<li><b>2</b><span>tokens per colour: a fill and a readable ink</span></li>
+				<li><b>26</b><span>end-to-end specs on the main flows</span></li>
+			</ul>
+			<p class="il-lead">Contrast is calculated from the live stylesheet. If a pair fails, the token is fixed; the limit is never lowered. Every animation turns off under reduced motion, and a test checks it.</p>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>Every activity, designed twice</h2>
+			<p class="il-lead">Teacher and student see the same activity at the same moment. The teacher needs the answer and the reveal; the student needs to answer without being told.</p>
+			<figure class="il-screen"><img src={`${P}/ds2-quiz.webp`} width="2400" height="848" loading="lazy" alt="A quiz drawn for teacher and student" /><figcaption>Quiz: the teacher decides when to reveal.</figcaption></figure>
+			<div class="il-two">
+				<figure class="il-screen"><img src={`${P}/ds2-matching.webp`} width="2400" height="781" loading="lazy" alt="Matching drawn for teacher and student" /><figcaption>Matching: a marking sheet for one, a game for the other.</figcaption></figure>
+				<figure class="il-screen"><img src={`${P}/fx-fillblank.webp`} width="2704" height="856" loading="lazy" alt="Fill in the blank for teacher and student" /><figcaption>Fill in the blank: answers in place for one, a hint for the other.</figcaption></figure>
+			</div>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>When the AI does the work</h2>
+			<ol class="il-grid il-grid--4">{AI_UI.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+			<div class="il-two il-two--mid">
+				<figure class="il-screen"><img src={`${P}/ai-homework.webp`} width="1580" height="1530" loading="lazy" alt="Generate personalised homework dialog" /><figcaption>Names are sample data from the Figma file.</figcaption></figure>
+				<figure class="il-screen"><img src={`${P}/ai-generating-progress.webp`} width="940" height="440" loading="lazy" alt="Progress panel: understanding topic and level" /></figure>
+			</div>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>When the AI got the answer wrong</h2>
+			<p class="il-lead">"I need to ___ the oven before baking." The AI marked "switch off" as correct. A student wrote "switch on" and was marked wrong. The design was consistent and the content was false.</p>
+			<BeforeAfter
+				before={['Model writes exercise and key', 'Screen repeats its confidence', 'Right answer marked wrong']}
+				after={['Model writes exercise and key', 'A second pass answers blind', 'Only agreeing items stay', 'Teacher is warned']}
+				note="No silent filler anymore: if something could not be checked, the homework says so before the student starts." />
+		</section>
+
+		<section class="blk blk--items">
+			<h2>When an AI asks for access</h2>
+			<div class="blk-text">
+				<p>A school owner can connect Claude to ilevar and ask for "this week's lessons". So I designed the consent screen: permissions in plain words, what it <em>cannot</em> do just as visible, only the owner can approve, and every connection can be revoked.</p>
+			</div>
+			<div class="il-consent">
+				<h3>Connect Claude to your school</h3>
+				<p class="il-consent-label">What this AI will be able to do</p>
+				<ul><li>View the student list</li><li>View lessons</li></ul>
+				<p class="il-consent-no">Cannot create, change or send anything</p>
+				<p class="il-consent-foot">You can revoke access at any time.</p>
+			</div>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>A system AI agents can follow</h2>
+			<p class="il-lead">Agents make building cheap; the system keeps the product from looking cheap. My job moved from drawing every screen to deciding the rules every screen has to follow.</p>
+			<ol class="il-grid il-grid--4">{AGENTS.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+			<figure class="il-screen"><img src={`${P}/ds-system.webp`} width="2400" height="712" loading="lazy" alt="Internal admin screens with their states" /></figure>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>What changed, in numbers</h2>
+			<ul class="il-stats il-stats--ink">{CHANGED.map(([v, l]) => <li><b>{v}</b><span>{l}</span></li>)}</ul>
+			<p class="il-note">Counts from the code and the Figma file, dated in the system document (12 November 2026).</p>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>Still open</h2>
+			<ol class="il-grid il-grid--4">{OPEN.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>Three lessons I take with me</h2>
+			<ol class="il-grid il-grid--3">{LESSONS.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+		</section>
+
+		<section class="blk">
+			<h2>The stack</h2>
+			<div class="blk-text"><p>More than 2,500 commits and 680 merged pull requests since May 2026. I use Claude Code as a pair; the design decisions and the review are mine.</p></div>
+			<ul class="il-tags">{STACK.map((s) => <li>{s}</li>)}</ul>
+		</section>
+
+		<a class="next" href="/cases/toolzz">
+			<span class="case-name">Next: Toolzz, 2022–2025</span>
+			<span class="next-title">Three years. Three products. One learning platform.</span>
+		</a>
+	</div>
+</main>
+<Foot />
+
+<script>
+	/* Videos play only while on screen, and not at all under reduced motion. */
+	const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const io = new IntersectionObserver((entries) => {
+		for (const e of entries) {
+			const v = e.target as HTMLVideoElement;
+			if (e.isIntersecting && !still) v.play().catch(() => {});
+			else v.pause();
+		}
+	}, { threshold: 0.25 });
+	document.querySelectorAll<HTMLVideoElement>('video[data-loop]').forEach((v) => {
+		if (still) { v.removeAttribute('autoplay'); v.controls = true; }
+		io.observe(v);
+	});
+</script>
+
+<style>
+	.il img, .il video { display: block; max-width: 100%; height: auto; }
+	.il-screen { margin: 0; min-width: 0; }
+	.il-screen img, .il-screen video { width: 100%; border-radius: 24px; background: var(--sand); box-shadow: var(--shadow); }
+	.il-screen figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
+	.il-two.il-two--even { align-items: stretch; }
+	.il-two.il-two--mid { align-items: center; }
+	.il-read { display: grid; gap: 0.6rem; min-width: 0; }
+	.il-read ul { display: grid; gap: 0.6rem; }
+	.il-read li { padding: 0.9rem 1.1rem; border-radius: 18px; background: #fff; box-shadow: var(--shadow); font-weight: 600; font-size: 1rem; }
+	.il-ticket :global(.ba-note) { font-family: inherit; font-size: 1rem; font-weight: 600; }
+	.il-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+	.il-lead { max-width: 46em; }
+	.il-two { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--gap); }
+	.il-pains { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+	.il-pains li, .il-tags li { padding: 0.65rem 1.1rem; border-radius: 2rem; background: var(--sand); font-weight: 600; font-size: 1rem; }
+	.il-tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+	.il-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+	.il-grid li, .il-card { display: grid; align-content: start; gap: 0.6rem; padding: clamp(1.25rem, 2vw, 1.75rem); border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
+	.il h3 { font-size: 1.3rem; }
+	.il-quote { font-weight: 700; }
+	.il-grid li img { width: 100%; max-height: 15rem; object-fit: contain; border-radius: 14px; background: var(--sand); }
+
+	.il-loop { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+	.il-loop li { display: grid; align-content: start; gap: 0.35rem; padding: 1.1rem 1.25rem; border-radius: 20px; background: #fff; box-shadow: var(--shadow); animation: il-step 9s var(--snap) calc(var(--d) * 1.5s) infinite; }
+	.il-loop li.ai { background: var(--yellow); }
+	.il-loop b { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.06em; }
+	.il-loop span { line-height: 1.3; }
+	@keyframes il-step { 0%, 24%, 100% { translate: 0; outline: 3px solid transparent; } 6%, 16% { translate: 0 -8px; outline: 3px solid var(--ink); } }
+
+	.il-rules { display: grid; gap: 0.5rem; }
+	.il-rules div { display: grid; gap: 0.25rem 1.5rem; padding: 1rem 1.25rem; border-radius: 20px; background: #fff; box-shadow: var(--shadow); }
+	.il-rules dt { font-weight: 700; }
+
+	.il-ticket { display: grid; gap: 0.9rem; min-width: 0; }
+	.il h3 em { display: inline-block; margin-left: 0.4rem; padding: 0.15rem 0.7rem; border-radius: 1rem; background: var(--sand); font-family: 'Gabarito Variable', sans-serif; font-style: normal; font-size: 0.875rem; font-weight: 700; letter-spacing: 0; vertical-align: middle; }
+	.il h3 em.done { background: var(--ink); color: var(--yellow); }
+	.il-bars { display: grid; gap: 0.5rem; }
+	.il-bars span { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0.9rem; border-radius: 12px; background: linear-gradient(90deg, var(--yellow) calc(var(--w) * 2), var(--sand) 0); font-weight: 600; font-size: 1rem; }
+
+	.il-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--gap); }
+	.il-stats li { display: grid; align-content: start; gap: 0.5rem; padding: 1.25rem; border-radius: 24px; background: var(--butter); }
+	.il-stats b { font-family: var(--display); font-weight: 800; font-stretch: 85%; font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 1; white-space: nowrap; }
+	.il-stats span { font-weight: 600; font-size: 1rem; line-height: 1.3; }
+	.il-stats--ink li { background: var(--ink); color: var(--paper); }
+	.il-stats--ink b { color: var(--yellow); }
+	.il-note { color: var(--muted); font-size: 0.9375rem; }
+
+	.il-chapter { display: grid; justify-items: start; gap: 0.75rem; margin-inline: calc(var(--pad) * -1); padding: clamp(3rem, 7vw, 6rem) var(--pad); background: var(--ink); color: var(--paper); scroll-margin-top: 4rem; }
+	.il-chapter .case-name { color: var(--yellow); }
+	.il-chapter h2 { color: var(--yellow); font-size: clamp(2.5rem, 7vw, 6rem); }
+	.il-chapter p:not(.case-name) { max-width: 34em; }
+
+	.il-states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 0.75rem; }
+	.il-states li, .il-clock li { display: grid; align-content: start; gap: 0.5rem; }
+	.il-states img { width: 100%; border-radius: 16px; box-shadow: var(--shadow); }
+	.il-states span { font-weight: 700; font-size: 0.9375rem; text-align: center; }
+	.il-clock { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+	.il-clock li { padding: 1rem; border-radius: 24px; background: var(--sand); }
+	.il-clock img { width: 100%; border-radius: 14px; }
+	.il-clock b { font-family: var(--display); font-size: 1.5rem; }
+	.il-clock span { font-weight: 600; font-size: 1rem; }
+
+	.il-consent { grid-column: 1 / -1; display: grid; gap: 0.75rem; width: min(100%, 30rem); padding: 1.75rem; border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
+	.il-consent ul { display: grid; gap: 0.4rem; }
+	.il-consent li::before { content: '✓ '; font-weight: 800; }
+	.il-consent-label { font-weight: 700; }
+	.il-consent-no { padding: 0.75rem 1rem; border-radius: 14px; background: var(--butter); font-weight: 700; }
+	.il-consent-foot { color: var(--muted); font-size: 0.9375rem; }
+
+	@media (min-width: 760px) {
+		.il-two, .il-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.il-states { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		.il-clock { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.il-rules div { grid-template-columns: 18rem minmax(0, 1fr); }
+		.il-loop { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	}
+	@media (min-width: 1100px) {
+		.il-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		.il-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+		.il-loop { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+		.il-states { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+		.il-clock { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	}
+	@media (prefers-reduced-motion: reduce) { .il-loop li { animation: none; } }
+</style>

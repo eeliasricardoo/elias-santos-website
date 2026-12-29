@@ -1,0 +1,23 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Streaming from "@/components/site/Streaming.astro";
+import { ProjectStructuredData } from "@/components/seo/ProjectStructuredData";
+import anybody from "@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2?url";
+
+const description = "1,123 users and 923 active users. Subscription streaming for short-form dramas in Brazil, designed and built for a client.";
+---
+
+<Layout title="Streaming Platform | Elias Ricardo" description={description} ogImage="/og/streaming-platform.jpg" bodyClass="er" themeColor="#FFD400">
+	<link slot="head" rel="preload" as="font" type="font/woff2" crossorigin href={anybody} />
+	<ProjectStructuredData
+		name="Streaming Platform"
+		description={description}
+		image="/og/streaming-platform.jpg"
+		url="/portfolio/streaming-platform"
+		technologies={["Product Design", "UX Engineering", "Design System", "React 19"]}
+		category="UX/UI & Product Design Case Study"
+		datePublished="2026-06-17"
+		author="Elias Ricardo"
+	/>
+	<Streaming />
+</Layout>

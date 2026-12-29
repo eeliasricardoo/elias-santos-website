@@ -1,0 +1,103 @@
+---
+/* Streaming home for the client case: the familiar hero-and-rows layout. No logo, no real covers: titles are invented and the art is stock photography (Unsplash licence). */
+interface Props {
+	/** Without the sand stage, for the yellow hero. */
+	bare?: boolean;
+}
+const { bare } = Astro.props;
+/* [title, photo in /cases/stream] */
+const TITLES = [
+	['The Contract Bride', 'bride'],
+	['Second Chance CEO', 'ceo'],
+	['Hidden Heiress', 'heiress'],
+	['Midnight Vow', 'vow'],
+	['His Secret Twin', 'twin'],
+	['After the Divorce', 'divorce'],
+];
+const art = (i: number) => `/cases/stream/${TITLES[i][1]}.webp`;
+---
+
+<div class:list={['sl', 'ns', bare && 'sl--bare']} role="img" aria-label="Mock of the streaming home page on desktop and phone: a featured series with a play button and a row of the week's top titles">
+	<div class="ns-win">
+		<p class="ns-nav"><b>Home</b><span>Series</span><span>Top 10</span><span>My list</span><i></i></p>
+		<div class="ns-hero">
+			<img src={art(0)} alt="" loading="lazy" decoding="async" />
+			<div class="ns-info">
+				<em>Short drama · 62 episodes</em>
+				<strong>The Contract<br />Bride</strong>
+				<span>She signed for one year. He never read the last page.</span>
+				<p><u class="ns-play">▶ Play</u><u>ⓘ More info</u></p>
+			</div>
+		</div>
+		<div class="ns-row">
+			<b>Top 10 this week</b>
+			<div class="ns-posters">
+				{TITLES.slice(1).map(([title], i) => (
+					<div class="ns-poster">
+						<img src={art(i + 1)} alt="" loading="lazy" decoding="async" />
+						<strong>{title}</strong>
+						<i>{i + 1}</i>
+					</div>
+				))}
+			</div>
+		</div>
+	</div>
+	<div class="ns-phone">
+		<div class="ns-hero">
+			<img src={art(2)} alt="" loading="lazy" decoding="async" />
+			<div class="ns-info">
+				<strong>Hidden<br />Heiress</strong>
+				<p><u class="ns-play">▶ Play</u></p>
+			</div>
+		</div>
+		<div class="ns-row">
+			<b>Continue watching</b>
+			<div class="ns-posters">
+				{[3, 4, 5].map((i) => <div class="ns-poster"><img src={art(i)} alt="" loading="lazy" decoding="async" /><s></s></div>)}
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	.ns { position: relative; container-type: inline-size; aspect-ratio: 1760 / 1220; overflow: hidden; border-radius: 24px; background: var(--sand); color: #fff; font-family: var(--font-inter, 'Inter Variable'), system-ui, sans-serif; text-align: left; line-height: 1.2; }
+	p { margin: 0; }
+	u, em, i, s { font-style: normal; text-decoration: none; }
+	img { display: block; width: 100%; height: 100%; object-fit: cover; }
+	.ns-win, .ns-phone { position: absolute; overflow: hidden; background: #0e0e10; box-shadow: 0 2cqw 6cqw -2cqw rgb(10 10 10 / 0.5); }
+	.ns-win { inset: 4cqw 11cqw 0 4cqw; border-radius: 2cqw 2cqw 0 0; }
+	.ns-nav { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; align-items: center; gap: 2.2cqw; padding: 1.6cqw 2.6cqw; font-size: 1.35cqw; }
+	.ns-nav span { opacity: 0.75; }
+	.ns-nav i { width: 2.4cqw; height: 2.4cqw; margin-left: auto; border-radius: 0.5cqw; background: var(--brand); }
+	.ns-hero { position: relative; height: 31cqw; overflow: hidden; background: #1b1b1f; }
+	.ns-hero img { position: absolute; inset: 0; object-position: 70% 30%; }
+	.ns-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(14 14 16 / 0.85), transparent 65%), linear-gradient(0deg, #0e0e10, transparent 45%); }
+	.ns-info { position: absolute; z-index: 1; left: 2.6cqw; bottom: 2.4cqw; display: grid; gap: 1cqw; }
+	.ns-info em { font-size: 1.2cqw; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.85; }
+	.ns-info strong { letter-spacing: -0.025em; font-weight: 800; font-size: 4.3cqw; line-height: 0.95; text-transform: uppercase; }
+	.ns-info span { font-size: 1.4cqw; opacity: 0.9; }
+	.ns-info p { display: flex; gap: 1cqw; margin-top: 0.4cqw; }
+	.ns-info u { padding: 0.8cqw 2cqw; border-radius: 0.7cqw; background: rgb(120 120 128 / 0.55); font-size: 1.4cqw; font-weight: 700; }
+	.ns-info u.ns-play { background: #fff; color: #0e0e10; }
+	.ns-row { padding: 0.8cqw 2.6cqw; }
+	.ns-row > b { display: block; margin-bottom: 1cqw; font-size: 1.5cqw; }
+	.ns-posters { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2cqw; }
+	.ns-poster { position: relative; overflow: hidden; aspect-ratio: 2 / 3; border-radius: 0.8cqw; background: #1b1b1f; }
+	.ns-poster::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / 0.45), transparent 30%, transparent 55%, rgb(0 0 0 / 0.85)); }
+	.ns-poster strong { position: absolute; z-index: 1; inset: auto 0.7cqw 0.8cqw; letter-spacing: -0.025em; font-weight: 800; font-size: 1.15cqw; line-height: 1; text-align: center; text-transform: uppercase; text-shadow: 0 1px 6px rgb(0 0 0 / 0.7); }
+	.ns-poster i { position: absolute; z-index: 1; top: 0.5cqw; left: 0.8cqw; letter-spacing: -0.025em; font-weight: 900; font-size: 2.6cqw; }
+	.ns-phone { z-index: 3; right: 3cqw; bottom: -3cqw; width: 22cqw; height: 45cqw; border: 0.7cqw solid #2b2924; border-radius: 3.4cqw; }
+	.ns-phone .ns-hero { height: 27cqw; }
+	.ns-phone .ns-hero img { object-position: center top; }
+	.ns-phone .ns-hero::after { background: linear-gradient(0deg, #0e0e10, transparent 55%); }
+	.ns-phone .ns-info { left: 0; right: 0; bottom: 0.8cqw; justify-items: center; text-align: center; }
+	.ns-phone .ns-info strong { font-size: 2.8cqw; }
+	.ns-phone .ns-info u { font-size: 1.3cqw; padding: 0.8cqw 3cqw; }
+	.ns-phone .ns-row { padding: 1cqw 1.2cqw; }
+	.ns-phone .ns-row > b { font-size: 1.25cqw; }
+	.ns-phone .ns-posters { grid-template-columns: repeat(3, 1fr); gap: 0.6cqw; }
+	.ns-phone s { position: absolute; z-index: 1; inset: auto 0.4cqw 0.5cqw; height: 0.4cqw; border-radius: 1cqw; background: linear-gradient(90deg, var(--brand) 55%, rgb(255 255 255 / 0.3) 55%); }
+	.sl--bare { overflow: visible; border-radius: 0; background: none; }
+	.sl--bare .ns-win { inset: 0 11cqw 0 0; }
+	.sl--bare .ns-phone { right: 0; }
+</style>

@@ -24,7 +24,7 @@ interface ProjectWireframeProps {
 
 function getProjectKey(title: string): string {
     const t = title.toLowerCase();
-    if (t.includes('stream') || t.includes('drama') || t.includes('netflix')) return 'dramafix';
+    if (t.includes('stream') || t.includes('drama') || t.includes('netflix')) return 'streaming';
     if (t.includes('emailflow') || t.includes('magic-builder') || t.includes('sfmc') || t.includes('flow')) return 'emailflow';
     if (t.includes('ilevar') || t.includes('english')) return 'ilevar';
     if (t.includes('ranking')) return 'ranking';
@@ -92,7 +92,7 @@ export function ProjectWireframe({ title, accent = '#7FB0C4', className = '' }: 
     const shell = `${SHELL} ${className}`;
 
     // 1. Streaming platform — billboard with one primary action, poster row.
-    if (key === 'dramafix') {
+    if (key === 'streaming') {
         return (
             <div className={shell}>
                 <GridOverlay />

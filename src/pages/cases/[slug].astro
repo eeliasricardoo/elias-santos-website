@@ -1,0 +1,16 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import CasePage from "@/components/site/CasePage.astro";
+import { CASES, MAIN_CASE, type CaseStudy } from "@/components/site/content";
+import anybody from "@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2?url";
+
+export function getStaticPaths() {
+	return [...CASES, MAIN_CASE].map((study) => ({ params: { slug: study.slug }, props: { study } }));
+}
+const { study } = Astro.props as { study: CaseStudy };
+---
+
+<Layout title={`${study.name} | Elias Ricardo`} description={`${study.title} ${study.hook}`} bodyClass="er" themeColor="#FFD400">
+	<link slot="head" rel="preload" as="font" type="font/woff2" crossorigin href={anybody} />
+	<CasePage study={study} />
+</Layout>

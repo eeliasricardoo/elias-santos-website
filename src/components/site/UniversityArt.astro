@@ -1,0 +1,62 @@
+---
+/* Small animated scenes for the university case. Without motion each rests on its finished frame. */
+type Kind = 'interview' | 'map' | 'story' | 'rank' | 'lesson';
+const { kind } = Astro.props as { kind: Kind };
+---
+
+<svg class="art" viewBox="0 0 240 150" aria-hidden="true">
+	<rect class="bg" width="240" height="150" rx="14" />
+	{kind === 'interview' && <>
+		<circle class="k" cx="52" cy="66" r="17" /><path class="k" d="M24 132c0-48 56-48 56 0z" />
+		<circle class="y" cx="188" cy="66" r="17" /><path class="y" d="M160 132c0-48 56-48 56 0z" />
+		<g class="pop"><path class="w" d="M66 18h60a10 10 0 0 1 10 10v18a10 10 0 0 1-10 10H84l-12 10v-10h-6a10 10 0 0 1-10-10V28a10 10 0 0 1 10-10z" /><text x="96" y="44">?</text></g>
+		<g class="pop d2"><path class="k" d="M122 66h52a10 10 0 0 1 10 10v16a10 10 0 0 1-10 10h-4v9l-12-9h-36a10 10 0 0 1-10-10V76a10 10 0 0 1 10-10z" transform="translate(-10 10)" /><path class="light" d="M126 90h40M126 101h24" /></g>
+	</>}
+	{kind === 'map' && <>
+		<path class="wire" d="M28 112C60 112 60 40 100 40s36 70 72 70 24-62 46-62" />
+		<circle class="k" cx="28" cy="112" r="9" /><circle class="k" cx="218" cy="48" r="9" />
+		{[[100, 40, 0], [150, 101, 0.6]].map(([x, y, d]) => <g class="breakpoint" style={`--d:${d}s`}><circle class="y" cx={x} cy={y} r="16" /><path class="cross" d={`M${x - 5} ${y - 5}l10 10M${x + 5} ${y - 5}l-10 10`} /></g>)}
+	</>}
+	{kind === 'story' && <>
+		{[[30, 30, -7], [94, 42, 3], [158, 26, 9]].map(([x, y, r], i) => <g class="deal" style={`--d:${i * 0.35}s`}><g transform={`rotate(${r} ${x + 26} ${y + 40})`}><rect class={i === 1 ? 'y' : 'w'} x={x} y={y} width="54" height="78" rx="9" /><path class="ink" d={`M${x + 10} ${y + 18}h34M${x + 10} ${y + 32}h26M${x + 10} ${y + 46}h30`} /></g></g>)}
+	</>}
+	{kind === 'rank' && <>
+		<g class="swap-a"><rect class="y" x="62" y="22" width="152" height="30" rx="9" /><path class="ink" d="M76 37h90" /></g>
+		<g class="swap-b"><rect class="w" x="62" y="60" width="152" height="30" rx="9" /><path class="ink" d="M76 75h70" /></g>
+		<rect class="w" x="62" y="98" width="152" height="30" rx="9" /><path class="ink" d="M76 113h108" />
+		<text x="36" y="44">1</text><text x="36" y="82">2</text><text x="36" y="120">3</text>
+	</>}
+	{kind === 'lesson' && <>
+		<g><path class="hole" d="M22 52h42v42H22zM84 73a23 23 0 1 0 46 0 23 23 0 1 0-46 0zM180 48l27 48h-54z" /></g>
+		<rect class="k fit-a" x="24" y="54" width="38" height="38" rx="5" /><circle class="y edge fit-b" cx="107" cy="73" r="21" /><path class="w edge fit-c" d="M180 53l22 40h-44z" />
+		<path class="ink faint" d="M20 124h200" />
+	</>}
+</svg>
+
+<style>
+	.art { display: block; width: 100%; height: auto; }
+	.art * { transform-box: fill-box; transform-origin: center; }
+	.bg { fill: var(--sand); } .w { fill: #fff; } .s { fill: #e4decd; } .k { fill: var(--ink); } .y { fill: var(--yellow); } .p { fill: var(--paper); }
+	.edge { stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+	text { fill: var(--ink); font-family: var(--display); font-weight: 800; font-size: 20px; }
+	.ink, .tick, .cross { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+	.faint { opacity: 0.2; }
+	.light { fill: none; stroke: var(--paper); stroke-width: 4; stroke-linecap: round; }
+	.wire { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 6 7; stroke-linecap: round; animation: flow 1s linear infinite; }
+	@keyframes flow { to { stroke-dashoffset: -26; } }
+	.pop { animation: pop 4.5s ease infinite both; } .d2 { animation-delay: 0.35s; } .d3 { animation-delay: 0.7s; } .d4 { animation-delay: 1.05s; }
+	@keyframes pop { 0% { opacity: 0; scale: 0.6; } 14%, 86% { opacity: 1; scale: 1; } 96%, 100% { opacity: 0; scale: 0.9; } }
+	.breakpoint { animation: pulse 1.8s ease-in-out var(--d) infinite; }
+	@keyframes pulse { 50% { scale: 1.3; } }
+	.deal { animation: deal 5s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d) infinite both; }
+	@keyframes deal { 0% { opacity: 0; translate: 0 40px; } 18%, 85% { opacity: 1; translate: 0 0; } 95%, 100% { opacity: 0; } }
+	.swap-a { animation: swap-a 5s ease-in-out infinite; }
+	.swap-b { animation: swap-b 5s ease-in-out infinite; }
+	@keyframes swap-a { 0%, 20% { translate: 0 38px; } 40%, 90% { translate: 0 0; } 100% { translate: 0 38px; } }
+	@keyframes swap-b { 0%, 20% { translate: 0 -38px; } 40%, 90% { translate: 0 0; } 100% { translate: 0 -38px; } }
+	.hole { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 5 6; }
+	.fit-a, .fit-b, .fit-c { animation: fit 5s cubic-bezier(0.3, 1.5, 0.5, 1) infinite both; }
+	.fit-b { animation-delay: 0.35s; } .fit-c { animation-delay: 0.7s; }
+	@keyframes fit { 0%, 8% { translate: 0 -46px; rotate: -30deg; } 30%, 86% { translate: 0 0; rotate: 0deg; } 100% { translate: 0 -46px; rotate: -30deg; } }
+	@media (prefers-reduced-motion: reduce) { .art * { animation: none !important; } }
+</style>

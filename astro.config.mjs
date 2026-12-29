@@ -66,12 +66,17 @@ export default defineConfig({
   // Site URL for canonical URLs and SEO (update with your actual domain)
   site: 'https://eeliasricardoo.com',
 
+  // Production uses the 308 in vercel.json; this covers dev and any other host.
+  redirects: {
+    '/portfolio/netflix': '/portfolio/streaming-platform',
+  },
+
   integrations: [react(), sitemap(), fontPreloadIntegration()],
 
   // Enable prefetch for faster navigation
   prefetch: {
     prefetchAll: true,
-    defaultStrategy: 'viewport'
+    defaultStrategy: 'hover'
   },
 
   vite: {
