@@ -65,6 +65,7 @@ const next = all[(all.indexOf(study) + 1) % all.length];
 		<a class="next" href={`/cases/${next.slug}`}>
 			<span class="case-name">Next: {next.name}</span>
 			<span class="next-title">{next.title} {next.hook}</span>
+			<i aria-hidden="true">→</i>
 		</a>
 	</div>
 </main>
