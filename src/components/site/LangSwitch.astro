@@ -1,0 +1,14 @@
+---
+import { LANGS, bare } from '../../i18n/languages';
+
+const path = bare(Astro.url.pathname);
+const current = LANGS.find((l) => l.prefix && Astro.url.pathname.startsWith(l.prefix)) ?? LANGS[0];
+const to = (prefix: string) => (path === '/' ? prefix || '/' : prefix + path);
+---
+
+<details class="lang">
+	<summary aria-label={`Language: ${current.label}`}>{current.code.toUpperCase()}</summary>
+	<ul>
+		{LANGS.map((l) => <li><a href={to(l.prefix)} hreflang={l.html} lang={l.html} data-nolang aria-current={l === current ? 'true' : undefined}>{l.label}</a></li>)}
+	</ul>
+</details>

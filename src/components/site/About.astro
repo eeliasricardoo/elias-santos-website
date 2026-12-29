@@ -84,10 +84,12 @@ const ART = ['product', 'system', 'proto', 'ai'] as const;
 </main>
 <Foot />
 <script>
+	import { t } from '../../i18n/runtime';
+
 	const button = document.querySelector<HTMLButtonElement>('.ab-motion');
 	button?.addEventListener('click', () => {
 		const still = document.getElementById('main-content')!.classList.toggle('ab-still');
 		button.setAttribute('aria-pressed', String(still));
-		button.textContent = still ? 'Play motion' : 'Pause motion';
+		button.textContent = t(still ? 'Play motion' : 'Pause motion');
 	});
 </script>

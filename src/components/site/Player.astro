@@ -41,6 +41,8 @@ const { groups, name } = Astro.props;
 </div>
 
 <script>
+	import { t } from '../../i18n/runtime';
+
 	/* What the cursor clicks on each drawing: the first of these that exists. */
 	const TARGETS = ['[data-hit]', '.pick', '.win > .cta', '.line .cta', '.seg i:nth-child(2)', '.side .on', '.side .gone', '.sw', '.chip', '.row.hi', '.podium .first', '.spark i:last-child', '.badges i:nth-child(2)', '.row', 'strong', '.win'];
 
@@ -111,7 +113,7 @@ const { groups, name } = Astro.props;
 		}
 		const setPlaying = (on: boolean) => {
 			playing = on;
-			pause.textContent = on ? 'Pause' : 'Play';
+			pause.textContent = t(on ? 'Pause' : 'Play');
 		};
 		pl.classList.add('js');
 		setPlaying(playing);

@@ -51,9 +51,18 @@ const STEPS = [
 	.on li { animation: rise 0.6s var(--snap, ease) var(--d) both; }
 	.on i { animation: pop 0.5s cubic-bezier(0.3, 1.8, 0.5, 1) calc(var(--d) + 0.2s) both; }
 	.on path { stroke-dasharray: 100; animation: draw 0.9s ease calc(var(--d) + 0.3s) both; }
-	@keyframes rise { from { opacity: 0.15; translate: 0 1.25rem; } }
+	@keyframes rise { from { opacity: 0.45; translate: 0 1.25rem; } }
 	@keyframes pop { from { scale: 0.3; } }
 	@keyframes draw { from { stroke-dashoffset: 100; } }
+	@media (max-width: 599px) {
+		ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+		li { gap: 0.45rem; padding: 0.9rem; border-radius: 18px; }
+		i { width: 2.5rem; height: 2.5rem; }
+		svg { width: 1.35rem; height: 1.35rem; }
+		h3 { font-size: 1.15rem; }
+		li p { font-size: 0.9375rem; line-height: 1.35; }
+		.on li { animation-delay: calc(var(--d) * 0.3); }
+	}
 	@media (min-width: 1000px) { ol { grid-template-columns: repeat(3, 1fr); } }
 	@media (prefers-reduced-motion: reduce) { .on li, .on i, .on path { animation: none; } }
 </style>

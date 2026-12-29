@@ -65,6 +65,15 @@ const ROWS = [
 		li:not(:last-child)::after, li b::after { content: '→'; padding: 0; }
 	}
 	.ba.on li { animation: ba-in 0.5s var(--snap, ease) var(--d) both; }
-	@keyframes ba-in { from { opacity: 0.15; translate: -12px 0; } }
+	@media (max-width: 999px) {
+		.ba-row { gap: 0.75rem; padding: 1.1rem; }
+		ol { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+		li { flex-direction: row; align-items: center; gap: 0.4rem; }
+		li span:not(.sr-only) { padding: 0.5rem 0.75rem; border-radius: 12px; font-size: 0.9375rem; }
+		li:not(:last-child)::after, li b::after { content: '→'; padding: 0; }
+		li i { width: 2.25rem; height: 2.25rem; font-size: 1.05rem; }
+		.ba.on li { animation-duration: 0.35s; animation-delay: calc(var(--d) * 0.3); }
+	}
+	@keyframes ba-in { from { opacity: 0.4; translate: -12px 0; } }
 	@media (prefers-reduced-motion: reduce) { .ba.on li { animation: none; } }
 </style>

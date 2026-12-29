@@ -4,6 +4,7 @@ import PersonSchema from "@/components/seo/PersonSchema.astro";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { MicrosoftClarity } from "@/components/analytics/MicrosoftClarity";
 import { WebVitalsMonitor } from "@/components/performance/WebVitalsMonitor";
+import { LANGS, bare } from "@/i18n/languages";
 interface Props {
 	title: string;
 	description?: string;
@@ -48,6 +49,9 @@ const absoluteOgImage = new URL(ogImage, activeOrigin).href;
 		<meta name="author" content="Elias Ricardo" />
 		<meta name="theme-color" content={themeColor} />
 		<link rel="canonical" href={canonicalURL} />
+		{bodyClass === "er" && LANGS.map((l) => (
+			<link rel="alternate" hreflang={l.html} href={new URL(l.prefix + (bare(Astro.url.pathname) === "/" ? (l.prefix ? "" : "/") : bare(Astro.url.pathname)), Astro.site)} />
+		))}
 
 		<!-- Open Graph / Facebook -->
 		<meta property="og:type" content="website" />

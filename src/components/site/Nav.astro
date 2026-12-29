@@ -1,11 +1,27 @@
 ---
 import { CALENDLY } from './content';
+import LangSwitch from './LangSwitch.astro';
 ---
 <header class="nav">
-	<a class="nav-name" href="/">Elias Ricardo <span>— Product Designer</span></a>
+	<a class="nav-name" href="/" aria-label="Elias Ricardo — home"><b class="nav-short" aria-hidden="true">ER</b><em>Elias Ricardo</em> <span>— Product Designer</span></a>
 	<nav aria-label="Main">
 		<a href="/#work">Cases</a>
 		<a href="/about" class="nav-about">About</a>
 		<a href={CALENDLY} target="_blank" rel="noopener noreferrer" class="nav-talk">Talk to me</a>
+		<LangSwitch />
 	</nav>
 </header>
+
+<script>
+	import './zoom';
+
+	/* On phones the header leaves while reading down and returns on the way up. */
+	const header = document.querySelector<HTMLElement>('.nav')!;
+	let last = scrollY;
+	addEventListener('scroll', () => {
+		const y = scrollY;
+		if (Math.abs(y - last) < 8) return;
+		header.classList.toggle('nav--away', y > last && y > 120 && !header.querySelector('details[open]'));
+		last = y;
+	}, { passive: true });
+</script>

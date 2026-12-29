@@ -72,6 +72,8 @@ const img = (n: string) => `/cases/stream/${n}.webp`;
 </div>
 
 <script>
+	import { t } from '../../i18n/runtime';
+
 	/* The title screen shows itself: tap on play, loading, then the episode. A click takes over. */
 	/* The running episode: plays while on screen, muted and looping, with its own pause. */
 	document.querySelectorAll<HTMLElement>('.sp-playing').forEach((phone) => {
@@ -84,7 +86,7 @@ const img = (n: string) => `/cases/stream/${n}.webp`;
 			if (wanted && visible) video.play().catch(() => {});
 			else video.pause();
 			toggle.textContent = wanted ? '❚❚' : '▶';
-			toggle.setAttribute('aria-label', wanted ? 'Pause the episode' : 'Play the episode');
+			toggle.setAttribute('aria-label', t(wanted ? 'Pause the episode' : 'Play the episode'));
 		};
 		video.addEventListener('timeupdate', () => {
 			bar.style.width = `${(video.currentTime / video.duration) * 100}%`;
@@ -135,7 +137,7 @@ const img = (n: string) => `/cases/stream/${n}.webp`;
 		video.addEventListener('timeupdate', () => {
 			const at = video.duration ? video.currentTime / video.duration : 0;
 			bar.style.width = `${at * 100}%`;
-			cc.textContent = LINES[Math.min(LINES.length - 1, Math.floor(at * LINES.length))];
+			cc.textContent = t(LINES[Math.min(LINES.length - 1, Math.floor(at * LINES.length))]);
 		});
 		video.addEventListener('ended', () => {
 			reset();
