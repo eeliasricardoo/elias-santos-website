@@ -6,7 +6,7 @@ import { CaseStudySection, AnimatedContainer, MetricsGrid, type MetricItem } fro
 const metrics: MetricItem[] = [
   { value: '+40%', label: 'Engagement' },
   { value: '+12,000', label: 'Users' },
-  { value: '18', label: 'Institutions' },
+  { value: '300+', label: 'Institutions' },
 ];
 
 export default function RankingIntroduction() {

@@ -10,7 +10,7 @@ metrics:
     label: "Engagement"
   - value: "+12,000"
     label: "Users"
-  - value: "18"
+  - value: "300+"
     label: "Institutions"
 tags: ["Gamification", "SSR", "Caching"]
 cardDescription: "Gamification engine with weekly leaderboards, badges, and dynamic scoring."
