@@ -419,9 +419,13 @@ body.er {
 .personas img { display: block; width: 100%; height: auto; border-radius: 16px; }
 
 /* Main calls to action: big, yellow, with an arrow. */
-.btn--cta { display: inline-flex; align-items: center; gap: 0.9rem; padding: 0.55rem 0.6rem 0.55rem 1.75rem; background: var(--yellow); color: var(--ink); font-size: 1.15rem; box-shadow: 0 10px 24px -10px rgb(214 170 0 / 0.9); }
-.btn--cta:hover { background: #ffe25c; }
-.btn--cta i { display: grid; place-content: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--ink); color: var(--yellow); font-style: normal; transition: translate 200ms var(--snap); }
+.btn--cta { display: inline-flex; align-items: center; gap: 1.1rem; min-height: 64px; padding: 0.6rem 0.65rem 0.6rem 2rem; border-radius: 40px; background: var(--ink); color: #fff; font-size: 1.2rem; font-weight: 700; box-shadow: 0 14px 30px -12px rgb(10 10 10 / 0.6); }
+.btn--cta:hover { background: #2b2924; }
+.btn--cta i { display: grid; place-content: center; width: 2.9rem; height: 2.9rem; border-radius: 50%; background: var(--yellow); color: var(--ink); font-size: 1.3rem; font-style: normal; transition: translate 200ms var(--snap); }
+/* On the black card the button flips to yellow, so it stays the loudest thing there. */
+.case--main .btn--cta { background: var(--yellow); color: var(--ink); }
+.case--main .btn--cta:hover { background: #ffe25c; }
+.case--main .btn--cta i { background: var(--ink); color: var(--yellow); }
 .btn--cta:hover i { translate: 4px 0; }
 
 /* Who owns the work: Toolzz's mark, large. */
@@ -429,9 +433,6 @@ body.er {
 .tz-banner .toolzz { flex: none; width: clamp(11rem, 20vw, 17rem); }
 .tz-banner p { flex: 1 1 22rem; max-width: 46em; font-size: 1.1rem; }
 .tz-banner b { display: block; color: var(--yellow); font-size: 1.35em; }
-.by-toolzz { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; margin-bottom: 0.9rem; padding: 0.55rem 1.1rem; border-radius: 2rem; background: var(--ink); color: var(--paper); font-size: 0.9375rem; font-weight: 600; }
-.by-toolzz .toolzz { width: 5rem; }
-.case .by-toolzz + .case-name { display: block; }
 .by-own { display: inline-block; margin-bottom: 0.9rem; padding: 0.55rem 1.1rem; border-radius: 2rem; background: var(--yellow); color: var(--ink); font-size: 0.9375rem; font-weight: 700; }
 .case .by-own + .case-name { display: block; }
 .states img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; opacity: 0.35; }
@@ -496,3 +497,32 @@ body.er { --brand: #d7263d; }
 
 .top-lead { display: block; margin-top: 0.75rem; font-size: 0.8em; font-weight: 500; }
 .case-lead { max-width: 34em; margin-top: 0.75rem; font-size: 1.1rem; }
+
+/* ——— Language switcher ——— */
+.nav-name em { font-style: normal; }
+.nav-short { display: none; }
+.lang { position: relative; margin: 4px 4px 4px 0; }
+.lang summary { display: grid; place-items: center; min-width: 2.75rem; min-height: 36px; border-radius: 18px; box-shadow: inset 0 0 0 1.5px rgb(250 247 239 / 0.35); font-size: 0.875rem; font-weight: 700; list-style: none; cursor: pointer; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang ul { position: absolute; top: calc(100% + 10px); right: 0; margin: 0; padding: 0.35rem; list-style: none; border-radius: 20px; background: var(--ink); box-shadow: var(--shadow); }
+.nav .lang a { display: flex; width: 9rem; white-space: nowrap; }
+.nav .lang a[aria-current] { background: var(--yellow); color: var(--ink); }
+@media (max-width: 520px) {
+	.nav-short { display: inline; }
+	.nav-name em { display: none; }
+}
+
+/* Accents on capitals (É, Õ, Ñ) need room between the poster lines. */
+html:not([lang="en"]):has(body.er) .ex { gap: clamp(13px, 2.1vh, 24px); }
+
+/* ——— Phones: header out of the way, screens open large on tap ——— */
+.nav { transition: translate 240ms var(--snap); }
+@media (max-width: 759px) {
+	.nav.nav--away:not(:focus-within) { translate: 0 -110%; }
+	img[data-zoom] { cursor: zoom-in; }
+}
+.zoom { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; background: rgb(10 10 10 / 0.96); }
+.zoom-scroll { display: flex; width: 100%; height: 100%; overflow: auto; overscroll-behavior: contain; }
+.zoom img { flex: none; margin: auto; width: 250%; max-width: none; height: auto; }
+.zoom img.is-tall { width: 100%; }
+.zoom button { position: fixed; top: 0.75rem; right: 0.75rem; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--yellow); color: var(--ink); font-size: 1.5rem; font-weight: 700; }

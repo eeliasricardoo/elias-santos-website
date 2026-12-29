@@ -242,7 +242,7 @@ if (!still.matches) {
 		const t0 = performance.now();
 		const tick = (now: number) => {
 			const p = clamp((now - t0) / 1100);
-			ink.textContent = p === 1 ? text : prefix + Math.round(end * (from + (1 - from) * (1 - (1 - p) ** 4))).toLocaleString('en-US');
+			ink.textContent = p === 1 ? text : prefix + Math.round(end * (from + (1 - from) * (1 - (1 - p) ** 4))).toLocaleString(document.documentElement.lang);
 			if (p < 1) requestAnimationFrame(tick);
 		};
 		requestAnimationFrame(tick);
