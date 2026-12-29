@@ -1,0 +1,10 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import OpsCase from "@/components/site/OpsCase.astro";
+import anybody from "@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2?url";
+---
+
+<Layout title="Field operations | Elias Ricardo" description="From spreadsheets to one platform: UX, UI and front end for the operations platform of a US landscaping company." ogImage="/og/cases/field-operations.jpg" bodyClass="er" themeColor="#FFD400">
+	<link slot="head" rel="preload" as="font" type="font/woff2" crossorigin href={anybody} />
+	<OpsCase />
+</Layout>

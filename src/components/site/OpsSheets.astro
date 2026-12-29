@@ -1,0 +1,73 @@
+---
+/* The "before": an illustration of an old form and spreadsheets that disagree. Not a real file from the client. */
+const CREW = [
+	['', 'A', 'B', 'C', 'D'],
+	['1', 'CREW', 'MON', 'TUE', 'WED'],
+	['2', 'crew 1', 'Oak Ct', 'Riverside??', ''],
+	['3', 'crew 2', 'school', 'school', 'ask office'],
+	['4', 'crew1', 'Riverside', '#REF!', 'Oak Ct'],
+	['5', 'crew 3', '', 'no truck', 'no truck'],
+];
+const COST = [
+	['', 'A', 'B', 'C'],
+	['1', 'job', 'price', 'cost'],
+	['2', 'Riverside', '2,400', '#N/A'],
+	['3', 'RIVERSIDE', '2,150', '1,310'],
+	['4', 'Oak Ct', 'see email', '980'],
+];
+const mark = (v: string) => (/^#/.test(v) ? 'err' : /\?|ask|no truck|email/.test(v) ? 'warn' : undefined);
+---
+
+<div class="sh" role="img" aria-label="Illustration of the old way: a dated form and overlapping spreadsheets with repeated names, missing values and errors">
+	<div class="sh-stage">
+		<div class="sh-win sh-old">
+			<p class="sh-title"><b>Job entry</b><span>_ □ ×</span></p>
+			<div class="sh-form">
+				{['Job no.', 'Site code', 'Crew ID', 'Truck no.', 'Hrs', 'Code 2'].map((l, i) => <p><span>{l}</span><i>{['004417', 'RVS-02', '1', '', '', '???'][i]}</i></p>)}
+				<p class="sh-btns"><u>OK</u><u>Apply</u><u>Close</u></p>
+			</div>
+		</div>
+		{[['schedule_FINAL_v7.xlsx', CREW, 'a'], ['costs (2) OLD.xlsx', COST, 'b']].map(([name, rows, k]) => (
+			<div class={`sh-win sh-${k}`}>
+				<p class="sh-title sh-title--x"><b>{name}</b><span>_ □ ×</span></p>
+				<table>
+					{(rows as string[][]).map((r, y) => <tr>{r.map((v, x) => <td class:list={[(x === 0 || y === 0) && 'hd', mark(v)]}>{v}</td>)}</tr>)}
+				</table>
+			</div>
+		))}
+		<p class="sh-note">Which one is right?</p>
+	</div>
+</div>
+
+<style>
+	.sh { container-type: inline-size; border-radius: var(--r2); background: #d3cfc3; color: #222; font-family: Arial, Helvetica, sans-serif; line-height: 1.25; overflow: hidden; }
+	:where(.sh) :where(p) { margin: 0; }
+	.sh-stage { position: relative; height: 47cqw; font-size: clamp(0.6875rem, 1.5cqw, 1.3rem); }
+	.sh-win { position: absolute; background: #ececec; border: 1px solid #8d8d8d; box-shadow: 0.35em 0.35em 0 rgb(0 0 0 / 0.16); }
+	.sh-title { display: flex; justify-content: space-between; gap: 2em; padding: 0.4em 0.7em; background: #3c5a8c; color: #fff; }
+	.sh-title--x { background: #2e6b45; }
+	.sh-old { left: 4%; top: 9%; width: 33em; }
+	.sh-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7em 1.2em; padding: 1.2em; }
+	.sh-form p { display: grid; grid-template-columns: 5em 1fr; align-items: center; gap: 0.5em; }
+	.sh-form i { min-height: 1.9em; padding: 0.3em 0.5em; border: 2px inset #cfcfcf; background: #fff; font-style: normal; }
+	.sh-form .sh-btns { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
+	.sh-btns u { padding: 0.35em 1.1em; border: 2px outset #f4f4f4; background: #dedede; text-decoration: none; }
+	.sh-a { right: 4%; top: 17%; rotate: 0.6deg; }
+	.sh-b { left: 25%; bottom: 7%; rotate: -1.2deg; }
+	table { border-collapse: collapse; background: #fff; }
+	td { height: 2.1em; min-width: 6.6em; padding: 0.3em 0.6em; border: 1px solid #c4c4c4; white-space: nowrap; }
+	td:first-child { min-width: 2em; text-align: center; }
+	.hd { background: #e3e3e3; color: #555; }
+	.err { background: #f4b6b0; color: #8c1408; font-weight: 700; }
+	.warn { background: #fff27a; }
+	.sh-note { position: absolute; right: 9%; bottom: 12%; padding: 0.5em 0.9em; background: #fff27a; font-size: 1.5em; font-weight: 700; rotate: -3deg; box-shadow: 0.2em 0.2em 0 rgb(0 0 0 / 0.14); }
+	@container (max-width: 620px) {
+		.sh-stage { height: 31rem; font-size: 0.75rem; }
+		.sh-old { left: 1rem; top: 1rem; width: 19.5rem; max-width: calc(100% - 2rem); }
+		.sh-form p { grid-template-columns: 4.6em 1fr; }
+		.sh-a { top: 11.75rem; right: auto; left: 0.6rem; }
+		.sh-b { left: auto; right: 0.6rem; bottom: 3.5rem; }
+		.sh-note { right: auto; left: 1rem; bottom: 1rem; }
+		td { min-width: 5em; }
+	}
+</style>

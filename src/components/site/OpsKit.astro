@@ -1,0 +1,37 @@
+---
+/* A small sheet of the shared parts. Recreated. */
+const CHIPS: [string, string][] = [['Scheduled', 'soon'], ['On the way', 'way'], ['In progress', 'now'], ['Done', 'done'], ['Needs attention', 'alert']];
+---
+
+<div class="kt" role="img" aria-label="Recreated component sheet: job status labels, a job card, and the same button in office and field sizes">
+	<div><small>One color, one meaning</small><p class="kt-chips">{CHIPS.map(([t, c]) => <em class={c}>{t}</em>)}</p></div>
+	<div><small>One job card, everywhere</small>
+		<p class="kt-job"><span><b>Riverside Offices</b><i>Crew 1 · Truck 12</i></span><em class="now">In progress</em></p>
+		<p class="kt-job"><span><b>Lake Homes</b><i>Crew 3 · No truck</i></span><em class="alert">Needs attention</em></p>
+	</div>
+	<div><small>One button, two sizes</small><p class="kt-btns"><u>Save</u><u class="big">Finish job</u></p><p class="kt-lab"><span>Office, with a mouse</span><span>Field, with a thumb</span></p></div>
+</div>
+
+<style>
+	.kt { --g: #17694a; display: grid; gap: var(--gap); color: #1c1d21; font-family: var(--font-inter, 'Inter Variable'), system-ui, sans-serif; font-size: 0.9375rem; line-height: 1.3; }
+	.kt p { margin: 0; }
+	.kt :is(em, i, u) { font-style: normal; text-decoration: none; }
+	.kt > div { display: grid; align-content: start; gap: 1rem; min-width: 0; padding: var(--tile); border-radius: var(--r2); background: #fff; box-shadow: var(--shadow); }
+	.kt small { color: #66676d; font-size: var(--t-small); font-weight: 600; }
+	.kt-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+	.kt em { flex: none; padding: 0.35rem 0.85rem; border-radius: 2rem; font-weight: 600; white-space: nowrap; }
+	.now { background: #e2f0e9; color: var(--g); }
+	.way { background: #e4ecfb; color: #2350b0; }
+	.soon { background: #f0f0f2; color: #55565c; }
+	.done { background: #1c1d21; color: #fff; }
+	.alert { background: #fbe4e1; color: #b3261e; }
+	.kt-job { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.85rem 1rem; border-radius: 14px; box-shadow: inset 0 0 0 1px #e3e3e6; }
+	.kt-job span { display: grid; }
+	.kt-job b { font-weight: 650; }
+	.kt-job i { color: #66676d; }
+	.kt-btns { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem; }
+	.kt-btns u { padding: 0.55rem 1.1rem; border-radius: 10px; background: var(--g); color: #fff; font-weight: 650; text-align: center; }
+	.kt-btns .big { padding: 1.6rem 1rem; border-radius: 20px; font-size: 1.4rem; }
+	.kt-lab { display: flex; justify-content: space-between; gap: 1rem; color: #66676d; font-size: 0.875rem; }
+	@media (min-width: 1000px) { .kt { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

@@ -1,0 +1,78 @@
+---
+/* The office schedule. A job without a truck is moved to a crew that has one. Recreated, invented data. */
+type Job = [place: string, start: number, span: number, state: 'done' | 'now' | 'soon' | 'move'];
+const HOURS = ['7 AM', '8', '9', '10', '11', '12 PM', '1 PM', '2 PM'];
+const CREWS: [string, string, Job[]][] = [
+	['Crew 1', '4 people', [['Hillcrest School', 1, 3, 'done'], ['Riverside Offices', 4, 3, 'now'], ['Mill Street', 7, 2, 'soon']]],
+	['Crew 2', '3 people', [['Oak Court', 1, 4, 'done'], ['Garden Plaza', 5, 4, 'now']]],
+	['Crew 3', '5 people', [['Medical Park', 1, 5, 'now'], ['Lake Homes', 6, 3, 'move']]],
+	['Crew 4', '2 people', [['North Station', 1, 2, 'done'], ['Union Square', 3, 3, 'now']]],
+];
+const STATE = { done: 'Done', now: 'In progress', soon: 'Scheduled' };
+---
+
+<div class="bd" role="img" aria-label="Recreated screen: a day schedule with four crews. A job that has no truck is moved from Crew 3 to Crew 4, which has one.">
+	<div class="bd-win">
+		<div class="bd-bar"><p><b>Schedule</b><span>Tuesday</span></p><ul><li>Day</li><li>Week</li><li>Month</li></ul></div>
+		<div class="bd-scroll">
+			<div class="bd-row bd-hd"><i></i>{HOURS.map((h) => <span>{h}</span>)}</div>
+			{CREWS.map(([crew, size, jobs]) => (
+				<div class="bd-row">
+					<p><b>{crew}</b><span>{size}</span></p>
+					{jobs.map(([place, start, span, s]) => (
+						<div class={`bd-job ${s}`} style={`grid-column:${start + 1} / span ${span}`}>
+							<b>{place}</b><span>{s === 'move' ? <><em class="was">Needs a truck</em><em class="is">Truck 09</em></> : STATE[s]}</span>
+						</div>
+					))}
+				</div>
+			))}
+		</div>
+	</div>
+</div>
+
+<style>
+	.bd { --g: #17694a; --grey: #66676d; container-type: inline-size; border-radius: var(--r2); background: var(--sand); color: #1c1d21; font-family: var(--font-inter, 'Inter Variable'), system-ui, sans-serif; line-height: 1.3; }
+	.bd :is(p, ul) { margin: 0; padding: 0; list-style: none; }
+	.bd em { font-style: normal; }
+	.bd b { font-weight: 650; }
+	.bd-win { margin: 0 4cqw; overflow: hidden; border-radius: 1.2em; background: #fff; box-shadow: var(--shadow); font-size: clamp(0.75rem, 1.25cqw, 1.05rem); }
+	.bd { padding-block: clamp(1rem, 4vw, 3.5rem); }
+	.bd-bar { display: flex; align-items: center; justify-content: space-between; padding: 1.1em 1.4em; border-bottom: 1px solid #e8e8ea; }
+	.bd-bar p { display: flex; align-items: baseline; gap: 0.5em; }
+	.bd-bar b { font-size: 1.5em; letter-spacing: -0.02em; }
+	.bd-bar span, .bd-hd, .bd-row p span { color: var(--grey); }
+	.bd-bar ul { display: flex; gap: 0.2em; }
+	.bd-bar li { padding: 0.4em 0.9em; border-radius: 2em; color: var(--grey); font-weight: 600; }
+	.bd-bar li:first-child { background: #1c1d21; color: #fff; }
+	.bd-scroll { padding: 0 1.4em 1em; }
+	.bd-row { display: grid; grid-template-columns: 6.5em repeat(8, minmax(0, 1fr)); gap: 0.4em; align-items: center; height: 5em; border-top: 1px solid #e8e8ea; }
+	.bd-hd { height: 2.8em; border: 0; font-size: 0.92em; }
+	.bd-row p { display: grid; }
+	.bd-job { display: grid; gap: 0.1em; min-width: 0; padding: 0.7em 0.9em; border-radius: 0.8em; background: #f3f3f5; }
+	.bd-job b, .bd-job span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.bd-job span { display: grid; color: var(--grey); font-size: 0.93em; }
+	.bd-job.now { background: #e2f0e9; }
+	.bd-job.now span { color: var(--g); }
+	.bd-job em { grid-area: 1 / 1; font-weight: 600; }
+	.bd-job.move { position: relative; z-index: 1; background: var(--g); color: #fff; translate: 0 5em; }
+	.bd-job.move span { color: #fff; }
+	.was { opacity: 0; }
+	@container (max-width: 620px) {
+		.bd-win { margin: 0 0.9rem; }
+		.bd-hd, .bd-bar li:not(:first-child) { display: none; }
+		.bd-row { grid-template-columns: 4em repeat(2, minmax(0, 1fr)); }
+		.bd-row .bd-job { grid-column: auto !important; padding: 0.6em 0.7em; }
+		.bd-row .bd-job:nth-of-type(n + 3) { display: none; }
+		.bd-row p span { display: none; }
+		.bd-row:last-child .bd-job:first-of-type { display: none; }
+		.bd-scroll { padding: 0 1em 0.5em; }
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.bd-job.move { animation: bd-move 8s cubic-bezier(0.6, 0, 0.2, 1) infinite both; }
+		.was { animation: bd-out 8s infinite both; }
+		.is { animation: bd-in 8s infinite both; }
+	}
+	@keyframes bd-move { 0%, 22% { translate: 0 0; scale: 1; background: #fdf0d5; color: #1c1d21; box-shadow: none; } 28% { translate: 0 0; scale: 1.05; background: #fdf0d5; color: #1c1d21; box-shadow: 0 1em 2em -0.6em rgb(10 10 10 / 0.4); } 42% { translate: 0 5em; scale: 1.05; background: var(--g); color: #fff; box-shadow: 0 1em 2em -0.6em rgb(10 10 10 / 0.4); } 48%, 92% { translate: 0 5em; scale: 1; background: var(--g); color: #fff; box-shadow: none; } 100% { translate: 0 0; scale: 1; background: #fdf0d5; color: #1c1d21; } }
+	@keyframes bd-out { 0%, 34% { opacity: 1; color: #8a5300; } 39%, 94% { opacity: 0; } 100% { opacity: 1; color: #8a5300; } }
+	@keyframes bd-in { 0%, 34% { opacity: 0; } 39%, 93% { opacity: 1; } 97%, 100% { opacity: 0; } }
+</style>

@@ -1,0 +1,47 @@
+---
+/* Why the business is hard to run: seven services, each on its own calendar. Illustrative rhythms for the US South, not client data. */
+const M = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+/* 0 quiet, 1 some work, 2 peak */
+const ROWS: [string, string, string, string][] = [
+	['Maintenance', 'Every week, all year', '112222222211', 'push'],
+	['Turf care', 'Follows the weather', '012221112210', 'lawn'],
+	['Irrigation', 'Urgent when it breaks', '001122222100', 'water'],
+	['Seasonal color', 'All sites at once', '002200000220', 'flowers'],
+	['Enhancements', 'One quote at a time', '111221111221', 'prune'],
+	['Construction', 'Weeks on one site', '112222222221', 'crew'],
+	['Landscape design', 'Months before the work', '221100112210', 'design'],
+];
+---
+
+<div class="rh" role="img" aria-label="A year calendar with seven landscaping services. Each one is busy in different months, from weekly maintenance to seasonal planting.">
+	<p class="rh-row rh-hd"><span></span>{M.map((m) => <i>{m}</i>)}</p>
+	{ROWS.map(([name, why, year, photo], r) => (
+		<p class="rh-row"><span><img src={`/cases/ops/s-${photo}.webp`} alt="" width="168" height="168" loading="lazy" decoding="async" /><b>{name}</b><small>{why}</small></span>{[...year].map((v, c) => <i class={`v${v}`} style={`--d:${c * 0.05 + r * 0.03}s`}></i>)}</p>
+	))}
+</div>
+
+<style>
+	.rh { display: grid; gap: 0.5rem; padding: var(--card); border-radius: var(--round); background: #fff; box-shadow: var(--shadow); }
+	.rh p { margin: 0; }
+	.rh img { width: 2.75rem; height: 2.75rem; border-radius: 0.8rem; object-fit: cover; }
+	.rh i { font-style: normal; }
+	.rh-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.35rem; align-items: center; }
+	.rh-row > span { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.7rem; margin-top: 0.4rem; }
+	.rh-row small { color: var(--muted); font-size: var(--t-small); }
+	.rh-row i { height: 1.6rem; border-radius: 8px; }
+	.rh-hd i { height: auto; color: var(--muted); font-size: var(--t-small); font-weight: 600; text-align: center; }
+	.rh-hd > span { display: none; }
+	.v0 { background: var(--sand); }
+	.v1 { background: #ffe88a; }
+	.v2 { background: var(--ink); }
+	@media (min-width: 900px) {
+		.rh-row { grid-template-columns: 18.5rem repeat(12, minmax(0, 1fr)); }
+		.rh-row > span { grid-column: auto; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 0.9rem; margin: 0; line-height: 1.25; }
+		.rh-row img { grid-row: 1 / 3; width: 3.5rem; height: 3.5rem; }
+		.rh-row b { align-self: end; }
+		.rh-row small { align-self: start; }
+		.rh-hd > span { display: block; }
+		.rh-row i { height: 2.6rem; }
+		.rh-hd i { height: auto; }
+	}
+</style>
