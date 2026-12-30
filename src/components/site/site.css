@@ -33,7 +33,9 @@ html:has(body.er) {
 	--r3: 16px;
 	--cols: minmax(0, 5fr) minmax(0, 7fr);
 	--shadow: 0 1px 2px rgb(10 10 10 / 0.04), 0 12px 40px -12px rgb(10 10 10 / 0.12);
-	--pad: clamp(1rem, 3.6vw, 3.75rem);
+	/* Past 1680px the side margins grow, so text and screens stop stretching. */
+	--pad: max(clamp(1rem, 3.6vw, 3.75rem), (100vw - 97.5rem) / 2);
+	--sheet-top: clamp(1rem, 3.6vw, 3.75rem);
 	--round: clamp(1.5rem, 2.4vw, 2rem);
 	--gap: clamp(1rem, 1.7vw, 1.5rem);
 	--display: 'Anybody Variable', 'Arial Black', sans-serif;
@@ -150,7 +152,21 @@ body.er {
 .hero-text { display: grid; gap: 1rem; margin-top: 1.25rem; }
 .badge { font-size: var(--t-small); font-weight: 600; }
 .badge b { display: inline-block; margin-right: 0.35rem; padding: 0.1rem 0.7rem; border-radius: 1rem; background: var(--ink); color: var(--yellow); }
+.hero-lead { max-width: 24em; font-size: var(--t-lead); font-weight: 500; line-height: 1.3; text-wrap: balance; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+@media (max-width: 599px) {
+	.badge { font-size: 0.875rem; text-wrap: balance; }
+	.badge b { display: block; width: fit-content; margin: 0 0 0.4rem; }
+	.hero-cta { gap: 0.6rem; }
+	.hero-cta .btn { flex: 1 1 auto; padding-inline: 1rem; white-space: nowrap; }
+}
+/* Tablets: text on the left, portrait on the right, under the headline. */
+@media (min-width: 600px) and (max-width: 899px) {
+	.hero-text { align-content: center; min-height: 23rem; max-width: 50%; padding-bottom: 1.5rem; }
+	.badge { text-wrap: balance; }
+	.hero-text .badge b { display: block; width: fit-content; margin: 0 0 0.4rem; }
+	.hero .hero-face { position: absolute; right: calc(var(--pad) * -0.5); bottom: 0; width: min(54vw, 25rem); margin: 0; }
+}
 .hero-face { display: block; width: min(78%, 26rem); height: auto; margin: -1.5rem auto calc(var(--round) * -1); }
 @media (min-width: 900px) {
 	.hero { grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); column-gap: 2rem; height: 100svh; min-height: 640px; }
@@ -159,21 +175,25 @@ body.er {
 	.hero-text { max-width: 46rem; }
 	.hero-face { position: absolute; right: calc(var(--pad) * -0.6); bottom: 0; width: min(48vw, 92svh); margin: 0; }
 }
+/* Upright tablets: a full-height hero would stretch the letters too far. */
+@media (min-width: 900px) and (max-aspect-ratio: 1/1) { .hero { height: min(100svh, 56rem); } }
+/* Very wide screens: the portrait stays near the text column. */
+@media (min-width: 1680px) { .hero-face { right: calc(var(--pad) - 6rem); width: min(54rem, 92svh); } }
 
 /* ——— Off-white sheet that slides over the yellow ——— */
-.sheet { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--section); margin-top: calc(var(--round) * -1); padding: var(--pad) var(--pad) calc(var(--section) + var(--round)); border-radius: var(--round) var(--round) 0 0; background: var(--paper); }
+.sheet { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--section); margin-top: calc(var(--round) * -1); padding: var(--sheet-top) var(--pad) calc(var(--section) + var(--round)); border-radius: var(--round) var(--round) 0 0; background: var(--paper); }
 
 /* ——— Numbers ——— */
 .nums { padding: var(--card); border-radius: var(--round); background: var(--ink); color: var(--paper); box-shadow: var(--shadow); }
-.nums dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.25rem; }
+.nums dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
 .nums dl > div { display: grid; grid-template-rows: auto 1fr auto; align-content: start; gap: 0.5rem; }
-.num-value { order: -1; color: var(--yellow); font-family: var(--display); font-weight: 800; font-stretch: 85%; font-size: clamp(2.35rem, 5.2vw, 5rem); line-height: 1; white-space: nowrap; }
+.num-value { order: -1; color: var(--yellow); font-family: var(--display); font-weight: 800; font-stretch: 85%; font-size: clamp(1.9rem, 1rem + 5vw, 3.25rem); line-height: 1; white-space: nowrap; }
 .nums dt { max-width: 18ch; font-weight: 600; line-height: 1.25; }
 .num-source { color: var(--on-ink); font-size: var(--t-small); line-height: 1.35; }
 .num-source a { position: relative; display: inline-block; text-decoration: underline; text-underline-offset: 0.25em; }
 .num-source a:hover { color: var(--yellow); }
 .num-source a::after { content: ''; position: absolute; inset: -0.75rem; }
-@media (min-width: 900px) { .nums dl { grid-template-columns: repeat(4, auto); justify-content: space-between; } }
+@media (min-width: 900px) { .num-value { font-size: clamp(2.35rem, 5.2vw, 5rem); } .nums dl { grid-template-columns: repeat(4, auto); justify-content: space-between; } }
 .nums--3 dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* ——— Marquee ——— */
