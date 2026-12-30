@@ -1,7 +1,6 @@
 ---
 /* One case in the list: title, the cover screen, and the button to read it. Used on the home page and on /cases. */
 import Shot from './Shot.astro';
-import Video from './Video.astro';
 import type { CaseStudy } from './content';
 
 interface Props { c: CaseStudy }
@@ -19,14 +18,5 @@ const { c } = Astro.props;
 	<div class="case-view case-view--solo">
 		<Shot shot={c.shots[0]} />
 	</div>
-	{c.video && (
-		<div class="case-view case-view--video">
-			<Video video={c.video} />
-			<div class="aside">
-				<p>Couriers don't sit at desks. They learn on a phone, in short breaks.</p>
-				<p>Decola runs on Toolzz's learning platform. I was part of the design team behind it from 2022 to 2025.</p>
-			</div>
-		</div>
-	)}
 	<a class="btn btn--cta" href={`/cases/${c.slug}`}>Read the case<span class="sr-only">: {c.name}</span><i aria-hidden="true">→</i></a>
 </article>

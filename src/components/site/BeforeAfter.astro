@@ -74,6 +74,8 @@ const ROWS = [
 		li i { width: 2.25rem; height: 2.25rem; font-size: 1.05rem; }
 		.ba.on li { animation-duration: 0.35s; animation-delay: calc(var(--d) * 0.3); }
 	}
+	/* On phones the steps stack, so arrows at the end of a line would point at nothing. */
+	@media (max-width: 599px) { li:not(:last-child)::after, li b { display: none; } }
 	@keyframes ba-in { from { opacity: 0.4; translate: -12px 0; } }
 	@media (prefers-reduced-motion: reduce) { .ba.on li { animation: none; } }
 </style>

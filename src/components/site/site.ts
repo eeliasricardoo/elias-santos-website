@@ -9,6 +9,8 @@ interface Line {
 	ink: HTMLElement;
 	/** Text width at 100px for each stop of the width axis. */
 	widths: number[];
+	/** How far an accent (Õ, Ñ) rises above the caps, as a share of the cap height. */
+	over: number;
 }
 
 class Elastic {
@@ -65,12 +67,16 @@ class Elastic {
 				ink.style.fontStretch = `${s}%`;
 				return ink.offsetWidth;
 			});
-			return { el, ink, widths };
+			return { el, ink, widths, over: 0 };
 		});
 		const g = document.createElement('canvas').getContext('2d')!;
 		g.font = '800 100px "Anybody Variable"';
 		const m = g.measureText('H');
 		this.cap = m.actualBoundingBoxAscent / 100 || 0.7;
+		this.lines.forEach((l, i) => {
+			const over = g.measureText(l.ink.textContent!.toUpperCase()).actualBoundingBoxAscent / 100 / this.cap - 1;
+			l.over = i && over > 0.05 ? over : 0;
+		});
 		this.drop = (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 200;
 		this.goal = this.lines.length - 1;
 		if (this.pull === 0) this.focus = 0;
@@ -92,6 +98,7 @@ class Elastic {
 		line.ink.style.fontStretch = `${stretch.toFixed(1)}%`;
 		line.ink.style.transform = `translateY(${(-this.drop * size).toFixed(1)}px) scaleX(${(want / real).toFixed(4)})`;
 		line.el.style.height = `${h}px`;
+		line.el.style.marginTop = `${h * line.over}px`;
 	}
 
 	render(force = false) {
@@ -104,7 +111,7 @@ class Elastic {
 		const n = this.lines.length;
 		const gap = parseFloat(getComputedStyle(this.root).rowGap) || 0;
 		const share = this.lines.map((_, i) => 1 + this.pull * 1.35 * Math.exp(-((i - this.focus) ** 2) / 0.7));
-		const total = share.reduce((a, b) => a + b, 0);
+		const total = share.reduce((a, b, i) => a + b * (1 + this.lines[i].over), 0);
 		this.lines.forEach((l, i) => this.fit(l, this.W, ((this.H - gap * (n - 1)) * share[i]) / total));
 		busy = Math.abs(this.goal - this.focus) > 0.002 || Math.abs(this.pullGoal - this.pull) > 0.004;
 		if (busy) this.wake();
