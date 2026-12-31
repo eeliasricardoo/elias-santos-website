@@ -7,7 +7,7 @@ interface Props { c: CaseStudy }
 const { c } = Astro.props;
 ---
 
-<article class="case">
+<article class="case case--link" data-in>
 	<header>
 		<div>
 			<p class="case-name">{c.name}</p>
@@ -16,7 +16,10 @@ const { c } = Astro.props;
 		</div>
 	</header>
 	<div class="case-view case-view--solo">
-		<Shot shot={c.shots[0]} />
+		<Shot shot={c.shots[0]} caption={false} />
 	</div>
-	<a class="btn btn--cta" href={`/cases/${c.slug}`}>Read the case<span class="sr-only">: {c.name}</span><i aria-hidden="true">→</i></a>
+	<div class="case-foot">
+		<p>{c.shots[0].caption} <span>{c.shots[0].src === 'course-player' ? 'Product: Toolzz' : 'Image: Toolzz'}</span></p>
+		<a class="btn btn--cta" href={`/cases/${c.slug}`}>Read the case<span class="sr-only">: {c.name}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5l5 5-5 5" /></svg></a>
+	</div>
 </article>

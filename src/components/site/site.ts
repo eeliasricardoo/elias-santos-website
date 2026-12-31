@@ -243,13 +243,17 @@ document.querySelectorAll<HTMLElement>('[data-demo]').forEach((demo) => {
 if (!still.matches) {
 	const count = (el: HTMLElement, from: number) => {
 		const text = el.dataset.value!;
-		const end = Number(text.replace(/[^0-9]/g, ''));
-		const prefix = text.match(/^[^0-9]*/)![0];
+		// "1.3M", "335 mil", "1,123" and "6+" keep their own prefix, decimals and suffix.
+		const [, prefix, digits, suffix] = text.match(/^(\D*)([\d.,]*\d)(.*)$/s)!;
+		const cut = digits.match(/[.,](\d{1,2})$/);
+		const places = cut ? cut[1].length : 0;
+		const end = Number(digits.replace(/\D/g, '')) / 10 ** places;
 		const ink = el.querySelector<HTMLElement>('[aria-hidden]')!;
 		const t0 = performance.now();
 		const tick = (now: number) => {
 			const p = clamp((now - t0) / 1100);
-			ink.textContent = p === 1 ? text : prefix + Math.round(end * (from + (1 - from) * (1 - (1 - p) ** 4))).toLocaleString(document.documentElement.lang);
+			const n = end * (from + (1 - from) * (1 - (1 - p) ** 4));
+			ink.textContent = p === 1 ? text : prefix + n.toLocaleString(document.documentElement.lang, { minimumFractionDigits: places, maximumFractionDigits: places }) + suffix;
 			if (p < 1) requestAnimationFrame(tick);
 		};
 		requestAnimationFrame(tick);
@@ -280,4 +284,72 @@ if (!still.matches) {
 		el.classList.add('is-below');
 		seen.observe(el);
 	});
+}
+
+/* ——— Covers: play only on screen, drift with the scroll and the pointer. ——— */
+const covers = [...document.querySelectorAll<HTMLElement>('[data-cover]')];
+const live = new Set<HTMLElement>();
+const at = new Map<HTMLElement, { mx: number; my: number; gx: number; gy: number }>();
+const face = document.querySelector<HTMLElement>('.hero-face');
+let queued = 0;
+const drift = () => {
+	queued = 0;
+	let busy = false;
+	live.forEach((el) => {
+		const m = at.get(el)!;
+		m.mx += (m.gx - m.mx) * 0.09;
+		m.my += (m.gy - m.my) * 0.09;
+		busy ||= Math.abs(m.gx - m.mx) + Math.abs(m.gy - m.my) > 0.004;
+		el.style.setProperty('--mx', m.mx.toFixed(3));
+		el.style.setProperty('--my', m.my.toFixed(3));
+		if (el === face) return;
+		const r = el.getBoundingClientRect();
+		// 0 once the cover is centred, 1 while it is still a screen below.
+		el.style.setProperty('--p', clamp((r.top + r.height / 2 - innerHeight / 2) / innerHeight, -1, 1).toFixed(3));
+	});
+	if (busy) queueDrift();
+};
+const queueDrift = () => { queued ||= requestAnimationFrame(drift); };
+const onScreen = new IntersectionObserver((entries) => {
+	entries.forEach((e) => {
+		const el = e.target as HTMLElement;
+		el.classList.toggle('is-on', e.isIntersecting);
+		if (still.matches) return;
+		if (e.isIntersecting) live.add(el);
+		else live.delete(el);
+	});
+	queueDrift();
+}, { rootMargin: '10% 0px' });
+[...covers, ...(face ? [face] : [])].forEach((el) => {
+	at.set(el, { mx: 0, my: 0, gx: 0, gy: 0 });
+	onScreen.observe(el);
+	if (still.matches || !matchMedia('(hover: hover)').matches) return;
+	const zone = el.closest<HTMLElement>('.case--link, .hero') ?? el;
+	const m = at.get(el)!;
+	zone.addEventListener('pointermove', (e) => {
+		const r = zone.getBoundingClientRect();
+		m.gx = ((e.clientX - r.left) / r.width) * 2 - 1;
+		m.gy = ((e.clientY - r.top) / r.height) * 2 - 1;
+		queueDrift();
+	});
+	zone.addEventListener('pointerleave', () => { m.gx = m.gy = 0; queueDrift(); });
+});
+
+/* ——— A sentence that inks in word by word while it scrolls up. ——— */
+const words = [...document.querySelectorAll<HTMLElement>('[data-words]')].map((p) => {
+	if (still.matches) return null;
+	const spans = p.textContent!.trim().split(/\s+/).map((w) => Object.assign(document.createElement('span'), { className: 'w', textContent: w }));
+	p.replaceChildren(...spans.flatMap((s, i) => (i ? [' ', s] : [s])));
+	return { p, spans };
+});
+const ink = () => words.forEach((w) => {
+	if (!w) return;
+	const r = w.p.getBoundingClientRect();
+	const done = clamp((innerHeight * 0.92 - r.top) / (innerHeight * 0.4));
+	w.spans.forEach((s, i) => s.classList.toggle('on', i < done * w.spans.length));
+});
+if (!still.matches) {
+	addEventListener('scroll', () => { queueDrift(); ink(); }, { passive: true });
+	addEventListener('resize', () => { queueDrift(); ink(); });
+	ink();
 }

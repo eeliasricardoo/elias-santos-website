@@ -5,6 +5,7 @@ import Foot from './Foot.astro';
 import Elastic from './Elastic.astro';
 import CaseCard from './CaseCard.astro';
 import StreamLanding from './StreamLanding.astro';
+import IlevarCover from './IlevarCover.astro';
 import OpsTransform from './OpsTransform.astro';
 import { CALENDLY, CASES, COMPANIES, NUMBERS, type Client } from './content';
 
@@ -38,7 +39,7 @@ const size = (c: Client) => `--k:${(Math.sqrt(c.w / c.h) * (c.scale ?? 1)).toFix
 			{NUMBERS.map((n) => (
 				<div>
 					<dt>{n.label}</dt>
-					<dd class="num-value">{n.value}</dd>
+					<dd class="num-value" data-count>{n.value}</dd>
 					<dd class="num-source">{n.href ? <a href={n.href} target="_blank" rel="noopener noreferrer">{n.source}&nbsp;<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> : n.source}</dd>
 				</div>
 			))}
@@ -67,7 +68,7 @@ const size = (c: Client) => `--k:${(Math.sqrt(c.w / c.h) * (c.scale ?? 1)).toFix
 	<section id="work" class="cases" aria-label="Cases">
 		<CaseCard c={CASES[0]} />
 
-		<article class="case">
+		<article class="case case--link" data-in>
 			<header>
 				<div>
 					<p class="case-name">Streaming platform</p>
@@ -75,12 +76,15 @@ const size = (c: Client) => `--k:${(Math.sqrt(c.w / c.h) * (c.scale ?? 1)).toFix
 				</div>
 			</header>
 			<div class="case-view case-view--solo">
-				<figure class="shot"><StreamLanding /><figcaption>Built from zero to live with AI, for a client. Titles and artwork are invented.</figcaption></figure>
+				<figure class="shot"><StreamLanding /></figure>
 			</div>
-			<a class="btn btn--cta" href="/portfolio/streaming-platform">Read the case<span class="sr-only">: Streaming platform</span><i aria-hidden="true">→</i></a>
+			<div class="case-foot">
+				<p>Built from zero to live with AI, for a client. Titles and artwork are invented.</p>
+				<a class="btn btn--cta" href="/portfolio/streaming-platform">Read the case<span class="sr-only">: Streaming platform</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5l5 5-5 5" /></svg></a>
+			</div>
 		</article>
 
-		<article class="case">
+		<article class="case case--link" data-in>
 			<header>
 				<div>
 					<p class="case-name">Field operations</p>
@@ -88,12 +92,15 @@ const size = (c: Client) => `--k:${(Math.sqrt(c.w / c.h) * (c.scale ?? 1)).toFix
 				</div>
 			</header>
 			<div class="case-view case-view--solo">
-				<figure class="shot"><OpsTransform /><figcaption>For a US landscaping company, through Trailmerge. Screens recreated with invented data.</figcaption></figure>
+				<figure class="shot"><OpsTransform /></figure>
 			</div>
-			<a class="btn btn--cta" href="/cases/field-operations">Read the case<span class="sr-only">: Field operations</span><i aria-hidden="true">→</i></a>
+			<div class="case-foot">
+				<p>For a US landscaping company, through Trailmerge. Screens recreated with invented data.</p>
+				<a class="btn btn--cta" href="/cases/field-operations">Read the case<span class="sr-only">: Field operations</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5l5 5-5 5" /></svg></a>
+			</div>
 		</article>
 
-		<article class="case">
+		<article class="case case--link" data-in>
 			<header>
 				<div>
 					<p class="case-name">ilevar</p>
@@ -101,17 +108,20 @@ const size = (c: Client) => `--k:${(Math.sqrt(c.w / c.h) * (c.scale ?? 1)).toFix
 				</div>
 			</header>
 			<div class="case-view case-view--solo">
-				<figure class="shot"><img src="/portfolios/ilevar/landing-new-poster.webp" alt="The ilevar home page: The AI for your language school" width="1280" height="720" loading="lazy" decoding="async" /><figcaption>My own platform for language schools, live with real students.</figcaption></figure>
+				<figure class="shot"><IlevarCover /></figure>
 			</div>
-			<a class="btn btn--cta" href="/cases/ilevar">Read the case<span class="sr-only">: ilevar</span><i aria-hidden="true">→</i></a>
+			<div class="case-foot">
+				<p>My own platform for language schools, live with real students.</p>
+				<a class="btn btn--cta" href="/cases/ilevar">Read the case<span class="sr-only">: ilevar</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5l5 5-5 5" /></svg></a>
+			</div>
 		</article>
 
-		<a class="btn btn--cta cases-more" href="/cases">See more cases<i aria-hidden="true">→</i></a>
+		<a class="btn btn--line btn--cta cases-more" href="/cases">See more cases<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5l5 5-5 5" /></svg></a>
 	</section>
 
 	<section id="about" class="about">
 		<h2 class="sr-only">About</h2>
-		<p class="about-lead">Senior Product Designer in Brazil, working remotely in English, Spanish and Portuguese.</p>
+		<p class="about-lead" data-words>Senior Product Designer in Brazil, working remotely in English, Spanish and Portuguese.</p>
 		<div class="about-more">
 			<p>Six-plus years across SaaS, fintech, healthcare, EdTech and AI. I design, prototype and build with AI. <a href="/about">More about me</a></p>
 			<p>At Toolzz, I designed for its clients: iFood, B3, Bradesco, BTG, Unimed and Sebrae. With other teams: Serasa, Zurich and Stanley Black &amp; Decker.</p>
