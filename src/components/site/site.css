@@ -186,14 +186,15 @@ body.er {
 /* ——— Numbers ——— */
 .nums { padding: var(--card); border-radius: var(--round); background: var(--ink); color: var(--paper); box-shadow: var(--shadow); }
 .nums dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
-.nums dl > div { display: grid; grid-template-rows: auto 1fr auto; align-content: start; gap: 0.5rem; }
+.nums dl > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0.6rem; }
+.nums dl > div:not(:has(.num-source)) { grid-row: span 2; }
 .num-value { order: -1; color: var(--yellow); font-family: var(--display); font-weight: 800; font-stretch: 85%; font-size: clamp(1.9rem, 1rem + 5vw, 3.25rem); line-height: 1; white-space: nowrap; }
-.nums dt { max-width: 18ch; font-weight: 600; line-height: 1.25; }
-.num-source { color: var(--on-ink); font-size: var(--t-small); line-height: 1.35; }
+.nums dt { max-width: 22ch; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.num-source { color: var(--on-ink); font-size: var(--t-small); line-height: 1.35; text-wrap: balance; }
 .num-source a { position: relative; display: inline-block; text-decoration: underline; text-underline-offset: 0.25em; }
 .num-source a:hover { color: var(--yellow); }
 .num-source a::after { content: ''; position: absolute; inset: -0.75rem; }
-@media (min-width: 900px) { .num-value { font-size: clamp(2.35rem, 5.2vw, 5rem); } .nums dl { grid-template-columns: repeat(4, auto); justify-content: space-between; } }
+@media (min-width: 900px) { .num-value { font-size: clamp(2.35rem, 5.2vw, 5rem); } .nums dl { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(1.5rem, 3vw, 3.5rem); } }
 .nums--3 dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* ——— Marquee ——— */
@@ -463,21 +464,42 @@ body.er {
 .facts--3 dd { font-size: clamp(1.75rem, 5vw, 4.5rem); }
 .personas img { display: block; width: 100%; height: auto; border-radius: var(--r3); }
 
-/* Main calls to action: big, yellow, with an arrow. */
-.btn--cta { display: inline-flex; align-items: center; gap: 1.1rem; min-height: 64px; padding: 0.6rem 0.65rem 0.6rem 2rem; border-radius: 40px; background: var(--ink); color: #fff; font-size: 1.2rem; font-weight: 700; box-shadow: 0 14px 30px -12px rgb(10 10 10 / 0.6); }
-.btn--cta:hover { background: var(--ink-hover); }
-.btn--cta i { display: grid; place-content: center; width: 2.9rem; height: 2.9rem; border-radius: 50%; background: var(--yellow); color: var(--ink); font-size: 1.3rem; font-style: normal; transition: translate 200ms var(--snap); }
-/* On the black card the button flips to yellow, so it stays the loudest thing there. */
+/* Calls to action: a normal pill whose arrow moves. */
+.btn--cta { gap: 0.7rem; padding-inline: 1.6rem 1.35rem; }
+.btn--cta svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: translate 260ms var(--snap); }
+.btn--cta:hover svg, .case--link:hover .btn--cta svg { translate: 5px 0; }
 .case--main .btn--cta { background: var(--yellow); color: var(--ink); }
 .case--main .btn--cta:hover { background: #ffe25c; }
-.case--main .btn--cta i { background: var(--ink); color: var(--yellow); }
-.btn--cta:hover i { translate: 4px 0; }
+.cases-more { justify-self: center; margin-top: 0.75rem; }
+
+/* The whole card opens the case; the button is the visible label of that link. */
+.case--link { position: relative; }
+.case--link .btn--cta::after { content: ''; position: absolute; inset: 0; border-radius: var(--round); }
+.case--link .btn--cta:active { scale: none; }
+.case--link:hover .btn--cta { background: var(--yellow); color: var(--ink); }
+.case--link .btn--cta:focus-visible { outline: none; }
+.case--link .btn--cta:focus-visible::after { outline: 3px solid var(--ink); outline-offset: 3px; }
+.case-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.case-foot p { flex: 1 1 16rem; max-width: 40em; color: var(--muted); font-size: var(--t-small); line-height: 1.4; text-wrap: balance; }
+
+/* ——— Covers: each product in its own colour. site.ts sets --p (place on screen, -1 to 1) and --mx/--my (pointer). ——— */
+.cover { --p: 0; --mx: 0; --my: 0; position: relative; overflow: hidden; container-type: inline-size; border-radius: var(--r2); }
+.cover .layer { translate: calc(var(--mx) * -0.35cqw) calc(max(var(--p), 0) * 3cqw - var(--my) * 0.35cqw); }
+.cover .layer--near { translate: calc(var(--mx) * 0.9cqw) calc(max(var(--p), 0) * 11cqw + (var(--my) + 1) * 0.6cqw); }
+.cover:not(.is-on) * { animation-play-state: paused !important; }
+
+.about-lead .w { color: #a59f90; transition: color 400ms ease; }
+.about-lead .w.on { color: inherit; }
+@media (prefers-reduced-motion: no-preference) {
+	.hero-face { animation: face-in 1100ms var(--snap) both; translate: calc(var(--mx, 0) * 10px) calc(var(--my, 0) * 6px); }
+	.hero-text > * { animation: rise 800ms var(--snap) both; }
+	.hero-text > :nth-child(2) { animation-delay: 80ms; }
+	.hero-text > :nth-child(3) { animation-delay: 160ms; }
+}
+@keyframes face-in { from { transform: translateY(12%); } }
+@keyframes rise { from { transform: translateY(1.5rem); } }
 
 /* Who owns the work: Toolzz's mark, large. */
-.cases-more { width: 100%; min-height: 76px; justify-content: space-between; padding-left: clamp(1.5rem, 2.6vw, 2.25rem); font-size: var(--t-lead); }
-.cases-more { background: var(--yellow); color: var(--ink); }
-.cases-more:hover { background: #ffe25c; }
-.cases-more i { background: var(--ink); color: var(--yellow); }
 .tz-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2.5rem; padding: var(--card); border-radius: var(--round); background: var(--ink); color: var(--paper); }
 .tz-banner .toolzz { flex: none; width: clamp(11rem, 20vw, 17rem); }
 .tz-banner p { flex: 1 1 22rem; max-width: 46em; }
@@ -575,5 +597,3 @@ html:not([lang="en"]):has(body.er) .ex { gap: clamp(13px, 2.1vh, 24px); }
 .zoom img.is-tall { width: 100%; }
 .zoom button { position: fixed; top: 0.75rem; right: 0.75rem; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--yellow); color: var(--ink); font-size: 1.5rem; font-weight: 700; }
 
-/* The case button is the one loud action of its card: last, full width. */
-.case > .btn--cta { justify-content: space-between; width: 100%; min-height: 76px; padding-left: clamp(1.5rem, 2.6vw, 2.25rem); font-size: var(--t-lead); }

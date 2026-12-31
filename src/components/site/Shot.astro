@@ -1,5 +1,6 @@
 ---
 import type { Shot } from './content';
+import DecolaCover from './DecolaCover.astro';
 import CourseScreen from './CourseScreen.astro';
 interface Props {
 	shot: Shot;
@@ -12,6 +13,8 @@ const { shot, eager, caption = true } = Astro.props;
 <figure class="shot">
 	{shot.src === 'course-player' ? (
 		<CourseScreen />
+	) : shot.src === 'decola' ? (
+		<DecolaCover alt={shot.alt} eager={eager} />
 	) : (
 		<img src={`/cases/${shot.src}.webp`} alt={shot.alt} width="1760" height="1040" loading={eager ? 'eager' : 'lazy'} decoding="async" />
 	)}

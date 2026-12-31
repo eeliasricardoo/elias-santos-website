@@ -13,9 +13,9 @@ const { eager = false } = Astro.props;
 const bad = (v: string) => (/^#/.test(v) ? 'err' : /\?|ask|no truck|email|^$/.test(v) ? 'warn' : undefined);
 ---
 
-<div class="ot" role="img" aria-label="A landscaping crew mowing and trimming a lawn. In front, the same five jobs shown twice: first as a messy spreadsheet with errors and missing values, then as a clean list with crew, truck, status and profit">
+<div class="ot cover" data-cover role="img" aria-label="A landscaping crew mowing and trimming a lawn. In front, the same five jobs shown twice: first as a messy spreadsheet with errors and missing values, then as a clean list with crew, truck, status and profit">
 	<img class="ot-photo" src="/cases/ops/cover.webp" alt="" width="1800" height="841" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
-	<div class="ot-stage">
+	<div class="ot-stage layer">
 		<div class="ot-win">
 			<div class="ot-old">
 				<p class="ot-bar"><b>jobs_week_FINAL_v7.xlsx</b></p>
@@ -74,7 +74,7 @@ const bad = (v: string) => (/^#/.test(v) ? 'err' : /\?|ask|no truck|email|^$/.te
 	@container (max-width: 620px) {
 		.ot-photo { height: 66cqw; object-position: 38% 100%; }
 		.ot-stage { padding: 43cqw 0.9rem 0.9rem; font-size: 0.75rem; }
-		.ot-row { grid-template-columns: 1.35fr 0.75fr 1.35fr; }
+		.ot-row { grid-template-columns: 1.2fr 0.88fr 1.4fr; }
 		.ot-row > :nth-child(3), .ot-row > :nth-child(5) { display: none; }
 		.ot-row > * { padding: 0 0.6em; }
 		.ot-row > :first-child, .ot-bar { padding-left: 1em; }
@@ -85,6 +85,7 @@ const bad = (v: string) => (/^#/.test(v) ? 'err' : /\?|ask|no truck|email|^$/.te
 		.ot-row { grid-template-columns: 1.2fr 0.72fr 1.5fr; }
 		.ot-row > * { padding: 0 0.4em; }
 	}
-	@media (prefers-reduced-motion: no-preference) { .ot-win { animation: ot-wipe 9s cubic-bezier(0.7, 0, 0.2, 1) infinite both; } }
+	@media (prefers-reduced-motion: no-preference) { .ot-photo { animation: ot-photo 14s ease-in-out infinite alternate; transform-origin: 50% 70%; } .ot-win { animation: ot-wipe 9s cubic-bezier(0.7, 0, 0.2, 1) infinite both; } }
+	@keyframes ot-photo { to { transform: scale(1.09); } }
 	@keyframes ot-wipe { 0%, 20% { --x: 100%; } 42%, 88% { --x: 0%; } 100% { --x: 100%; } }
 </style>

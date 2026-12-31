@@ -1,0 +1,76 @@
+---
+/* ilevar cover: one line becomes a full lesson, then the teacher takes it live. Rebuilt from the product, in HTML. */
+const ROWS = [
+	['Intro', 'Warm-up: airports', '5 min', '#fde8d7', '#8a3d0c'],
+	['Reading', 'At the airport', '15 min', '#dcebfb', '#124f8c'],
+	['Vocabulary', 'Check-in essentials', '10 min', '#dcf3e6', '#0f6239'],
+	['Practice', 'Future with "will"', '15 min', '#fde0e4', '#9c1c33'],
+	['Quiz', 'Quiz: at the airport', '15 min', '#dcebfb', '#124f8c'],
+];
+const P = '/portfolios/ilevar';
+---
+
+<div class="iv cover" data-cover role="img" aria-label="ilevar: AI turns one line into a five-part lesson plan, and a teacher reviews it and teaches it live to a student">
+	<div class="iv-live layer">
+		<img src={`${P}/cover-teacher.webp`} alt="" width="900" height="756" loading="lazy" decoding="async" />
+		<p class="iv-tag"><span class="iv-a">Reviewing the plan</span><span class="iv-b"><i></i>Live now</span></p>
+		<img class="iv-student" src={`${P}/cover-student.webp`} alt="" width="390" height="390" loading="lazy" decoding="async" />
+	</div>
+	<div class="iv-card layer layer--near">
+		<p class="iv-top"><b>New AI lesson</b><span>B1 · 60 min</span></p>
+		<p class="iv-ask"><span>A 60-minute B1 lesson about air travel.</span></p>
+		<ol>
+			{ROWS.map(([kind, name, time, bg, ink], i) => <li style={`--n:${i};--bg:${bg};--fg:${ink}`}><em>{kind}</em><span>{name}</span><small>{time}</small></li>)}
+		</ol>
+		<p class="iv-ok"><span>✓ Lesson ready to review</span></p>
+	</div>
+</div>
+
+<style>
+	.iv { --u: 1cqw; aspect-ratio: 1760 / 1040; background: #00284d radial-gradient(70% 90% at 90% 0%, #0b5ea8, transparent 70%); color: #0f1c2b; font-family: var(--font-inter, 'Inter Variable'), system-ui, sans-serif; line-height: 1.25; }
+	.iv em, .iv i { font-style: normal; }
+	.iv img { display: block; width: 100%; height: 100%; border-radius: 0; object-fit: cover; background: none; }
+	.iv-live { position: absolute; right: calc(5 * var(--u)); top: calc(5 * var(--u)); width: calc(48 * var(--u)); height: calc(44 * var(--u)); overflow: hidden; border-radius: calc(2 * var(--u)); box-shadow: 0 calc(3 * var(--u)) calc(6 * var(--u)) calc(-2 * var(--u)) rgb(0 0 0 / 0.6); }
+	.iv-tag { position: absolute; top: calc(1.8 * var(--u)); right: calc(1.8 * var(--u)); display: grid; justify-items: end; font-size: calc(1.45 * var(--u)); font-weight: 650; }
+	.iv-tag span { grid-area: 1 / 1; display: flex; align-items: center; gap: 0.5em; padding: 0.5em 1em; border-radius: 2em; background: #fff; white-space: nowrap; }
+	.iv-tag .iv-b { background: #d92d20; color: #fff; }
+	.iv-tag i { width: 0.6em; height: 0.6em; border-radius: 50%; background: #fff; }
+	.iv-a { opacity: 0; }
+	.iv .iv-student { position: absolute; right: calc(1.8 * var(--u)); bottom: calc(1.8 * var(--u)); width: calc(13 * var(--u)); height: calc(13 * var(--u)); border: calc(0.35 * var(--u)) solid #fff; border-radius: calc(1.8 * var(--u)); }
+	.iv-card { position: absolute; left: calc(5 * var(--u)); bottom: calc(5 * var(--u)); display: grid; gap: calc(1.1 * var(--u)); width: calc(48 * var(--u)); padding: calc(2.2 * var(--u)); border-radius: calc(2 * var(--u)); background: #fff; font-size: calc(1.6 * var(--u)); box-shadow: 0 calc(3 * var(--u)) calc(6 * var(--u)) calc(-2 * var(--u)) rgb(0 0 0 / 0.6); }
+	.iv-top { display: flex; align-items: center; justify-content: space-between; }
+	.iv-top b { font-size: 1.2em; }
+	.iv-top span { padding: 0.35em 0.8em; border-radius: 2em; background: #dcebfb; color: #124f8c; font-size: 0.85em; font-weight: 650; }
+	.iv-ask { padding: 0.85em 1em; border-radius: 0.7em; background: #00284d; color: #fff; font-weight: 550; }
+	.iv-ask span { display: block; width: fit-content; }
+	.iv-card ol { display: grid; gap: calc(0.7 * var(--u)); }
+	.iv-card li { display: grid; grid-template-columns: 7em 1fr auto; align-items: center; gap: 0.9em; padding: 0.55em 0.8em; border-radius: 0.7em; box-shadow: inset 0 0 0 1px #e5e8ec; font-weight: 600; }
+	.iv-card em { padding: 0.3em 0; border-radius: 0.5em; background: var(--bg); color: var(--fg); font-size: 0.85em; text-align: center; }
+	.iv-card small { color: #5c6875; font-size: 0.85em; font-weight: 500; }
+	.iv-ok span { display: inline-block; padding: 0.4em 1em; border-radius: 2em; background: #dcf3e6; color: #0f6239; font-size: 0.9em; font-weight: 650; }
+	@media (max-width: 599px) {
+		.iv { --u: 1.8cqw; aspect-ratio: 1 / 1.32; }
+		.iv-live { right: 5cqw; top: 5cqw; width: 90cqw; height: 58cqw; border-radius: 4cqw; }
+		.iv-live > img:first-child { object-position: 50% 20%; }
+		.iv-tag { top: 3cqw; right: 3cqw; font-size: 3.2cqw; }
+		.iv .iv-student { right: 3cqw; bottom: auto; top: 12cqw; width: 19cqw; height: 19cqw; border-radius: 3cqw; }
+		.iv-card { left: 5cqw; bottom: 5cqw; width: 90cqw; padding: 4cqw; gap: 2cqw; border-radius: 4cqw; font-size: 3.3cqw; }
+		.iv-card ol { gap: 1.2cqw; }
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.iv-live > img:first-child { animation: iv-zoom 12s ease-in-out infinite alternate; }
+		.iv-ask span { animation: iv-type 12s infinite; }
+		.iv-card li { animation: iv-row 12s infinite; animation-delay: calc(var(--n) * 260ms); }
+		.iv-ok span { animation: iv-pop 12s infinite; }
+		.iv-a { animation: iv-a 12s infinite; }
+		.iv-b, .iv .iv-student { animation: iv-b 12s infinite; }
+		.iv-tag i { animation: iv-blink 1.6s ease-in-out infinite; }
+	}
+	@keyframes iv-zoom { from { transform: scale(1.02); } to { transform: scale(1.1); } }
+	@keyframes iv-type { 0%, 3% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(38); } 17%, 96% { clip-path: inset(0); opacity: 1; } 99% { clip-path: inset(0); opacity: 0; } 100% { clip-path: inset(0 100% 0 0); opacity: 0; } }
+	@keyframes iv-row { 0%, 19% { opacity: 0; transform: translateY(0.9em) scale(0.97); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); } 24%, 86% { opacity: 1; transform: none; } 89%, 100% { opacity: 0; transform: none; } }
+	@keyframes iv-pop { 0%, 39% { opacity: 0; transform: scale(0.8); animation-timing-function: cubic-bezier(0.3, 1.5, 0.5, 1); } 43%, 95% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: none; } }
+	@keyframes iv-a { 0%, 40% { opacity: 0; } 43%, 56% { opacity: 1; } 58%, 100% { opacity: 0; } }
+	@keyframes iv-b { 0%, 57% { opacity: 0; transform: scale(0.7); animation-timing-function: cubic-bezier(0.3, 1.5, 0.5, 1); } 61%, 95% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: scale(0.9); } }
+	@keyframes iv-blink { 50% { opacity: 0.25; } }
+</style>

@@ -28,7 +28,7 @@ export const NUMBERS: { value: string; label: string; source: string; href?: str
 		href: 'https://www.terra.com.br/noticias/ifood-oferece-educacao-para-16-mil-entregadores-e-familiares,acbca7a4d99cab523da2570be61e425exhy866kg.html' },
 	{ value: '335k', label: 'delivery couriers and partner restaurants trained', source: 'Source: Toolzz blog',
 		href: 'https://blog.toolzz.net/blog/news-ifood-capacita-335-mil-parceiros-com-toolzz-lxp-e-ia-e9da5b2a/' },
-	{ value: '6+ years', label: 'of experience in product design', source: 'SaaS, fintech, healthcare, EdTech and AI' },
+	{ value: '6+', label: 'years of experience in product design', source: 'SaaS, fintech, healthcare, EdTech and AI' },
 	{ value: '923', label: 'active users on a product I built alone', source: 'Streaming platform, built end to end with AI' },
 ];
 
