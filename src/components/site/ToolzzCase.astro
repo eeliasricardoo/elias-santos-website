@@ -1,0 +1,209 @@
+---
+/* The Toolzz case, told in the same shape as Field operations. It joins the old Gamification and Assessment cases with the story of the job.
+   The product screens inside the modules are recreated with invented data; the client screens and the wide photos of the product are Toolzz's own images.
+   Facts come from the earlier cases, approved by Elias. The numbers of iFood Decola are public. The university client stays unnamed. */
+import './site.css';
+import './ops.css';
+import Nav from './Nav.astro';
+import Foot from './Foot.astro';
+import Elastic from './Elastic.astro';
+import ToolzzCover from './ToolzzCover.astro';
+import OpsModule from './OpsModule.astro';
+import BeforeAfter from './BeforeAfter.astro';
+import CourseScreen from './CourseScreen.astro';
+import RankingStudy from './RankingStudy.astro';
+import TzTrail from './TzTrail.astro';
+import TzPoints from './TzPoints.astro';
+import TzRank from './TzRank.astro';
+import TzStories from './TzStories.astro';
+import TzCorrect from './TzCorrect.astro';
+import TzWeights from './TzWeights.astro';
+import TzForum from './TzForum.astro';
+import { CASES, MAIN_CASE } from './content';
+
+const GLANCE = [
+	['Company', 'Toolzz, a Brazilian learning platform that companies use to train their people.'],
+	['My part', 'Product design, from March 2022 to July 2025. UX Lead for about a year, reviewing the work of two designers.'],
+	['Products', 'The LMS, Toolzz Bots and Toolzz Chat.'],
+	['Clients', 'iFood, B3, Bradesco, BTG Pactual, Unimed, Sebrae and others.'],
+	['Constraint', 'A complex platform, already in use. Every new feature had to fit what was there.'],
+];
+const SCREENS = [
+	['ifood', 'iFood Decola', 'Delivery couriers', 'iFood Decola home, in red, with courses for couriers'],
+	['b3', 'B3', 'People learning to invest', "B3's financial education hub, in navy, with courses and articles"],
+	['agora', 'Ágora, by Bradesco', 'Investors and market professionals', 'Ágora Academy home, in green, with investment courses'],
+];
+const CLIENTS: [string, string, number, number, string?][] = [
+	['iFood', 'ifood', 93, 49], ['B3', 'b3', 124, 56], ['Bradesco', 'bradesco', 538, 120], ['BTG Pactual', 'btg', 146, 58], ['Unimed', 'unimed', 172, 24],
+	['Sebrae', 'sebrae', 4096, 2214, 'svg'], ['Cogna', 'cogna', 123, 43], ['Senai', 'senai', 468, 120], ['UNESCO', 'unesco', 262, 56, 'svg'],
+];
+const PAINS = ['A list of courses', 'No clear next step', 'No ranking visibility', 'No proper way to submit work', 'Forums disconnected from grades', 'Rigid grade calculation'];
+const LIFE = [
+	['Structured form', 'Client'],
+	['Design', 'Me'],
+	['Validation', 'Client'],
+	['Build', 'Developers'],
+	['Screen review', 'Me'],
+	['Announcement', 'Me'],
+];
+const DID = [
+	['The process', 'Clients validate before development, and I review every screen after it.'],
+	['The intake', 'A form with automation took the place of loose WhatsApp messages.'],
+	['The news', 'I ran the product news portal, telling clients what shipped and why it mattered.'],
+	['The bar', 'Would a courier on a phone, between deliveries, understand this in three seconds?'],
+];
+const CHANGED = [
+	['A list of courses', 'A trail with a next step'],
+	['No ranking', 'A ranking students choose to join'],
+	['Long lessons for a desk', 'Short stories for a phone'],
+	['Two teachers on the same work', 'A status that sets itself'],
+	['A grade nobody could explain', 'A grade that shows its math'],
+	['Clients seeing it finished', 'Clients validating it first'],
+];
+const next = CASES[0];
+---
+<Nav />
+<main id="main-content">
+	<header class="top">
+		<h1><span class="sr-only">Toolzz</span><Elastic lines={['Toolzz']} /></h1>
+		<p class="top-title"><span class="case-name">Toolzz, 2022–2025</span>{MAIN_CASE.title} {MAIN_CASE.hook}<span class="top-lead">Product design and UX lead, from the student's phone to the teacher's grades.</span></p>
+	</header>
+
+	<div class="sheet body op">
+		<figure class="op-fig">
+			<ToolzzCover alt={MAIN_CASE.shots[0].alt} eager />
+			<figcaption>One platform, three brands: iFood Decola, B3 and Ágora (Bradesco). Images: Toolzz. The product and the brands belong to Toolzz and its clients.</figcaption>
+		</figure>
+
+		<section class="blk">
+			<h2>At a glance</h2>
+			<dl class="rows">{GLANCE.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>One platform, every client's brand</h2>
+			<p class="blk-lead">A courier, an investor and a university student open the same product, each one with another name and another color. So one design decision had to work for all of them.</p>
+			<ul class="tl-screens">{SCREENS.map(([img, name, who, alt]) => <li data-in><img src={`/cases/toolzz-${img}.webp`} alt={alt} width="1680" height="1023" loading="lazy" decoding="async" /><p><b>{name}</b><span>{who}</span></p></li>)}</ul>
+			<div class="tl-clients">
+				<p>Toolzz clients I designed for</p>
+				<ul>{CLIENTS.map(([name, f, w, h, ext = 'webp']) => <li role="img" aria-label={name} style={`--src:url('/logos/toolzz-clients/${f}.${ext}');--r:${(w / h).toFixed(3)};--k:${Math.sqrt(w / h).toFixed(3)}`}></li>)}</ul>
+			</div>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>iFood alone, in numbers</h2>
+			<p class="blk-lead">Decola is iFood's training program, and it runs on Toolzz. I didn't do this alone: I was part of the design that made it possible.</p>
+			<dl class="facts">{next.facts!.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+			<a class="btn btn--cta tl-go" href="/cases/ifood-decola">Read the iFood Decola case<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5l5 5-5 5" /></svg></a>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>Content was there. People were leaving.</h2>
+			<p class="blk-lead">The enemy of every training platform is dropout. Students had no reason to come back, and teachers had too much work to grade.</p>
+			<ul class="op-pains">{PAINS.map((t) => <li>{t}</li>)}</ul>
+		</section>
+
+		<div class="op-chapter" id="gamification"><b>1</b><div><h2>The student</h2><p>A reason to come back tomorrow.</p></div></div>
+		<img class="op-band" src="/cases/gamification.webp" alt="Gamified learning trail on Toolzz, drawn as a path of courses and videos surrounded by badges" width="1760" height="1040" loading="lazy" decoding="async" />
+
+		<OpsModule title="A trail, not a catalog" text="The student sees a path and the next step on it. Progress is something you walk, not a percentage hidden in a menu." was="A list of courses" now="A path with one next step"><TzTrail /></OpsModule>
+		<OpsModule title="Points at the right moment" text="XP and coins appear when the action happens, without stopping the lesson. Reward delayed is reward denied." was="Results in a report, later" now="The reward right after the effort"><TzPoints /></OpsModule>
+		<OpsModule title="A ranking you choose" text="A global ranking discourages beginners. Here people say yes first, and compete inside their own group, where winning feels possible." was="No ranking, and no way to opt in" now="Opt-in, with filters by group and period"><TzRank /></OpsModule>
+		<details class="tl-more">
+			<summary><span>The full ranking study</span><small>Research, personas, journeys, rules and tests</small><i aria-hidden="true"></i></summary>
+			<div><RankingStudy /></div>
+		</details>
+		<OpsModule title="Lessons like stories" text="Short vertical videos: tap to continue. People already knew how to use it. At the end, a certificate worth sharing." was="Training made for people at desks" now="A lesson that fits in a short break" caption="Recreated screens, invented data. The photo is a stock image."><TzStories /></OpsModule>
+
+		<div class="op-chapter" id="assessment"><b>2</b><div><h2>The teacher</h2><p>Grading without friction.</p></div></div>
+		<img class="op-band" src="/cases/live.webp" alt="Live class on Toolzz with two students on camera and an open chat" width="1760" height="1040" loading="lazy" decoding="async" />
+
+		<OpsModule title="Correcting work" text="When a teacher opens a student's work, the status changes by itself. No menu to remember, and no two teachers correcting the same paper." was="No proper way to submit or correct work" now={'"In correction" sets itself'} caption="Recreated screens, invented data."><TzCorrect /></OpsModule>
+		<OpsModule title="A grade that explains itself" text="Weights must add up to 10, and the screen shows the math. Teachers trust what they can check." was="A calculation too rigid for real exams" now="Each question with its weight, in plain sight"><TzWeights /></OpsModule>
+		<OpsModule title="Forums that count" text="Teachers set the criteria, give the grade and write the feedback in the same place where the discussion happens." was="Forums disconnected from grades" now="Criteria, grade and feedback together" caption="Recreated screens, invented data."><TzForum /></OpsModule>
+
+		<section class="blk blk--items">
+			<h2>And the lesson in the middle of it</h2>
+			<p class="blk-lead">Student and teacher meet in the course player: the video, the list of lessons and the progress on one screen.</p>
+			<figure class="op-fig"><CourseScreen /><figcaption>The course player on the Toolzz LMS, rebuilt in English. Product: Toolzz</figcaption></figure>
+		</section>
+
+		<div class="op-chapter" id="process"><b>3</b><div><h2>The process</h2><p>How work arrived, and how it got built.</p></div></div>
+
+		<section class="blk blk--items">
+			<h2>Rework died at the source</h2>
+			<p class="blk-lead">Clients used to see the finished thing, and reject it. I moved validation before development.</p>
+			<BeforeAfter
+				before={['Demands on WhatsApp', 'Design', 'Developers build everything', 'Client sees it finished', 'Rework']}
+				after={['Structured form', 'Design', 'Client validates', 'Developers build', 'I review every screen']}
+				note="I moved validation before development, and rework died at the source."
+			/>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>One demand, from form to launch</h2>
+			<p class="blk-lead">Six steps, and at each one it is clear who acts next.</p>
+			<ol class="op-life">{LIFE.map(([s, who], i) => <li style={`--i:${i}`}><i>{i + 1}</i><b>{s}</b><span>{who}</span></li>)}</ol>
+			<ol class="op-cards">{DID.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+		</section>
+
+		<section class="blk blk--items">
+			<h2>What changed</h2>
+			<ul class="op-changed">{CHANGED.map(([a, b]) => <li><span>{a}</span><i aria-hidden="true">→</i><b>{b}</b></li>)}</ul>
+			<p class="blk-lead">Every feature on this page went live. I also worked on a complete redesign of the LMS, with its design system. It never launched, so I don't count it as a result.</p>
+			<figure class="op-quote">
+				<blockquote>I worked with Elias for years and can say without hesitation: he is an exceptional professional. A UX Designer with strategic vision, technical mastery and an incredible ability to transform complex problems into simple and efficient solutions.</blockquote>
+				<figcaption><img src="/testimonials/niko.jpeg" alt="" width="56" height="56" loading="lazy" decoding="async" /><span><b>Nikolas Soares Faria</b>Creator of Toolzz and co-founder of Edulabzz</span></figcaption>
+			</figure>
+		</section>
+
+		<a class="next" href={`/cases/${next.slug}`}>
+			<span class="case-name">Next: {next.name}</span>
+			<span class="next-title">{next.title} {next.hook}</span>
+			<i aria-hidden="true">→</i>
+		</a>
+	</div>
+</main>
+<Foot />
+
+<style>
+	.tl-screens { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+	.tl-screens li { position: relative; overflow: hidden; border-radius: var(--r2); box-shadow: var(--shadow); }
+	.tl-screens img { display: block; width: 100%; height: auto; transition: scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+	.tl-screens li:hover img { scale: 1.03; }
+	.tl-screens p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75rem; position: relative; padding: 0.9rem 1.2rem; background: #fff; }
+	.tl-screens span { color: var(--muted); }
+	.tl-clients { display: grid; gap: 1.5rem; padding: var(--card); border-radius: var(--round); background: #fff; box-shadow: var(--shadow); }
+	.tl-clients p { font-weight: 600; }
+	.tl-clients ul { display: flex; flex-wrap: wrap; align-items: center; gap: 1.75rem clamp(2rem, 4.2vw, 3.75rem); }
+	/* Same visual weight for every logo: equal area. */
+	.tl-clients li { width: calc(var(--k) * 2.9rem); aspect-ratio: var(--r); background: var(--ink); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+	.tl-go { justify-self: start; }
+	.op-chapter { scroll-margin-top: 0; }
+	.tl-more { border-radius: var(--round); background: var(--sand); }
+	.tl-more summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.25rem 1.5rem; padding: var(--card); border-radius: inherit; cursor: pointer; list-style: none; }
+	.tl-more summary::-webkit-details-marker { display: none; }
+	.tl-more summary span { font-family: var(--display); font-weight: 700; font-size: var(--t2); line-height: 1.1; }
+	.tl-more summary small { grid-row: 2; color: var(--muted); font-size: 1rem; }
+	.tl-more summary i { grid-area: 1 / 2 / 3 / 3; position: relative; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--ink); }
+	.tl-more summary i::before, .tl-more summary i::after { content: ''; position: absolute; inset: 0; margin: auto; width: 1.1rem; height: 2.5px; border-radius: 2px; background: var(--yellow); transition: rotate 200ms ease; }
+	.tl-more summary i::after { rotate: 90deg; }
+	.tl-more[open] summary i::after { rotate: 0deg; }
+	.tl-more > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--section); padding: 0 var(--card) var(--card); }
+	@media (min-width: 900px) {
+		.tl-screens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.tl-screens li:first-child { grid-column: 1 / -1; }
+	}
+</style>
+
+<script>
+	/* Links to the ranking study open it. */
+	const more = document.querySelector<HTMLDetailsElement>('.tl-more');
+	const openRanking = () => {
+		if (location.hash !== '#ranking' || !more) return;
+		more.open = true;
+		document.getElementById('ranking')?.scrollIntoView();
+	};
+	openRanking();
+	addEventListener('hashchange', openRanking);
+</script>

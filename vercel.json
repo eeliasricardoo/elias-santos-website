@@ -17,6 +17,66 @@
       "source": "/og/netflix.jpg",
       "destination": "/og/streaming-platform.jpg",
       "permanent": true
+    },
+    {
+      "source": "/cases/gamification",
+      "destination": "/cases/toolzz#gamification",
+      "permanent": true
+    },
+    {
+      "source": "/cases/gamification/",
+      "destination": "/cases/toolzz#gamification",
+      "permanent": true
+    },
+    {
+      "source": "/pt/cases/gamification",
+      "destination": "/pt/cases/toolzz#gamification",
+      "permanent": true
+    },
+    {
+      "source": "/pt/cases/gamification/",
+      "destination": "/pt/cases/toolzz#gamification",
+      "permanent": true
+    },
+    {
+      "source": "/es/cases/gamification",
+      "destination": "/es/cases/toolzz#gamification",
+      "permanent": true
+    },
+    {
+      "source": "/es/cases/gamification/",
+      "destination": "/es/cases/toolzz#gamification",
+      "permanent": true
+    },
+    {
+      "source": "/cases/assessment",
+      "destination": "/cases/toolzz#assessment",
+      "permanent": true
+    },
+    {
+      "source": "/cases/assessment/",
+      "destination": "/cases/toolzz#assessment",
+      "permanent": true
+    },
+    {
+      "source": "/pt/cases/assessment",
+      "destination": "/pt/cases/toolzz#assessment",
+      "permanent": true
+    },
+    {
+      "source": "/pt/cases/assessment/",
+      "destination": "/pt/cases/toolzz#assessment",
+      "permanent": true
+    },
+    {
+      "source": "/es/cases/assessment",
+      "destination": "/es/cases/toolzz#assessment",
+      "permanent": true
+    },
+    {
+      "source": "/es/cases/assessment/",
+      "destination": "/es/cases/toolzz#assessment",
+      "permanent": true
     }
   ]
 }

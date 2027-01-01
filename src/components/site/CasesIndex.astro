@@ -1,13 +1,11 @@
 ---
-/* /cases: every case that is not on the home page, with the Toolzz note. */
+/* /cases: every case that is not on the home page, both Toolzz products. */
 import './site.css';
 import Nav from './Nav.astro';
 import Foot from './Foot.astro';
 import Elastic from './Elastic.astro';
 import CaseCard from './CaseCard.astro';
-import { CASES, MAIN_CASE } from './content';
-
-const REST = CASES.slice(1);
+import { CASES } from './content';
 ---
 
 <Nav />
@@ -23,17 +21,7 @@ const REST = CASES.slice(1);
 				<span class="toolzz" role="img" aria-label="Toolzz"></span>
 				<p><b>These cases are Toolzz's products.</b> I was one of the designers behind them, from 2022 to 2025. The product, the brands and the images belong to Toolzz and its clients.</p>
 			</div>
-			{REST.map((c) => <CaseCard c={c} />)}
-
-			<article class="case case--main">
-				<div>
-					<span class="toolzz" role="img" aria-label={MAIN_CASE.name}></span>
-					<h2>{MAIN_CASE.title}</h2>
-					<p>The LMS, Bots and Chat. For about a year I was UX Lead, reviewing the work of two designers.</p>
-					<a class="btn btn--cta" href={`/cases/${MAIN_CASE.slug}`}>Read the main case<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5l5 5-5 5" /></svg></a>
-				</div>
-				<img src="/cases/decola-phones-dark.webp" alt="Two phone screens from iFood Decola, running on Toolzz: a daily trail and a points reward" width="1760" height="1040" loading="lazy" decoding="async" />
-			</article>
+			{CASES.map((c) => <CaseCard c={c} />)}
 		</div>
 	</div>
 </main>

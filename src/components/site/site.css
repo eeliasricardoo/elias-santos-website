@@ -234,6 +234,10 @@ body.er {
 .video-box .btn span { color: var(--muted); font-weight: 400; }
 .aside { display: grid; align-content: center; gap: 0.75rem; padding: var(--card); border-radius: var(--r2); background: var(--paper); }
 .aside p:first-child { font-size: var(--t-lead); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+/* Who made it, stated before the title. */
+.case-made { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; margin-bottom: 0.9rem; font-size: 1.0625rem; line-height: 1.3; }
+.case-made-logo { display: grid; padding: 0.6rem 1rem; border-radius: 99px; background: var(--ink); }
+.case-made .toolzz { width: 6.5rem; }
 .case--main { overflow: hidden; background: var(--ink); color: var(--paper); }
 .case--main > div { display: grid; align-content: center; justify-items: start; gap: 1.25rem; }
 .case--main h2 { margin: 0; }

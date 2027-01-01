@@ -1,7 +1,7 @@
 // Run after `pnpm build`: lists English sentences that reached /pt or /es untranslated.
 import fs from 'node:fs';
 
-const pages = ['', 'about', 'cases/ifood-decola', 'cases/gamification', 'cases/assessment', 'cases/university', 'cases/toolzz', 'cases/ilevar', 'cases/field-operations', 'cases', 'portfolio/streaming-platform'];
+const pages = ['', 'about', 'cases/ifood-decola', 'cases/university', 'cases/toolzz', 'cases/ilevar', 'cases/field-operations', 'cases', 'portfolio/streaming-platform'];
 const dictionary = JSON.parse(fs.readFileSync('src/i18n/dictionary.json', 'utf8'));
 const texts = (file) =>
 	fs.readFileSync(file, 'utf8').replace(/<(script|style)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, '<x>').split(/<[^>]+>/).map((t) => t.replace(/&nbsp;/g, '').replace(/\s+/g, ' ').trim()).filter(Boolean);

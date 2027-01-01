@@ -7,7 +7,7 @@ import CaseCard from './CaseCard.astro';
 import StreamLanding from './StreamLanding.astro';
 import IlevarCover from './IlevarCover.astro';
 import OpsTransform from './OpsTransform.astro';
-import { CALENDLY, CASES, COMPANIES, NUMBERS, type Client } from './content';
+import { CALENDLY, COMPANIES, MAIN_CASE, NUMBERS, type Client } from './content';
 
 /* Every earlier case stays one click away. */
 /* Same visual weight for every logo: equal area, then a small optical correction. */
@@ -66,7 +66,7 @@ const size = (c: Client) => `--k:${(Math.sqrt(c.w / c.h) * (c.scale ?? 1)).toFix
 	</section>
 
 	<section id="work" class="cases" aria-label="Cases">
-		<CaseCard c={CASES[0]} />
+		<CaseCard c={MAIN_CASE} />
 
 		<article class="case case--link" data-in>
 			<header>

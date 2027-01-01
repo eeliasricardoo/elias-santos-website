@@ -5,6 +5,7 @@
    destinations and routes; each truck has several stops that can be created, moved and adjusted; the driver gets notified; driver app; crew app with photos and materials; made for sun and dirty hands; web + mobile; roles; short deadline.
    Everything more specific (quote, equipment service, exceptions, permissions, job steps) is a draft for Elias to confirm. */
 import './site.css';
+import './ops.css';
 import Nav from './Nav.astro';
 import Foot from './Foot.astro';
 import Elastic from './Elastic.astro';
@@ -218,84 +219,3 @@ const CHANGED = [
 	</div>
 </main>
 <Foot />
-
-<style>
-	.op-fig { margin: 0; min-width: 0; }
-	.op-fig figcaption { margin-top: 0.75rem; color: var(--muted); font-size: var(--t-small); line-height: 1.4; }
-	.op h3 { font-size: var(--t3); line-height: 1.1; text-wrap: balance; }
-	.op i { font-style: normal; }
-	.op .blk-text a { text-decoration: underline; text-underline-offset: 0.2em; }
-	.op .facts dd { white-space: nowrap; }
-	.op-key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
-	.op-key span { display: flex; align-items: center; gap: 0.45rem; }
-	.op-key i { width: 0.9rem; height: 0.9rem; border-radius: 4px; background: #ffe88a; }
-	.op-key .k2 { background: var(--ink); }
-
-	.op-chapter { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1.25rem clamp(1.25rem, 3vw, 2.5rem); margin-inline: calc(var(--pad) * -1); padding: clamp(2.5rem, 5vw, 4.5rem) var(--pad); background: var(--ink); color: var(--paper); }
-	.op-chapter > b { display: grid; place-content: center; width: clamp(4rem, 9vw, 8rem); aspect-ratio: 1; border-radius: 50%; background: var(--yellow); color: var(--ink); font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 5vw, 4.25rem); line-height: 1; }
-	.op-chapter h2 { color: var(--yellow); font-size: clamp(2rem, 5.4vw, 5rem); }
-	.op-chapter p { max-width: 34em; margin-top: 0.5rem; }
-
-	.op-band { display: block; width: calc(100% + var(--pad) * 2); max-width: none; height: auto; aspect-ratio: 1800 / 1000; margin-inline: calc(var(--pad) * -1); object-fit: cover; }
-	.op .op-chapter + .op-band { margin-top: 0; }
-
-	.op-pains { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-	.op-pains li { padding: 0.65rem 1.1rem; border-radius: 2rem; background: var(--sand); font-weight: 600; font-size: 1rem; }
-
-	.op-map { display: grid; gap: 0.6rem; }
-	.op-map li { display: grid; gap: 0.5rem 1.25rem; align-items: center; padding: 0.75rem; border-radius: var(--r2); background: #fff; box-shadow: var(--shadow); }
-	.op-file { justify-self: start; max-width: 100%; padding: 0.55rem 0.9rem; border: 1px solid #c4c4c4; border-left: 6px solid #2e6b45; background: #f4f4f4; font-family: Arial, Helvetica, sans-serif; font-size: 1rem; }
-	.op-in { color: var(--muted); }
-	.op-map b { padding: 0.8rem 1.2rem; border-radius: var(--r3); background: var(--yellow); font-family: var(--display); font-size: var(--t3); line-height: 1.1; }
-
-	.op-life { display: grid; gap: 0.6rem; }
-	.op-life li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.9rem; padding: 0.9rem 1.1rem; border-radius: var(--r3); background: #fff; box-shadow: var(--shadow); }
-	.op-life i { display: grid; place-content: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--ink); color: var(--yellow); font-weight: 700; }
-	.op-life b { line-height: 1.2; }
-	.op-life span { color: var(--muted); font-size: var(--t-small); }
-
-	.op-table { display: grid; gap: 0.5rem; }
-	.op-tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; padding: var(--tile); border-radius: var(--r2); background: #fff; box-shadow: var(--shadow); }
-	.op-tr > b { grid-column: 1 / -1; font-size: var(--t3); }
-	.op-th { display: none; }
-	.op-tr span { display: grid; padding: 0.7rem 0.9rem; border-radius: 12px; background: var(--butter); font-weight: 600; line-height: 1.25; }
-	.op-tr small { color: var(--muted); font-size: 0.875rem; font-weight: 500; }
-	.op-tr .no { background: var(--sand); color: var(--muted); }
-	.op-tr .yes { background: var(--yellow); }
-
-	.op-cards { display: grid; gap: var(--gap); }
-	.op-cards li { display: grid; align-content: start; gap: 0.6rem; padding: var(--tile); border-radius: var(--r2); background: #fff; box-shadow: var(--shadow); }
-	.op-cards--x li { background: var(--butter); box-shadow: none; }
-	.op-cards svg { width: 3.25rem; margin-bottom: 0.4rem; fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
-
-	.op-changed { display: grid; gap: 0.5rem; }
-	.op-changed li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.4rem 0.9rem; padding: 1.1rem 1.4rem; border-radius: var(--r3); background: #fff; box-shadow: var(--shadow); }
-	.op-changed span { grid-column: 1 / -1; color: var(--muted); }
-	.op-changed i { display: grid; place-content: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--yellow); font-weight: 700; }
-	.op-changed b { font-size: var(--t3); line-height: 1.15; }
-
-	.op-quote { display: grid; gap: 1.25rem; margin: 0; padding: var(--card); border-radius: var(--round); background: var(--butter); }
-	.op-quote blockquote { margin: 0; max-width: 34em; font-size: var(--t-lead); font-weight: 600; line-height: 1.3; text-wrap: pretty; }
-	.op-quote figcaption { display: flex; align-items: center; gap: 0.9rem; line-height: 1.3; }
-	.op-quote img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
-	.op-quote b { display: block; }
-
-	@media (min-width: 700px) { .op-cards { grid-template-columns: 1fr 1fr; } }
-	@media (min-width: 900px) {
-		.op-map li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); }
-		.op-life { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.75rem; }
-		.op-life li { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0.3rem; padding: 1.25rem; }
-		.op-life i { margin-bottom: 0.8rem; }
-		.op-tr { grid-template-columns: 1.3fr repeat(4, minmax(0, 1fr)); align-items: center; padding: 0.6rem 0.6rem 0.6rem 1.4rem; }
-		.op-tr > b { grid-column: auto; font-size: 1.0625rem; }
-		.op-tr small { display: none; }
-		.op-tr.op-th { display: grid; padding-block: 0; background: none; box-shadow: none; }
-		.op-tr.op-th span { background: none; }
-		.op-th b { padding-left: 0.9rem; }
-		.op-changed li { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1.5rem; }
-		.op-changed span { grid-column: auto; }
-	}
-	@media (min-width: 1240px) { .op-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-	@media (prefers-reduced-motion: no-preference) { .op-life li { animation: op-walk 9s calc(var(--i) * 1.5s) infinite; } }
-	@keyframes op-walk { 0%, 14% { background: var(--yellow); } 19%, 97% { background: #fff; } 100% { background: var(--yellow); } }
-</style>

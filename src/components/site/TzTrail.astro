@@ -1,0 +1,61 @@
+---
+/* The gamified trail: the path fills up, step by step, and each step pays a badge. Recreated, invented data. */
+const NODES: [number, number, string, string, 'below' | 'left'][] = [
+	[90, 90, 'Course', 'M-15-11h30v20h-30zM-7 15h14', 'below'],
+	[310, 90, 'Video', 'M-16-10h21v20h-21zM5-3l11-6v18l-11-6z', 'below'],
+	[595, 185, 'Quiz', 'M-7-6a7 7 0 1 1 9 7c-2 1-2 2-2 4M0 12v.5', 'left'],
+	[420, 280, 'Live class', 'M0-14v0M-14-3a14 14 0 0 1 28 0M-8 1a8 8 0 0 1 16 0M0 4v8', 'below'],
+	[150, 280, 'Certificate', 'M0-13a9 9 0 1 1-.1 0M-5 4l-3 12 8-4 8 4-3-12', 'below'],
+];
+const BADGES = [['First step', '#0b5fe0', 'M-9 1l6 6 12-13'], ['On a roll', '#ff8a00', 'M2-12l-10 13h7l-2 11 11-14h-7z'], ['Sharp mind', '#d6218f', 'M-11-5l5-6h12l5 6-11 15z'], ['Finisher', '#7a3ff2', 'M-11 8h22M-11 5l-2-13 7 6 6-8 6 8 7-6-2 13z']];
+---
+
+<div class="tzs tzs--2 tt" role="img" aria-label="Recreated screen: a learning trail drawn as a path of five steps that fills up, while badges are earned one by one">
+	<div class="tzs-card">
+		<p class="tzs-h"><b>Sales mastery</b><small>Your trail, 5 steps</small></p>
+		<svg viewBox="0 0 690 370">
+			<path class="road" d="M90 90H500a95 95 0 0 1 0 190H150" />
+			<path class="road go" pathLength="100" d="M90 90H500a95 95 0 0 1 0 190H150" />
+			{NODES.map(([x, y, t, d, at], i) => (
+				<g transform={`translate(${x} ${y})`} class={`n n${i}`}>
+					<circle r="40" /><path d={d} />
+					{at === 'left' ? <text x="-58" y="8" text-anchor="end">{t}</text> : <text y="72" text-anchor="middle">{t}</text>}
+				</g>
+			))}
+		</svg>
+	</div>
+	<div class="tzs-card">
+		<p class="tzs-h"><b>Your badges</b><small>Earned along the way</small></p>
+		<ul class="tt-b">{BADGES.map(([t, c, d], i) => <li class={`b${i + 1}`} style={`--c:${c}`}><svg viewBox="-24 -26 48 52"><path class="hex" d="M0-24 21-12V12L0 24-21 12V-12z" /><path class="ic" d={d} /></svg><b>{t}</b></li>)}</ul>
+	</div>
+</div>
+
+<style>
+	svg { display: block; width: 100%; height: auto; overflow: visible; }
+	.road { fill: none; stroke: #e9ebf0; stroke-width: 20; stroke-linecap: round; }
+	.go { stroke: var(--b); stroke-dasharray: 100 200; stroke-dashoffset: 0; }
+	.n circle { fill: var(--b); stroke: #fff; stroke-width: 7; }
+	.n path { fill: none; stroke: #fff; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+	.n text { fill: #1c1d21; font-size: 23px; font-weight: 600; }
+	.tt-b { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1em 0.8em; }
+	.tt-b li { display: grid; justify-items: center; gap: 0.5em; text-align: center; }
+	.tt-b svg { width: 5em; }
+	.hex { fill: var(--c); stroke: var(--c); stroke-width: 4; stroke-linejoin: round; }
+	.ic { fill: none; stroke: #fff; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+	@media (max-width: 599px) { .n text { font-size: 30px; } }
+	@media (min-width: 600px) and (max-width: 899px) { .tt-b { grid-template-columns: repeat(4, 1fr); } }
+	@media (prefers-reduced-motion: no-preference) {
+		.go { animation: tt-go 11s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+		.n1 circle { animation: tt-n1 11s infinite; } .n2 circle { animation: tt-n2 11s infinite; } .n3 circle { animation: tt-n3 11s infinite; } .n4 circle { animation: tt-n4 11s infinite; }
+		.b1 svg { animation: tt-b1 11s infinite; } .b2 svg { animation: tt-b2 11s infinite; } .b3 svg { animation: tt-b3 11s infinite; } .b4 svg { animation: tt-b4 11s infinite; }
+	}
+	@keyframes tt-go { 0%, 5% { stroke-dashoffset: 100; } 14%, 22% { stroke-dashoffset: 79.4; } 31%, 39% { stroke-dashoffset: 47.7; } 48%, 56% { stroke-dashoffset: 26.2; } 65%, 95% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 100; } }
+	@keyframes tt-n1 { 0%, 12% { fill: #b9c0cf; r: 40px; } 15% { fill: var(--b); r: 48px; } 18%, 95% { fill: var(--b); r: 40px; } 100% { fill: #b9c0cf; } }
+	@keyframes tt-n2 { 0%, 29% { fill: #b9c0cf; r: 40px; } 32% { fill: var(--b); r: 48px; } 35%, 95% { fill: var(--b); r: 40px; } 100% { fill: #b9c0cf; } }
+	@keyframes tt-n3 { 0%, 46% { fill: #b9c0cf; r: 40px; } 49% { fill: var(--b); r: 48px; } 52%, 95% { fill: var(--b); r: 40px; } 100% { fill: #b9c0cf; } }
+	@keyframes tt-n4 { 0%, 63% { fill: #b9c0cf; r: 40px; } 66% { fill: var(--b); r: 48px; } 69%, 95% { fill: var(--b); r: 40px; } 100% { fill: #b9c0cf; } }
+	@keyframes tt-b1 { 0%, 15% { filter: grayscale(1) opacity(0.25); scale: 0.8; } 18% { filter: none; scale: 1.2; rotate: 8deg; } 21%, 95% { filter: none; scale: 1; rotate: 0deg; } 100% { filter: grayscale(1) opacity(0.25); scale: 0.8; } }
+	@keyframes tt-b2 { 0%, 32% { filter: grayscale(1) opacity(0.25); scale: 0.8; } 35% { filter: none; scale: 1.2; rotate: 8deg; } 38%, 95% { filter: none; scale: 1; rotate: 0deg; } 100% { filter: grayscale(1) opacity(0.25); scale: 0.8; } }
+	@keyframes tt-b3 { 0%, 49% { filter: grayscale(1) opacity(0.25); scale: 0.8; } 52% { filter: none; scale: 1.2; rotate: 8deg; } 55%, 95% { filter: none; scale: 1; rotate: 0deg; } 100% { filter: grayscale(1) opacity(0.25); scale: 0.8; } }
+	@keyframes tt-b4 { 0%, 66% { filter: grayscale(1) opacity(0.25); scale: 0.8; } 69% { filter: none; scale: 1.2; rotate: 8deg; } 72%, 95% { filter: none; scale: 1; rotate: 0deg; } 100% { filter: grayscale(1) opacity(0.25); scale: 0.8; } }
+</style>

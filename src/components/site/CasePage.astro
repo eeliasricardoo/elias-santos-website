@@ -5,7 +5,6 @@ import Foot from './Foot.astro';
 import Elastic from './Elastic.astro';
 import Shot from './Shot.astro';
 import Video from './Video.astro';
-import RankingStudy from './RankingStudy.astro';
 import UniversityStudy from './UniversityStudy.astro';
 import BeforeAfter from './BeforeAfter.astro';
 import { CASES, MAIN_CASE, type CaseStudy } from './content';
@@ -22,7 +21,7 @@ const next = all[(all.indexOf(study) + 1) % all.length];
 <main id="main-content">
 	<header class="top">
 		<h1><span class="sr-only">{study.name}</span><Elastic lines={study.poster} /></h1>
-		<p class="top-title"><span class="case-name">{study.demo ? 'Toolzz, 2022–2025' : `${study.index}, 2022–2025`}</span>{study.title} {study.hook}{study.lead && <span class="top-lead">{study.lead}</span>}</p>
+		<p class="top-title"><span class="case-name">Toolzz, 2022–2025</span>{study.title} {study.hook}{study.lead && <span class="top-lead">{study.lead}</span>}</p>
 	</header>
 
 	<div class="sheet body">
@@ -36,7 +35,6 @@ const next = all[(all.indexOf(study) + 1) % all.length];
 		{study.slug === 'university' && <UniversityStudy />}
 		{study.blocks.map((b, i) => (
 			<Fragment>
-				{study.slug === 'gamification' && b.label === 'The outcome' && <RankingStudy />}
 				<section class:list={['blk', b.items && 'blk--items']}>
 					<h2>{b.label}</h2>
 					{b.items ? (

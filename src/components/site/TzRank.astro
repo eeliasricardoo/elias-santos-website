@@ -1,0 +1,72 @@
+---
+/* The ranking: the student is asked first, then climbs. Recreated, invented data. */
+const ROWS: [string, string, string, string][] = [['Lucas Prado', 'LP', '1,320', '#cfe0fb'], ['Marina Costa', 'MC', '1,275', '#d3efdc'], ['Diego Alves', 'DA', '1,250', '#fbe3b4'], ['You', 'AR', '1,290', '#ffd9c9'], ['Sofia Lima', 'SL', '1,105', '#e5d8fa']];
+/* Place of each row once you have climbed to second. */
+const END = [0, 2, 3, 1, 4];
+---
+
+<div class="tzs tr" role="img" aria-label="Recreated screen: a student is asked to join the ranking, accepts, and climbs from fourth to second place among their own group">
+	<div class="tzs-card tr-card">
+		<div class="tr-head">
+			<p class="tzs-h"><b>Ranking</b><small>Your group, this week</small></p>
+			<p class="tr-seg"><span class="on">Week</span><span>Month</span><span>Year</span></p>
+		</div>
+		<div class="tr-list">
+			<ol aria-hidden="true">{ROWS.map((_, i) => <li>{i + 1}</li>)}</ol>
+			<ul>{ROWS.map(([n, a, xp, c], i) => <li class:list={['tr-row', `r${i}`, i === 3 && 'you']} style={`--y:${END[i]};--c:${c}`}><i class="tzs-av">{a}</i><b>{n}</b>{i === 3 && <em>+150 XP</em>}<span>{i === 3 ? <><u class="was">1,140</u><u class="is">{xp}</u></> : xp}</span></li>)}</ul>
+		</div>
+		<div class="tr-ask">
+			<div>
+				<b>Do you want to join the ranking?</b>
+				<small>Your name and photo appear only if you say yes. You can leave at any time.</small>
+				<p><span>Not now</span><span class="yes">Join</span></p>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	.tr-card { position: relative; width: 100%; max-width: 44em; margin-inline: auto; overflow: hidden; }
+	.tr-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8em; }
+	.tr-seg { display: flex; padding: 0.25em; border-radius: 0.8em; background: #f1f2f5; color: var(--grey); }
+	.tr-seg span { padding: 0.4em 0.9em; border-radius: 0.6em; }
+	.tr-seg .on { background: #fff; color: #1c1d21; font-weight: 650; box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); }
+	.tr-list { --h: 3.9em; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); }
+	ol li { display: grid; align-content: center; height: var(--h); color: var(--grey); font-weight: 700; }
+	ul { position: relative; height: calc(var(--h) * 5); }
+	.tr-row { position: absolute; inset: 0 0 auto; display: flex; align-items: center; gap: 0.8em; height: calc(var(--h) - 0.4em); padding: 0 0.9em; border-radius: 0.9em; background: #f6f7f9; transform: translateY(calc(var(--y) * var(--h) + 0.2em)); }
+	.tr-row b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.tr-row span { margin-left: auto; font-weight: 650; font-variant-numeric: tabular-nums; }
+	.tr-row em { padding: 0.2em 0.6em; border-radius: 1em; background: var(--yellow); color: #1c1d21; font-weight: 700; font-size: 0.9em; white-space: nowrap; }
+	.tr-row u { grid-area: 1 / 1; text-decoration: none; }
+	.tr-row.you span { display: grid; }
+	.was { opacity: 0; }
+	.you { z-index: 2; background: var(--b); color: #fff; box-shadow: 0 0.6em 1.4em -0.5em rgb(11 95 224 / 0.6); }
+	.you i { color: #1c1d21; }
+	.tr-ask { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: 1.25em; background: rgb(20 22 28 / 0.45); opacity: 0; visibility: hidden; }
+	.tr-ask > div { display: grid; gap: 0.7em; max-width: 25em; padding: 1.5em; border-radius: 1.2em; background: #fff; }
+	.tr-ask b { font-size: 1.35em; line-height: 1.2; letter-spacing: -0.01em; }
+	.tr-ask p { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6em; margin-top: 0.4em; }
+	.tr-ask span { padding: 0.85em; border-radius: 0.8em; background: #f1f2f5; font-weight: 650; text-align: center; }
+	.tr-ask .yes { background: var(--b); color: #fff; }
+	@media (max-width: 359px) { .tr-row .tzs-av { display: none; } .tr-row { gap: 0.5em; padding: 0 0.7em; } .tr-list { grid-template-columns: 1.4em minmax(0, 1fr); } }
+	@media (prefers-reduced-motion: no-preference) {
+		.tr-ask { animation: tr-ask 10s infinite; }
+		.tr-ask > div { animation: tr-box 10s infinite; }
+		.tr-ask .yes { animation: tr-yes 10s infinite; }
+		.r1 { animation: tr-r1 10s cubic-bezier(0.5, 0, 0.2, 1) infinite; }
+		.r2 { animation: tr-r2 10s cubic-bezier(0.5, 0, 0.2, 1) infinite; }
+		.r3 { animation: tr-r3 10s cubic-bezier(0.5, 0, 0.2, 1) infinite; }
+		.was { animation: tr-was 10s infinite; }
+		.is { animation: tr-xp 10s infinite; }
+		.r3 em { animation: tr-xp 10s infinite; }
+	}
+	@keyframes tr-ask { 0%, 20% { opacity: 1; visibility: visible; } 25%, 96% { opacity: 0; visibility: hidden; } 100% { opacity: 1; visibility: visible; } }
+	@keyframes tr-box { 0% { scale: 0.9; } 3%, 20% { scale: 1; } 25%, 100% { scale: 0.9; } }
+	@keyframes tr-yes { 0%, 14% { scale: 1; } 17% { scale: 0.9; } 20%, 100% { scale: 1; } }
+	@keyframes tr-r1 { 0%, 56% { transform: translateY(calc(var(--h) * 1 + 0.2em)); } 63%, 96% { transform: translateY(calc(var(--h) * 2 + 0.2em)); } 97%, 100% { transform: translateY(calc(var(--h) * 1 + 0.2em)); } }
+	@keyframes tr-r2 { 0%, 40% { transform: translateY(calc(var(--h) * 2 + 0.2em)); } 47%, 96% { transform: translateY(calc(var(--h) * 3 + 0.2em)); } 97%, 100% { transform: translateY(calc(var(--h) * 2 + 0.2em)); } }
+	@keyframes tr-r3 { 0%, 40% { transform: translateY(calc(var(--h) * 3 + 0.2em)); } 47%, 56% { transform: translateY(calc(var(--h) * 2 + 0.2em)); } 63%, 96% { transform: translateY(calc(var(--h) * 1 + 0.2em)); } 97%, 100% { transform: translateY(calc(var(--h) * 3 + 0.2em)); } }
+	@keyframes tr-was { 0%, 30% { opacity: 1; } 33%, 97% { opacity: 0; } 100% { opacity: 1; } }
+	@keyframes tr-xp { 0%, 30% { opacity: 0; scale: 0.5; } 34% { opacity: 1; scale: 1.15; } 37%, 96% { opacity: 1; scale: 1; } 100% { opacity: 0; } }
+</style>

@@ -1,0 +1,10 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ToolzzCase from "@/components/site/ToolzzCase.astro";
+import anybody from "@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2?url";
+---
+
+<Layout title="Toolzz | Elias Ricardo" description="Three years at Toolzz. One learning platform for iFood, B3 and Ágora." ogImage="/og/cases/toolzz.jpg" bodyClass="er" themeColor="#FFD400">
+	<link slot="head" rel="preload" as="font" type="font/woff2" crossorigin href={anybody} />
+	<ToolzzCase />
+</Layout>
