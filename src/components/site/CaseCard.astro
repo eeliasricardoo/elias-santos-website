@@ -14,7 +14,12 @@ const toolzz = c.slug === 'toolzz';
 			{toolzz ? (
 				<p class="case-made"><span class="case-made-logo"><span class="toolzz" role="img" aria-label="Toolzz"></span></span><b>Product Designer and UX Lead, 2022–2025</b></p>
 			) : <p class="case-name">{c.name}</p>}
-			<h2>{c.title} <span>{c.hook}</span></h2>
+			{c.big ? (
+				<Fragment>
+					<h2 class="sr-only">{c.name}</h2>
+					<dl class="case-big">{c.big.map((n) => <div><dt>{n.label}</dt><dd data-count>{n.value}</dd></div>)}</dl>
+				</Fragment>
+			) : <h2>{c.title} <span>{c.hook}</span></h2>}
 			{c.lead && <p class="case-lead">{c.lead}</p>}
 		</div>
 	</header>

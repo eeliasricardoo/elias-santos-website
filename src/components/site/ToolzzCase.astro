@@ -28,14 +28,19 @@ const GLANCE = [
 	['Clients', 'iFood, B3, Bradesco, BTG Pactual, Unimed, Sebrae and others.'],
 	['Constraint', 'A complex platform, already in use. Every new feature had to fit what was there.'],
 ];
-const SCREENS = [
+const SCREENS: [string, string, string, string, number?, number?][] = [
 	['ifood', 'iFood Decola', 'Delivery couriers', 'iFood Decola home, in red, with courses for couriers'],
 	['b3', 'B3', 'People learning to invest', "B3's financial education hub, in navy, with courses and articles"],
 	['agora', 'Ágora, by Bradesco', 'Investors and market professionals', 'Ágora Academy home, in green, with investment courses'],
+	['panel', 'iFood student panel', 'Medals, levels and missions', 'Student panel on iFood, with medals, experience levels and missions', 1876, 926],
+	['bots', 'Toolzz Bots', 'Chatbots built by dragging blocks', 'Toolzz Bots editor, with a chatbot flow and its preview'],
+	['chat', 'Toolzz Chat', 'Every support channel in one inbox', 'Toolzz Chat inbox, with conversations from WhatsApp, Instagram and email'],
 ];
 const CLIENTS: [string, string, number, number, string?][] = [
 	['iFood', 'ifood', 93, 49], ['B3', 'b3', 124, 56], ['Bradesco', 'bradesco', 538, 120], ['BTG Pactual', 'btg', 146, 58], ['Unimed', 'unimed', 172, 24],
 	['Sebrae', 'sebrae', 4096, 2214, 'svg'], ['Cogna', 'cogna', 123, 43], ['Senai', 'senai', 468, 120], ['UNESCO', 'unesco', 262, 56, 'svg'],
+	['Itaú', 'itau', 66, 67], ['Globo', 'globo', 450, 152, 'svg'], ['USP', 'usp', 108, 64], ['Mercado Bitcoin', 'mercado-bitcoin', 733, 253], ['Fundação Dom Cabral', 'fdc', 761, 129],
+	['Anhanguera', 'anhanguera', 1052, 244], ['Americanas', 'americanas', 146, 29], ['Sem Parar', 'sem-parar', 500, 412, 'svg'],
 ];
 const PAINS = ['A list of courses', 'No clear next step', 'No ranking visibility', 'No proper way to submit work', 'Forums disconnected from grades', 'Rigid grade calculation'];
 const LIFE = [
@@ -83,9 +88,9 @@ const next = CASES[0];
 		<section class="blk blk--items">
 			<h2>One platform, every client's brand</h2>
 			<p class="blk-lead">A courier, an investor and a university student open the same product, each one with another name and another color. So one design decision had to work for all of them.</p>
-			<ul class="tl-screens">{SCREENS.map(([img, name, who, alt]) => <li data-in><img src={`/cases/toolzz-${img}.webp`} alt={alt} width="1680" height="1023" loading="lazy" decoding="async" /><p><b>{name}</b><span>{who}</span></p></li>)}</ul>
+			<ul class="tl-screens">{SCREENS.map(([img, name, who, alt, w = 1680, h = 1023]) => <li data-in><img src={`/cases/toolzz-${img}.webp`} alt={alt} width={w} height={h} loading="lazy" decoding="async" /><p><b>{name}</b><span>{who}</span></p></li>)}</ul>
 			<div class="tl-clients">
-				<p>Toolzz clients I designed for</p>
+				<p class="tl-big"><b data-count>3,000+</b><span>companies on Toolzz today. Some of them:</span></p>
 				<ul>{CLIENTS.map(([name, f, w, h, ext = 'webp']) => <li role="img" aria-label={name} style={`--src:url('/logos/toolzz-clients/${f}.${ext}');--r:${(w / h).toFixed(3)};--k:${Math.sqrt(w / h).toFixed(3)}`}></li>)}</ul>
 			</div>
 		</section>
@@ -174,7 +179,10 @@ const next = CASES[0];
 	.tl-screens p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75rem; position: relative; padding: 0.9rem 1.2rem; background: #fff; }
 	.tl-screens span { color: var(--muted); }
 	.tl-clients { display: grid; gap: 1.5rem; padding: var(--card); border-radius: var(--round); background: #fff; box-shadow: var(--shadow); }
-	.tl-clients p { font-weight: 600; }
+	.tl-big { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.5rem 1.25rem; font-size: var(--t-lead); font-weight: 600; line-height: 1.2; }
+	.tl-big b { font-family: var(--display); font-weight: 800; font-stretch: 85%; font-size: clamp(4.25rem, 10vw, 9rem); line-height: 0.88; letter-spacing: -0.02em; }
+	.tl-big { margin-bottom: 0.75rem; }
+	.tl-big span { max-width: 22ch; }
 	.tl-clients ul { display: flex; flex-wrap: wrap; align-items: center; gap: 1.75rem clamp(2rem, 4.2vw, 3.75rem); }
 	/* Same visual weight for every logo: equal area. */
 	.tl-clients li { width: calc(var(--k) * 2.9rem); aspect-ratio: var(--r); background: var(--ink); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
@@ -192,7 +200,7 @@ const next = CASES[0];
 	.tl-more > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--section); padding: 0 var(--card) var(--card); }
 	@media (min-width: 900px) {
 		.tl-screens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-		.tl-screens li:first-child { grid-column: 1 / -1; }
+		.tl-screens li:nth-child(3n + 1):nth-child(-n + 4) { grid-column: 1 / -1; }
 	}
 </style>
 

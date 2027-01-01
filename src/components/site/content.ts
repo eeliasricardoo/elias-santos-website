@@ -32,6 +32,14 @@ export const NUMBERS: { value: string; label: string; source: string; href?: str
 	{ value: '923', label: 'active users on a product I built alone', source: 'Streaming platform, built end to end with AI' },
 ];
 
+/* The home strip leaves the iFood Decola numbers to the Toolzz card right below it. */
+export const HOME_NUMBERS: typeof NUMBERS = [
+	NUMBERS[3],
+	{ value: '607', label: 'components in the design system I built', source: 'ilevar, in Figma' },
+	{ value: '115', label: 'students on my own SaaS', source: 'ilevar, live today' },
+	NUMBERS[2],
+];
+
 export type DemoKind = 'certificate' | 'ranking' | 'weights' | 'stories' | 'plans';
 
 export interface Block {
@@ -59,6 +67,8 @@ export interface CaseStudy {
 	poster: string[];
 	title: string;
 	hook: string;
+	/* Giant numbers in place of the title on the card. */
+	big?: { value: string; label: string }[];
 	/** One line under the title. */
 	lead?: string;
 	demo?: DemoKind;
@@ -154,8 +164,14 @@ export const MAIN_CASE: CaseStudy = {
 	index: '01',
 	name: 'Toolzz',
 	poster: ['Toolzz'],
-	title: 'Three years at Toolzz.',
-	hook: 'One learning platform for iFood, B3 and Ágora.',
+	title: '1.3M certificates. 3,000+ companies.',
+	hook: 'One platform.',
+	/* The first two are iFood Decola's public numbers; the third is from Toolzz's own site and blog, 2026. */
+	big: [
+		{ value: '1.3M', label: 'certificates issued on iFood Decola' },
+		{ value: '335k', label: 'couriers and partner restaurants trained' },
+		{ value: '3,000+', label: 'companies on Toolzz today' },
+	],
 	shots: [SHOT.toolzz],
 	blocks: [],
 };
