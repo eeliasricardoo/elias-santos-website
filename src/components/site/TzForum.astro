@@ -1,0 +1,43 @@
+---
+/* A forum that counts: the answer on one side, the criteria and the grade on the other. Recreated, invented data. */
+const CRITERIA: [string, number, number][] = [['Answers the question', 4, 4], ['Uses the course content', 2.5, 3], ['Replies to a classmate', 2.5, 3]];
+---
+
+<div class="tzs tzs--even tf" role="img" aria-label="Recreated screen: a forum answer from a student beside three criteria that fill up and add to a grade of 9.0, with written feedback from the teacher">
+	<div class="tzs-card">
+		<p class="tzs-h"><b>Forum</b><small>How do you handle an unhappy client?</small></p>
+		<div class="tf-p"><i class="tzs-av" style="--c:#ffd9c9">AR</i><p><b>Ana Ribeiro</b>I let the person finish. Then I repeat the problem in my own words, to show I understood.</p></div>
+		<div class="tf-p re"><i class="tzs-av" style="--c:#cfe0fb">LP</i><p><b>Lucas Prado</b>I do the same. It calms people down.</p></div>
+	</div>
+	<div class="tzs-card">
+		<p class="tzs-h"><b>Criteria</b><small>Set by the teacher</small></p>
+		<ul>{CRITERIA.map(([t, v, max], i) => <li style={`--i:${i};--w:${(v / max) * 100}%`}><p><span>{t}</span><b>{v} / {max}</b></p><i><u></u></i></li>)}</ul>
+		<p class="tf-g"><span>Grade</span><b>9.0</b></p>
+		<p class="tf-f">Good answer. Next time, quote the lesson.</p>
+	</div>
+</div>
+
+<style>
+	.tf-p { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.8em; padding: 1em; border-radius: 1em; background: #f6f7f9; }
+	.tf-p b { display: block; margin-bottom: 0.2em; }
+	.re { margin-left: 1.75em; }
+	ul { display: grid; gap: 0.9em; }
+	li { display: grid; gap: 0.4em; }
+	li p { display: flex; justify-content: space-between; gap: 1em; }
+	li b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+	li i { height: 0.6em; border-radius: 1em; background: #eceef2; overflow: hidden; }
+	li u { display: block; width: var(--w); height: 100%; border-radius: inherit; background: var(--b); }
+	.tf-g { display: flex; align-items: center; justify-content: space-between; padding: 0.7em 1em; border-radius: 0.9em; background: var(--b); color: #fff; font-weight: 600; }
+	.tf-g b { font-size: 1.9em; letter-spacing: -0.02em; }
+	.tf-f { padding: 0.8em 1em; border-radius: 0.9em; background: #fff8dc; }
+	@media (prefers-reduced-motion: no-preference) {
+		.re { animation: tf-in 9s infinite; }
+		li u { animation: tf-w 9s calc(var(--i) * 0.55s) infinite both; }
+		.tf-g { animation: tf-g 9s infinite; }
+		.tf-f { animation: tf-f 9s infinite; }
+	}
+	@keyframes tf-in { 0%, 4% { opacity: 0; translate: 0 1em; } 9%, 95% { opacity: 1; translate: 0; } 100% { opacity: 0; translate: 0; } }
+	@keyframes tf-w { 0%, 12% { width: 0; } 22%, 84% { width: var(--w); } 88%, 100% { width: 0; } }
+	@keyframes tf-g { 0%, 36% { opacity: 0; scale: 0.85; } 41% { opacity: 1; scale: 1.05; } 44%, 95% { opacity: 1; scale: 1; } 100% { opacity: 0; } }
+	@keyframes tf-f { 0%, 48% { opacity: 0; translate: 0 0.8em; } 53%, 95% { opacity: 1; translate: 0; } 100% { opacity: 0; translate: 0; } }
+</style>

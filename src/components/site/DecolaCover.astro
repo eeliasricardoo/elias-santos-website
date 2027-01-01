@@ -1,55 +1,23 @@
 ---
-/* iFood Decola cover: the web home behind, and a phone where the daily trail fills up and pays the reward.
-   The screens are the real ones; only the progress bar and the confetti are drawn on top. */
+/* iFood Decola cover: the web home behind, the phone in front. */
+import DecolaPhone from './DecolaPhone.astro';
 interface Props { alt: string; eager?: boolean }
 const { alt, eager } = Astro.props;
-const load = eager ? 'eager' : 'lazy';
-const BITS = Array.from({ length: 14 }, (_, i) => {
-	const a = (i / 14) * Math.PI * 2;
-	const far = i % 2 ? 40 : 29;
-	return `--a:${(Math.cos(a) * far).toFixed(1)};--b:${(Math.sin(a) * far * 0.85 - 6).toFixed(1)};--c:${['#ffd400', '#ea0029', '#3b82f6', '#f472b6'][i % 4]};--r:${i * 47}deg`;
-});
 ---
 
 <div class="dc cover" data-cover role="img" aria-label={alt}>
-	<div class="dc-web layer"><img src="/cases/decola-web.webp" alt="" width="1081" height="795" loading={load} decoding="async" /></div>
-	<div class="dc-phone layer layer--near">
-		<img src="/cases/decola-phone.webp" alt="" width="633" height="949" loading={load} decoding="async" />
-		<div class="dc-screen">
-			<b class="dc-pct"></b>
-			<i class="dc-bar"></i>
-			<img class="dc-reward" src="/cases/decola-reward.webp" alt="" width="588" height="822" loading={load} decoding="async" />
-			<span class="dc-bits">{BITS.map((s) => <i style={s}></i>)}</span>
-		</div>
-	</div>
+	<div class="dc-web layer"><img src="/cases/decola-web.webp" alt="" width="1081" height="795" loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>
+	<div class="dc-phone layer layer--near"><DecolaPhone eager={eager} /></div>
 </div>
 
 <style>
 	.dc { aspect-ratio: 1760 / 1040; background: #ea0029 radial-gradient(90% 120% at 85% 110%, #ff5a3c, transparent 60%); }
-	.dc img { display: block; width: 100%; height: auto; border-radius: 0; background: none; }
-	.dc-web { position: absolute; left: 6cqw; top: 6.5cqw; width: 66cqw; overflow: hidden; border-radius: 1cqw; background: #fff; box-shadow: 0 3cqw 6cqw -2cqw rgb(70 0 12 / 0.55); }
-	/* Every size inside the phone is a share of its own width. */
-	.dc-phone { position: absolute; right: 7cqw; top: 20cqw; width: 28cqw; container-type: inline-size; aspect-ratio: 633 / 949; filter: drop-shadow(0 2cqw 3cqw rgb(70 0 12 / 0.45)); }
-	.dc-screen { position: absolute; left: 3.48cqw; top: 4.27cqw; width: 92.9cqw; bottom: 0; overflow: hidden; border-radius: 11.5cqw 11.5cqw 0 0; }
-	.dc-bar { position: absolute; left: 7.42cqw; top: 85.6cqw; width: 75.2cqw; height: 1.95cqw; border-radius: 1cqw; background: #ff0a22; clip-path: inset(0 75% 0 0 round 1cqw); }
-	.dc-pct { position: absolute; right: 9.6cqw; top: 79.4cqw; padding-left: 3cqw; background: #fff; color: #111; font: 700 2.9cqw/1.3 var(--font-inter, 'Inter Variable'), system-ui, sans-serif; opacity: 0; }
-	.dc-pct::after { content: '100%'; }
-	.dc-reward { position: absolute; inset: 0 auto auto 0; translate: 101% 0; }
-	.dc-bits { position: absolute; left: 47cqw; top: 76cqw; }
-	.dc-bits i { position: absolute; width: 2.6cqw; height: 2.6cqw; border-radius: 0.5cqw; background: var(--c); rotate: var(--r); opacity: 0; }
+	.dc-web img { display: block; width: 100%; height: auto; border-radius: 0; background: none; }
+	.dc-web { position: absolute; left: 5cqw; top: 5cqw; width: 72cqw; overflow: hidden; border-radius: 1cqw; background: #fff; box-shadow: 0 3cqw 6cqw -2cqw rgb(70 0 12 / 0.55); }
+	.dc-phone { position: absolute; right: 5cqw; top: 15cqw; width: 32cqw; filter: drop-shadow(0 2cqw 3cqw rgb(70 0 12 / 0.45)); }
 	@media (max-width: 599px) {
 		.dc { aspect-ratio: 1 / 1.02; }
 		.dc-web { left: 5cqw; top: 6cqw; width: 105cqw; border-radius: 1.6cqw; }
-		.dc-phone { right: 6cqw; top: 38cqw; width: 48cqw; }
+		.dc-phone { right: 6cqw; top: 36cqw; width: 50cqw; }
 	}
-	@media (prefers-reduced-motion: no-preference) {
-		.dc-bar { animation: dc-bar 9s infinite; }
-		.dc-pct { animation: dc-pct 9s infinite; }
-		.dc-reward { animation: dc-push 9s cubic-bezier(0.3, 0.9, 0.25, 1) infinite; }
-		.dc-bits i { animation: dc-bit 9s infinite; }
-	}
-	@keyframes dc-bar { 0%, 12% { clip-path: inset(0 75% 0 0 round 1cqw); animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); } 34%, 97% { clip-path: inset(0 0 0 0 round 1cqw); } 100% { clip-path: inset(0 75% 0 0 round 1cqw); } }
-	@keyframes dc-pct { 0%, 32% { opacity: 0; } 34%, 97% { opacity: 1; } 100% { opacity: 0; } }
-	@keyframes dc-push { 0%, 42% { translate: 101% 0; } 50%, 90% { translate: 0 0; } 97%, 100% { translate: 101% 0; } }
-	@keyframes dc-bit { 0%, 47% { opacity: 0; transform: none; } 49% { opacity: 1; animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1); } 60% { opacity: 1; } 68%, 100% { opacity: 0; transform: rotate(calc(var(--r) * -1)) translate(calc(var(--a) * 1cqw), calc(var(--b) * 1cqw + 8cqw)) rotate(calc(var(--r) * 3)); } }
 </style>

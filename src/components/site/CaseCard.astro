@@ -5,12 +5,15 @@ import type { CaseStudy } from './content';
 
 interface Props { c: CaseStudy }
 const { c } = Astro.props;
+const toolzz = c.slug === 'toolzz';
 ---
 
 <article class="case case--link" data-in>
 	<header>
 		<div>
-			<p class="case-name">{c.name}</p>
+			{toolzz ? (
+				<p class="case-made"><span class="case-made-logo"><span class="toolzz" role="img" aria-label="Toolzz"></span></span><b>Product Designer and UX Lead, 2022–2025</b></p>
+			) : <p class="case-name">{c.name}</p>}
 			<h2>{c.title} <span>{c.hook}</span></h2>
 			{c.lead && <p class="case-lead">{c.lead}</p>}
 		</div>
@@ -19,7 +22,7 @@ const { c } = Astro.props;
 		<Shot shot={c.shots[0]} caption={false} />
 	</div>
 	<div class="case-foot">
-		<p>{c.shots[0].caption} <span>{c.shots[0].src === 'course-player' ? 'Product: Toolzz' : 'Image: Toolzz'}</span></p>
+		<p>{c.shots[0].caption} <span>Image: Toolzz</span></p>
 		<a class="btn btn--cta" href={`/cases/${c.slug}`}>Read the case<span class="sr-only">: {c.name}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5l5 5-5 5" /></svg></a>
 	</div>
 </article>

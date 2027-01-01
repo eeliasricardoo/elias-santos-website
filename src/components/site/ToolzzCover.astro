@@ -1,0 +1,79 @@
+---
+/* Toolzz cover: one platform, three brands. The windows are a deck: the front one drops away and the next brand takes its place,
+   while the menus of the other two stay in sight. Each brand brings its own piece forward: the phone for iFood, the chat for B3 and Ágora. Real client screens, published by Toolzz. */
+import DecolaPhone from './DecolaPhone.astro';
+interface Props { alt: string; eager?: boolean }
+const { alt, eager } = Astro.props;
+const DECK = ['ifood', 'b3', 'agora'];
+---
+
+<div class="tc cover" data-cover role="img" aria-label={alt}>
+	{DECK.map((n, i) => <i class={`tc-bg tc-bg--${n}`} style={`--i:${i}`}></i>)}
+	<div class="tc-deck layer">
+		{DECK.map((n, i) => (
+			<div class="tc-win" style={`--i:${i}`}><img src={`/cases/toolzz-${n}.webp`} alt="" width="1680" height="1023" loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>
+		))}
+	</div>
+	{['b3', 'agora'].map((n, i) => (
+		<div class="tc-chat layer layer--near" style={`--i:${i + 1}`}><div>
+			<img src={`/cases/toolzz-${n}-chat.webp`} alt="" width={n === 'b3' ? 384 : 469} height={n === 'b3' ? 629 : 759} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+			<i></i>
+		</div></div>
+	))}
+	<div class="tc-phone layer layer--near"><div><DecolaPhone eager={eager} /></div></div>
+</div>
+
+<style>
+	.tc { --loop: 15s; --dx: 3.4cqw; --dy: -6.6cqw; aspect-ratio: 1760 / 1040; background: #ea0029; }
+	.tc-bg { position: absolute; inset: 0; opacity: 0; }
+	.tc-bg--ifood { background: #ea0029 radial-gradient(90% 120% at 85% 110%, #ff5a3c, transparent 60%); opacity: 1; }
+	.tc-bg--b3 { background: #0a3a94 radial-gradient(90% 120% at 85% 110%, #2f7fe0, transparent 60%); }
+	.tc-bg--agora { background: #06443f radial-gradient(90% 120% at 85% 110%, #12a87c, transparent 60%); }
+	.tc-deck { position: absolute; inset: 0; }
+	.tc-win { position: absolute; left: 4cqw; top: 17cqw; width: 85cqw; overflow: hidden; border-radius: 1cqw; background: #fff; box-shadow: 0 1.5cqw 4cqw -1cqw rgb(0 0 0 / 0.5); z-index: calc(3 - var(--i)); transform: translate(calc(var(--i) * var(--dx)), calc(var(--i) * var(--dy))); }
+	.tc-win img { display: block; width: 100%; height: auto; border-radius: 0; background: none; }
+	.tc-phone { position: absolute; z-index: 4; right: 4cqw; top: 13cqw; width: 32cqw; filter: drop-shadow(0 2cqw 3cqw rgb(40 0 8 / 0.5)); }
+	.tc-chat { position: absolute; z-index: 4; right: 4.5cqw; top: 13.5cqw; width: 25.5cqw; pointer-events: none; }
+	.tc-chat > div { position: relative; overflow: hidden; border-radius: 1.4cqw; opacity: 0; transform-origin: 90% 100%; box-shadow: 0 2.4cqw 4.5cqw -1cqw rgb(0 0 0 / 0.55); }
+	.tc-chat img { display: block; width: 100%; height: auto; border-radius: 0; background: none; }
+	/* A white sheet over the conversation: it moves down one message at a time. */
+	.tc-chat i { position: absolute; inset: 77% 2% 18%; background: #fff; }
+	@media (max-width: 599px) {
+		.tc { --dx: 4cqw; --dy: -10cqw; aspect-ratio: 1 / 1.12; }
+		.tc-win { left: 5cqw; top: 26cqw; width: 132cqw; border-radius: 1.6cqw; }
+		.tc-phone { right: 5cqw; top: 46cqw; width: 48cqw; }
+		.tc-chat { right: 5cqw; top: 40cqw; width: 41cqw; }
+		.tc-chat > div { border-radius: 2.6cqw; }
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		/* Each window runs the same loop, a third apart. */
+		.tc-win { animation: tc-win var(--loop) cubic-bezier(0.5, 0, 0.2, 1) calc((var(--i) - 3) * var(--loop) / 3) infinite; }
+		.tc-bg { animation: tc-bg var(--loop) linear calc((var(--i) - 3) * var(--loop) / 3) infinite; }
+		.tc-phone > div { animation: tc-phone var(--loop) cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+		.tc-chat > div { animation: tc-chat var(--loop) linear calc((var(--i) - 3) * var(--loop) / 3) infinite; }
+		.tc-chat i { animation: tc-talk var(--loop) steps(1) calc((var(--i) - 3) * var(--loop) / 3) infinite; }
+		.tc-win img { animation: tc-zoom var(--loop) linear calc((var(--i) - 3) * var(--loop) / 3) infinite; transform-origin: 30% 40%; }
+		.tc-phone { --dc-loop: 15s; --dc-bar: tc-bar; --dc-pct: tc-pct; --dc-push: tc-push; --dc-bit: tc-bit; }
+	}
+	@keyframes tc-win {
+		0%, 29% { z-index: 3; opacity: 1; transform: none; }
+		33.3% { z-index: 3; opacity: 1; transform: translate(-6cqw, 66cqw) rotate(-7deg); }
+		33.4% { z-index: 1; opacity: 0; transform: translate(calc(var(--dx) * 2), calc(var(--dy) * 1.2)); }
+		36.5%, 62.3% { z-index: 1; opacity: 1; transform: translate(calc(var(--dx) * 2), calc(var(--dy) * 2)); }
+		66.6%, 95.6% { z-index: 2; opacity: 1; transform: translate(var(--dx), var(--dy)); }
+		100% { z-index: 3; opacity: 1; transform: none; }
+	}
+	@keyframes tc-chat {
+		0%, 3% { opacity: 0; transform: translateY(12cqw) scale(0.6); animation-timing-function: cubic-bezier(0.2, 1.4, 0.4, 1); }
+		7%, 28% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4); }
+		31%, 100% { opacity: 0; transform: translateY(12cqw) scale(0.6); }
+	}
+	@keyframes tc-talk { 0% { top: 27%; } 9% { top: 38.4%; } 13% { top: 51.6%; } 18% { top: 60.6%; } 21%, 100% { top: 77%; } }
+	@keyframes tc-zoom { 0% { transform: scale(1.012); } 33% { transform: scale(1.05); } 33.4%, 100% { transform: none; } }
+	@keyframes tc-bg { 0%, 29% { opacity: 1; } 33.3%, 95.6% { opacity: 0; } 100% { opacity: 1; } }
+	@keyframes tc-phone { 0%, 28% { transform: none; } 32%, 96% { transform: translateY(125%); } 100% { transform: none; } }
+	@keyframes tc-bar { 0%, 3% { clip-path: inset(0 75% 0 0 round 1cqw); animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); } 12%, 40% { clip-path: inset(0 0 0 0 round 1cqw); } 41%, 100% { clip-path: inset(0 75% 0 0 round 1cqw); } }
+	@keyframes tc-pct { 0%, 11% { opacity: 0; } 12%, 40% { opacity: 1; } 41%, 100% { opacity: 0; } }
+	@keyframes tc-push { 0%, 14.5% { translate: 101% 0; } 18%, 40% { translate: 0 0; } 41%, 100% { translate: 101% 0; } }
+	@keyframes tc-bit { 0%, 17% { opacity: 0; transform: none; } 18% { opacity: 1; animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1); } 23% { opacity: 1; } 28%, 100% { opacity: 0; transform: rotate(calc(var(--r) * -1)) translate(calc(var(--a) * 1cqw), calc(var(--b) * 1cqw + 8cqw)) rotate(calc(var(--r) * 3)); } }
+</style>

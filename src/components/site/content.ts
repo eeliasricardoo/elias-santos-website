@@ -45,10 +45,9 @@ export interface Shot { src: string; alt: string; caption: string }
 export interface Video { id: string; title: string; cover: string; length: string; caption: string }
 
 const SHOT = {
+	toolzz: { src: 'toolzz', alt: 'The same Toolzz platform in three brands: iFood Decola in red, B3 in navy and Ágora in green', caption: 'iFood Decola, B3 and Ágora (Bradesco), all on the Toolzz platform.' },
 	decola: { src: 'decola', alt: 'iFood Decola home on desktop and phone, with stories and recommended courses for couriers', caption: 'iFood Decola for couriers, on the web and in the app.' },
 	phones: { src: 'decola-phones', alt: 'Two phone screens from iFood Decola: a daily learning trail at 25% and a reward of 500 points', caption: 'The daily trail and the reward at the end of it.' },
-	gamification: { src: 'gamification', alt: 'Gamified learning trail on Toolzz, drawn as a path of courses and videos surrounded by badges', caption: 'The gamified trail: courses and videos as a path, with badges along the way.' },
-	player: { src: 'course-player', alt: 'Toolzz course player with the lesson list beside the video', caption: 'The course player on the Toolzz LMS, rebuilt in English.' },
 	live: { src: 'live', alt: 'Live class on Toolzz with two students on camera and an open chat', caption: 'A live class on Toolzz, with students on camera and chat.' },
 } satisfies Record<string, Shot>;
 
@@ -135,70 +134,8 @@ export const CASES: CaseStudy[] = [
 		],
 	},
 	{
-		slug: 'gamification',
-		index: '02',
-		name: 'Gamification',
-		poster: ['Gamifi', 'cation'],
-		title: 'Ranking, badges and points.',
-		hook: 'The reason students come back.',
-			demo: 'ranking',
-		shots: [SHOT.gamification, SHOT.phones],
-		compare: {
-			at: 'The problem',
-			title: 'From a list to a reason to return',
-			before: ['A list of courses', 'No ranking visibility', 'No way to opt in', 'Dropout'],
-			after: ['A gamified trail', 'Points at the moment of effort', 'Opt-in ranking with filters', 'A reason to come back'],
-			note: 'A list does not motivate anyone. Progress you can see does.',
-		},
-		blocks: [
-			{ label: 'The context', text: ["Toolzz sells a learning platform to companies that train thousands of employees, couriers, sellers and students. The number one enemy is dropout. Content alone doesn't hold people; progress you can see does."] },
-			{ label: 'The problem', text: ['A course catalog is a list. Lists don\'t motivate. We needed a system that turned "I should study" into "I\'m almost at the next level" — across very different clients, from iFood couriers to bank employees.'] },
-			{ label: 'My role', text: ['I designed the gamification layer of the platform: the ranking system from its first concept (XP and leaderboard, early 2024) through ranking v2, the gamified learning trail redesign, story cards, coins/XP feedback moments, and trail ratings. I worked through the details most people skip: what happens when ranking is deactivated (a confirmation modal — caught in review with the team), how filters behave, how points feedback appears without interrupting the lesson.'] },
-			{
-				label: 'Key decisions',
-				items: [
-					{ title: 'Feedback at the moment of effort.', text: 'XP and coin toasts appear right when the action happens, not in a report later. Reward delayed is reward denied.' },
-					{ title: 'Ranking with context.', text: 'A global leaderboard demotivates beginners. Filters let people compete inside their group, where winning feels possible.' },
-					{ title: 'The trail as a game board.', text: 'The redesigned gamified trail shows progress as a path, not a percentage buried in a menu.' },
-				],
-			},
-			{ label: 'The outcome', text: ['Gamification became a headline feature of the platform — it\'s what Toolzz itself promotes publicly ("points, badges and rankings") and what the iFood Decola case credits for engagement. It shipped, clients used it, and it stayed.'] },
-		],
-	},
-	{
-		slug: 'assessment',
-		index: '03',
-		name: 'Assessment',
-		poster: ['Assess', 'ment'],
-		title: 'Grading without friction:',
-		hook: 'deliverables, forums and weighted averages.',
-			demo: 'weights',
-		shots: [SHOT.player],
-		compare: {
-			at: 'The problem',
-			title: 'Grading, before and after',
-			before: ['No proper way to submit work', 'Forums disconnected from grades', 'Rigid grade calculation', 'Painful grading'],
-			after: ['A deliverables area', 'Forums with criteria and grades', 'Weighted average that shows the math', '"In correction" set by itself'],
-			note: 'Each pain sounds small. Together they decide whether an institution renews.',
-		},
-		blocks: [
-			{ label: 'The context', text: ['Serious training needs serious evaluation. Universities and corporate academies on Toolzz grade assignments, run forums with criteria, and calculate final grades with weighted questions. If grading is painful, teachers avoid it — and the platform loses the client.'] },
-			{ label: 'The problem', text: ['Three pains kept coming back from clients: no proper way to submit and correct assignments, forum discussions disconnected from grades, and grade calculation too rigid for real exams. Each one sounds small. Together they decide whether an institution renews.'] },
-			{ label: 'My role', text: ['I designed the assessment pieces end to end with the product team: the "deliverable" content type and the student\'s "my deliverables" area, forum with/without grade, evaluation criteria and feedback flows, corrected-deliverable states, the corrected-activities report, and the weighted average system.'] },
-			{
-				label: 'Key decisions',
-				items: [
-					{ title: '"In correction" status, automatically.', text: 'When a teacher starts correcting, they become the corrector and the status changes by itself. No dropdown, no forgotten state, no two teachers correcting the same work. Small decision, daily relief.' },
-					{ title: 'Weighted average that explains itself.', text: 'Weights must sum to 10, the screen shows the math, validates decimals, recalculates grades, and labels things in plain words ("question weight"). Teachers trust what they can verify.' },
-					{ title: 'Reports as a timeline.', text: 'The corrected-activities report became a log clients could audit, with versions reviewed with the client before building.' },
-				],
-			},
-			{ label: 'The outcome', text: ['These features shipped and became part of how institutions run evaluation on the platform. They are not the glamorous part of the product. They are the part that makes a university stay.'] },
-		],
-	},
-	{
 		slug: 'university',
-		index: '04',
+		index: '02',
 		name: 'University + enterprise clients',
 		poster: ['University', '+ clients'],
 		title: 'The university ran on exceptions.',
@@ -211,38 +148,14 @@ export const CASES: CaseStudy[] = [
 	},
 ];
 
+/** On the home page. The page is ToolzzCase.astro. */
 export const MAIN_CASE: CaseStudy = {
 	slug: 'toolzz',
-	index: 'Main case',
-	name: 'Toolzz, 2022–2025',
+	index: '01',
+	name: 'Toolzz',
 	poster: ['Toolzz'],
-	shots: [SHOT.live, SHOT.player, SHOT.gamification],
-	title: 'Three years. Three products.',
-	hook: 'One learning platform.',
-	compare: {
-			at: 'The job',
-			title: 'How work arrived, before and after',
-			before: ['Demands on WhatsApp', 'Design', 'Developers build everything', 'Client sees it finished', 'Rework'],
-			after: ['Structured form', 'Design', 'Client validates', 'Developers build', 'I review every screen'],
-			note: 'I moved validation before development, and rework died at the source.',
-		},
-	blocks: [
-		{
-			label: 'The job',
-			text: [
-				'I joined Toolzz in March 2022 and stayed until July 2025. I maintained three products: the LMS, Toolzz Bots and Toolzz Chat. For about a year I was UX Lead, leading and reviewing the work of two designers.',
-				"The platform I inherited was complex: important things lived in distant places, and code limits, bugs and old UX decisions constrained every new feature. I worked on a complete redesign and built a design system for the LMS. That redesign never launched — I won't sell it as a result. What launched, constantly, were the features in the cases above, and every one of them went live and delivered.",
-			],
-		},
-		{
-			label: 'What I actually changed at Toolzz',
-			items: [
-				{ title: 'The process.', text: 'Client validation before development, personal screen review after. Less rework, fewer surprises.' },
-				{ title: 'The intake.', text: 'A form + automation that replaced WhatsApp chaos with structured demands.' },
-				{ title: 'The announcement.', text: 'I ran the product news portal, telling clients what shipped and why it mattered to them.' },
-				{ title: 'The bar.', text: "As UX Lead, reviewing two designers' work against one standard: would a courier on a phone, between deliveries, understand this in three seconds?" },
-			],
-		},
-		{ label: 'In short', text: ["I was part of the design behind the platform Toolzz's clients use to train their people. That's the case."] },
-	],
+	title: 'Three years at Toolzz.',
+	hook: 'One learning platform for iFood, B3 and Ágora.',
+	shots: [SHOT.toolzz],
+	blocks: [],
 };

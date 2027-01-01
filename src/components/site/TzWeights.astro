@@ -1,0 +1,55 @@
+---
+/* The weighted average that shows its math: weights must add up to 10, and the grade follows. Recreated, invented data. */
+const Q: [string, string, string, string][] = [['Question 1', '8.0', '3', '24.0'], ['Question 2', '6.0', '4', '24.0'], ['Question 3', '9.5', '3', '28.5']];
+---
+
+<div class="tzs tzs--2 tw" role="img" aria-label="Recreated screen: three questions with their grades and weights. When the last weight goes from 2 to 3 the weights add up to 10, and the final grade of 7.65 appears with its calculation">
+	<div class="tzs-card">
+		<p class="tzs-h"><b>Final exam</b><small>Weights must add up to 10</small></p>
+		<div class="tw-t">
+			<p class="th"><span></span><span>Grade</span><span>Weight</span><span>Points</span></p>
+			{Q.map(([n, g, w, p], i) => (
+				<p class:list={[i === 2 && 'hot']}><b>{n}</b><span>{g}</span>{i === 2 ? <span class="w sw"><u class="a">2</u><u class="z">{w}</u></span> : <span class="w">{w}</span>}{i === 2 ? <span class="sw"><u class="a">19.0</u><u class="z">{p}</u></span> : <span>{p}</span>}</p>
+			))}
+		</div>
+		<div class="tw-sum"><i>{Array.from({ length: 10 }, (_, i) => <u class:list={[i === 9 && 'last']}></u>)}</i><p class="sw"><b class="a">9 of 10. One is missing.</b><b class="z">10 of 10 ✓</b></p></div>
+	</div>
+	<div class="tzs-card tw-r">
+		<small>Final grade</small>
+		<p class="sw"><b class="a">–</b><b class="z">7.65</b></p>
+		<span class="z">(24 + 24 + 28.5) ÷ 10</span>
+	</div>
+</div>
+
+<style>
+	.tw u { text-decoration: none; }
+	.tw-t p { display: grid; grid-template-columns: minmax(0, 1fr) 3.6em 3.8em 3.8em; align-items: center; gap: 0.6em; padding: 0.7em 0.8em; border-radius: 0.9em; font-variant-numeric: tabular-nums; }
+	.tw-t p > :not(:first-child) { text-align: right; }
+	.th { color: var(--grey); font-size: 0.92em; }
+	.hot { background: var(--bl); }
+	.w { padding: 0.45em 0.7em; border-radius: 0.6em; background: #fff; box-shadow: inset 0 0 0 1.5px #d5d8df; font-weight: 700; }
+	.hot .w { box-shadow: inset 0 0 0 2px var(--b); }
+	.sw { display: grid; }
+	.sw > * { grid-area: 1 / 1; }
+	.a { opacity: 0; }
+	.tw-sum { display: grid; gap: 0.6em; }
+	.tw-sum i { display: grid; grid-template-columns: repeat(10, 1fr); gap: 0.3em; }
+	.tw-sum i u { height: 0.8em; border-radius: 0.3em; background: var(--b); }
+	.tw-sum .a { color: #b3261e; }
+	.tw-r { place-content: center; justify-items: center; min-height: 13em; text-align: center; background: var(--b); color: #fff; }
+	.tw-r small { color: #fff; font-size: 1.05em; }
+	.tw-r b { font-size: 5em; font-weight: 750; line-height: 1; letter-spacing: -0.04em; }
+	.tw-r > span { font-variant-numeric: tabular-nums; }
+	@media (prefers-reduced-motion: no-preference) {
+		.a { animation: tw-a 8s infinite; }
+		.z { animation: tw-z 8s infinite; }
+		.last { animation: tw-l 8s infinite; }
+		.hot .w { animation: tw-w 8s infinite; }
+		.tw-r { animation: tw-r 8s infinite; }
+	}
+	@keyframes tw-a { 0%, 32% { opacity: 1; } 35%, 96% { opacity: 0; } 100% { opacity: 1; } }
+	@keyframes tw-z { 0%, 33% { opacity: 0; translate: 0 0.25em; } 39%, 95% { opacity: 1; translate: 0; } 99%, 100% { opacity: 0; } }
+	@keyframes tw-l { 0%, 32% { background: #f2c9c5; scale: 1; } 36% { background: var(--b); scale: 1.25; } 40%, 96% { background: var(--b); scale: 1; } 100% { background: #f2c9c5; } }
+	@keyframes tw-w { 0%, 28% { scale: 1; } 32% { scale: 1.18; } 37%, 100% { scale: 1; } }
+	@keyframes tw-r { 0%, 32% { background: #8f97a8; scale: 1; } 40% { background: var(--b); scale: 1.03; } 44%, 96% { background: var(--b); scale: 1; } 100% { background: #8f97a8; } }
+</style>

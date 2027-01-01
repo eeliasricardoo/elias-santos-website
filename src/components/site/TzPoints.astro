@@ -1,0 +1,63 @@
+---
+/* Points at the moment of effort: the answer is right, the reward is there, the level moves. Recreated, invented data. */
+import OpsPhone from './OpsPhone.astro';
+const ANSWERS = ['Call the client again', 'Listen before you offer', 'Send the price first'];
+---
+
+<div class="tzs tzs--even tp" role="img" aria-label="Recreated screens: a student answers a question on the phone, gets 50 XP and 10 coins right away, and the level bar moves up">
+	<div class="tp-phone"><OpsPhone>
+		<p class="tp-top"><small>Question 3 of 5</small><i><u></u></i></p>
+		<p class="tp-q">What comes first in a good sale?</p>
+		<ul>{ANSWERS.map((a, i) => <li class:list={[i === 1 && 'ok']}><i></i>{a}</li>)}</ul>
+		<p class="tp-toast"><b>+50 XP</b><span>+10 coins</span></p>
+		<p class="tp-btn">Next question</p>
+	</OpsPhone></div>
+	<div class="tzs-card">
+		<p class="tp-me"><i class="tzs-av" style="--c:#ffd9c9">AR</i><span><b>Ana Ribeiro</b><small>Level 12</small></span></p>
+		<div class="tp-bar"><i></i></div>
+		<p class="tp-nums"><span class="tp-swap"><b class="was">1,240 XP</b><b class="is">1,290 XP</b></span><small>Level 13 at 1,500 XP</small></p>
+		<p class="tp-coin"><i></i><span class="tp-swap"><b class="was">85</b><b class="is">95</b></span><small>coins</small></p>
+	</div>
+</div>
+
+<style>
+	.tp-phone { display: grid; justify-items: center; }
+	.tp-top { display: grid; gap: 0.6em; }
+	.tp-top i { height: 0.45em; border-radius: 1em; background: #eceef2; }
+	.tp-top u { display: block; width: 60%; height: 100%; border-radius: inherit; background: var(--b); }
+	.tp-q { font-size: 1.45em; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+	ul { display: grid; gap: 0.6em; }
+	li { display: flex; align-items: center; gap: 0.7em; padding: 0.95em 0.8em; border-radius: 0.9em; box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 550; }
+	li i { flex: none; width: 1.2em; height: 1.2em; border-radius: 50%; box-shadow: inset 0 0 0 1.5px #c5c9d2; }
+	li.ok { background: var(--bl); box-shadow: inset 0 0 0 2px var(--b); }
+	li.ok i { box-shadow: inset 0 0 0 0.38em var(--b); }
+	.tp-toast { display: flex; justify-content: center; align-items: baseline; gap: 0.7em; margin-top: auto; padding: 0.8em; border-radius: 1em; background: var(--yellow); }
+	.tp-toast b { font-size: 1.5em; font-weight: 800; }
+	.tp-toast span { font-weight: 600; }
+	.tp-btn { padding: 1em; border-radius: 1em; background: var(--b); color: #fff; font-weight: 650; text-align: center; }
+	.tp-me, .tp-coin { display: flex; align-items: center; gap: 0.8em; }
+	.tp-me span { display: grid; }
+	.tp-me b { font-size: 1.3em; }
+	.tp-bar { height: 1.1em; border-radius: 1em; background: #eceef2; overflow: hidden; }
+	.tp-bar i { display: block; width: 86%; height: 100%; border-radius: inherit; background: var(--b); }
+	.tp-nums { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.3em 1em; }
+	.tp-swap { display: grid; }
+	.tp-swap b { grid-area: 1 / 1; font-size: 1.7em; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+	.was { opacity: 0; }
+	.tp-coin { padding-top: 1em; border-top: 1px solid var(--line); }
+	.tp-coin i { width: 2.2em; height: 2.2em; border-radius: 50%; background: var(--yellow); box-shadow: inset 0 0 0 0.3em #f2b900; }
+	@media (prefers-reduced-motion: no-preference) {
+		li.ok, li.ok i, .tp-toast, .tp-bar i, .was, .is, .tp-coin i { animation-duration: 7s; animation-iteration-count: infinite; }
+		li.ok { animation-name: tp-pick; } li.ok i { animation-name: tp-dot; }
+		.tp-toast { animation-name: tp-pop; } .tp-bar i { animation-name: tp-grow; }
+		.was { animation-name: tp-was; } .is { animation-name: tp-is; }
+		.tp-coin i { animation-name: tp-spin; }
+	}
+	@keyframes tp-pick { 0%, 18% { background: #fff; box-shadow: inset 0 0 0 1.5px #e8e9ed; scale: 1; } 21% { scale: 0.95; } 25%, 95% { background: var(--bl); box-shadow: inset 0 0 0 2px var(--b); scale: 1; } 100% { background: #fff; box-shadow: inset 0 0 0 1.5px #e8e9ed; } }
+	@keyframes tp-dot { 0%, 20% { box-shadow: inset 0 0 0 1.5px #c5c9d2; } 24%, 95% { box-shadow: inset 0 0 0 0.38em var(--b); } 100% { box-shadow: inset 0 0 0 1.5px #c5c9d2; } }
+	@keyframes tp-pop { 0%, 28% { opacity: 0; scale: 0.5; translate: 0 2em; } 33% { opacity: 1; scale: 1.12; translate: 0; } 37%, 93% { opacity: 1; scale: 1; translate: 0; } 98%, 100% { opacity: 0; scale: 1; translate: 0; } }
+	@keyframes tp-grow { 0%, 38% { width: 70%; } 52%, 95% { width: 86%; } 100% { width: 70%; } }
+	@keyframes tp-was { 0%, 40% { opacity: 1; translate: 0; } 45%, 95% { opacity: 0; translate: 0 -0.6em; } 96% { translate: 0; } 100% { opacity: 1; } }
+	@keyframes tp-is { 0%, 40% { opacity: 0; translate: 0 0.6em; } 45%, 95% { opacity: 1; translate: 0; } 100% { opacity: 0; translate: 0; } }
+	@keyframes tp-spin { 0%, 40% { transform: rotateY(0); } 55%, 100% { transform: rotateY(720deg); } }
+</style>
