@@ -238,6 +238,11 @@ body.er {
 .case-made { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; margin-bottom: 0.9rem; font-size: 1.0625rem; line-height: 1.3; }
 .case-made-logo { display: grid; padding: 0.6rem 1rem; border-radius: 99px; background: var(--ink); }
 .case-made .toolzz { width: 6.5rem; }
+.case-big { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem var(--gap); margin-top: 1.6rem; }
+.case-big div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.5rem; }
+.case-big dd { font-family: var(--display); font-weight: 800; font-stretch: 85%; font-size: clamp(4.25rem, 21vw, 6.5rem); line-height: 0.88; letter-spacing: -0.02em; white-space: nowrap; }
+.case-big dt { max-width: 24ch; font-size: 1.0625rem; font-weight: 600; line-height: 1.3; text-wrap: balance; }
+@media (min-width: 700px) { .case-big { grid-template-columns: repeat(3, auto); justify-content: space-between; } .case-big dd { font-size: clamp(3.4rem, 9.2vw - 0.6rem, 10rem); } }
 .case--main { overflow: hidden; background: var(--ink); color: var(--paper); }
 .case--main > div { display: grid; align-content: center; justify-items: start; gap: 1.25rem; }
 .case--main h2 { margin: 0; }
